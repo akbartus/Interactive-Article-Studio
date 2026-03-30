@@ -96,8 +96,8 @@ The export system creates standalone HTML files with:
 - Self-contained output with no external dependencies  
 
 ## **Technology Stack**
-Frontend: **A-Frame**: Framework for 3D scene rendering. **Three.js**: Underlying 3D graphics library. **Quill.js**: WYSIWYG rich text editor. **Custom Components**: Specialized A-Frame components for camera recording, scroll animation, video control, gaussian splat rendering, etc.  
-Backend: - **Node.js + Express**: Server logic. **SQLite3**: Lightweight project database for saving projects. **Kokoro.js**: Text-to-speech AI model.
+Frontend: **A-Frame**: Framework for 3D scene rendering. **Three.js**: Underlying 3D graphics library. **Quill.js**: WYSIWYG rich text editor. **Custom Components**: Specialized A-Frame components for camera recording, scroll animation, video control, gaussian splat rendering.  
+Backend: **Node.js + Express**: Server logic. **SQLite3**: Lightweight project database for saving projects. **Kokoro.js**: Text-to-speech AI model.
 
 
 ## **Requirements**
