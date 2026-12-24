@@ -1,9 +1,9 @@
 # Interactive Article Studio
 
 An editor for making interactive 2D and 3D articles without writing code. It is free and open source,
-and runs in the browser or as an app for Windows and Mac.
+and runs in the browser.
 
-[Try the demo](https://akbartus.github.io/Interactive-Article-Studio/) · [Download for Windows or Mac](https://github.com/akbartus/Interactive-Article-Studio/releases/latest)
+[Try the demo](https://akbartus.github.io/Interactive-Article-Studio/)
 
 <table>
   <tr>
@@ -116,9 +116,7 @@ at once and leave comments. Work is saved in the browser as you go, and you can 
 
 ## Install
 
-[Download the app](https://github.com/akbartus/Interactive-Article-Studio/releases/latest) for Windows or Mac.
-
-To run it from the source code instead, you need [Node.js](https://nodejs.org) 22.13 or newer:
+You need [Node.js](https://nodejs.org) 22.13 or newer:
 
 ```sh
 git clone https://github.com/akbartus/Interactive-Article-Studio.git
@@ -155,8 +153,7 @@ The studio asks before it downloads a writing model. In the browser, writing nee
 If you already have the files, put the folder `gemma-4-e2b-it-onnx` or `gemma-4-e4b-it-onnx` in any folder and
 set `IAS_MODELS_DIR` to that folder.
 
-The voice model is included in the Windows and Mac apps. If you run from the source code, get it with
-`npm run get-voice`.
+Get the voice model with `npm run get-voice`.
 
 `npm install` also downloads the Transformers.js library (0.5 MB) from jsDelivr. If that fails, run
 `npm run get-ai-runtime`.
@@ -187,7 +184,7 @@ These environment variables are optional.
 | `IAS_BRAVE_KEY`, `IAS_GOOGLE_KEY` + `IAS_GOOGLE_CX`, `IAS_SEARXNG_URL` | Web search service for looking up facts |
 | `IAS_CENSUS_KEY` | Key for U.S. Census data |
 
-When you run from the source code, projects and accounts are saved in `database.db`, `public/uploads/` and
+Projects and accounts are saved in `database.db`, `public/uploads/` and
 `public/audio/`. Git ignores them, so back them up yourself.
 
 ## Licence
