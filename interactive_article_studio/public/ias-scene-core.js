@@ -943,7 +943,7 @@ try {
 try {
 /* IAS.pivot — placed 3D objects land where the author is looking and turn around their middle.
  *
- *  • A model or splat the author adds (file upload, Truck button, WebSplat, splat editor "add") —
+ *  • A model or splat the author adds (file upload, WebSplat, splat editor "add") —
  *    i.e. appended to <a-scene> WITHOUT a position attribute — is put on the ground (y = 0) at the
  *    centre of the view, and once loaded it gets ias-pivot (scene extras above): its visual
  *    bounding box is centred over the entity's origin in x/z with its bottom at the origin, so the

@@ -8,22 +8,22 @@ When the UI changes, re-take them with these steps. Each needs about 2 minutes.
 | Image (help/img/) | Used by article (help/articles.js) | Size | What it shows (how it was set up, 2026-12-19) |
 |---|---|---|---|
 | shot-editor.webp | four-stages | 1280×800, 42 KB | IAS.templates.apply('place-story') (3D), IAS.nav.goStep('write'), preview iframe scrolled to the top, no menu open; viewport 1280×800, full window |
-| shot-scene-elements.webp | add-models | 1280×1040, 67 KB | place-story, Scene › On the stage, the next-step line at the top of the panel hidden with its × ("Hide the next-step line"); click Truck (3D scan), set #splat1 position to 5 0 7.5, open Something for scale ▾, click the Splat row in On stage, scroll the panel so the On stage heading is at the top; stage camera at world 13.5 3.4 13.5 looking at 5.2 1.3 6.8. Viewport 1280×1040, full window. |
+| shot-scene-elements.webp | add-models | 1280×1040, 67 KB | place-story, Scene › On the stage, the next-step line at the top of the panel hidden with its × ("Hide the next-step line"); add the stand-in scan (see below) with Add a file…, set #splat1 position to 5 0 7.5, open Something for scale ▾, click the Splat row in On stage, scroll the panel so the On stage heading is at the top; stage camera at world 7.5 1.9 10.3 looking at 4.95 0.75 7.3. Viewport 1280×1040, full window. |
 | shot-camera.webp | camera-paths | 1280×1262, 100 KB | product-teardown, Camera step, the next-step line at the top of the panel hidden with its × ("Hide the next-step line"); timeline made shorter (its resize handle, Arrow Down ×4 → 180 px); click the Back together path, scroll the panel so Saved paths is at the top; no point picked, More camera tools closed; stage camera at world -3.2 3 6.2 looking at 2.6 0.5 0.6. Viewport 1280×1300, crop 0,0 1280×1262 (the old 860×620 crop cannot hold the three steps and the timeline). |
 | shot-text-slides.webp | text-slides | 1280×1262, 91 KB | place-story, Camera step, the next-step line at the top of the panel hidden with its × ("Hide the next-step line"); timeline 180 px high; click stop 2 in the timeline's Stops row with a real mouse click (element.click() does nothing): the panel changes to Camera stops with Stop 2 open and the playhead on it; scroll the panel so Stop 2 is at the top. Viewport 1280×1300, crop 0,0 1280×1262. |
 | shot-article.webp | article-builder | 1280×880, 42 KB | place-story, IAS.nav.goStep('write') (panel + preview, stage hidden), Phone; IAS.preview.scrollToSection(1) then scroll the preview 120 px back; click ⋯ on the second row (3D scene ‘Arrival’); mouse away from the preview. Viewport 1280×880, full window. |
 | shot-preview.webp | reader-preview | 919×824, 28 KB | place-story, Publish step (panel + preview, stage hidden), Phone. Click ⋯ More in the preview bar, move the mouse over the title in the phone (the Click to edit label shows), blur the focused menu item. Viewport 1280×880, crop to the preview pane 361,56 919×824. |
-| shot-effects.webp | effects | 1280×880, 63 KB | Fresh place-story (no test truck), Scene › Light & mood, the next-step line at the top of the panel hidden with its × ("Hide the next-step line"); stage camera at world 15 4.5 21 looking at 2.5 2.2 3. Viewport 1280×880, full window. |
+| shot-effects.webp | effects | 1280×880, 63 KB | Fresh place-story (no test scan), Scene › Light & mood, the next-step line at the top of the panel hidden with its × ("Hide the next-step line"); stage camera at world 15 4.5 21 looking at 2.5 2.2 3. Viewport 1280×880, full window. |
 | shot-brand.webp | brand-kit | 360×1023, 24 KB | place-story, Publish step (opens on Look). Open Manage looks (the small line under the look cards). Viewport 1280×1500 so the panel does not scroll; crop the left panel 0,229 360×1023 (from the Look / AI review tabs to the Motion row). |
 | shot-publish.webp | publish-overview | 860×713, 41 KB | place-story (3D) template, IAS.publish.open() (opens on Before you publish), click Publish anyway; right pane scrolled 14 px so the Download button is whole; viewport 1280×1000, crop to the dialog .iap-dlg 210,144 860×713. Static server, so the Preview link tab is hidden. |
 | shot-title-card.webp | title-card | 1280×880, 53 KB | place-story, IAS.nav.goStep('title') (panel + preview, stage hidden), Phone; blur the Headline field, mouse away from the preview. Viewport 1280×880, full window. |
 | shot-accent-colour.webp | accent-colour | 350×288, 8 KB | place-story, Publish › Look, click the Colours row to open it. Viewport 1280×1500 (panel scrolls little); crop 0,1032 350×288 (from the Colours row to the hint under the two buttons). |
 | shot-closing-picture.webp | closing-picture | 1280×880, 43 KB | place-story, Publish › Look, click the Ending row to open it and scroll it into the middle of the panel; IAS.preview.scrollToSection(9) (the Closing picture section), then scroll the preview 150 px further so the last line shows. Viewport 1280×880, full window. |
 | shot-pull-quotes.webp | pull-quotes | 1280×880, 42 KB | place-story, Publish › Look, click the Pull quotes row to open it, click Add pull quote (it becomes section 9, before the closing); IAS.preview.scrollToSection(9), then scroll the preview 200 px back so the quote sits in the middle. Viewport 1280×880, full window. |
-| shot-scale-reference.webp | scale-reference | 1100×400, 38 KB | Same set-up as shot-scene-elements, then click Person (truck selected), click the Splat row again so the truck shows its selection box; stage camera at world 13.2 2.5 14.2 looking at 7.2 5.6 7.5. Viewport 1280×1040, crop 0,600 1100×400. |
+| shot-scale-reference.webp | scale-reference | 1100×400, 38 KB | Same set-up as shot-scene-elements, then click Person (scan selected), click the Splat row again so the scan shows its selection box; stage camera at world 9.2 2.1 12.2 looking at 5.7 3.45 7.4. Viewport 1280×1040, crop 0,600 1100×400. |
 | shot-ai-draft.webp | ai-draft | 760×904 | Start screen closed, IAS.draft.open(), the hut notes (100 words) set in Your text, textarea blurred; viewport 1280×1080, crop to the dialog .ias-dr 260,88 760×904 (retaken 2026-12-24: no picture options) |
 | shot-web-lookups.webp | web-lookups | 560×760, 43 KB | IAS.web.openSettings() on a fresh profile (everything off); viewport 1280×880, crop to the dialog .ias-web-dlg 360,60 560×760 |
-| shot-splat-editor.webp | splat-editor | 1232×832, 74 KB | place-story, Scene › On the stage, click Truck (3D scan), click Edit splat (under Gaussian splats, below Add to the scene), then Floaters → Find them inside the editor (it is an iframe: splat-editor/index.html). Viewport 1280×880, crop 24,24 1232×832. |
+| shot-splat-editor.webp | splat-editor | 1232×832, 74 KB | place-story, Scene › On the stage, add the stand-in scan with Add a file…, click Edit splat (under Gaussian splats, below Add to the scene), then Floaters → Find them inside the editor (it is an iframe: splat-editor/index.html). Viewport 1280×880, crop 24,24 1232×832. |
 | shot-templates.webp | templates | 1120×705, 64 KB | IAS.onboarding.showStart() (opens by itself on load), click the Civic chip, wait for the card pictures; viewport 1280×800, crop to the dialog box 80,16 1120×705 |
 | shot-template-version.webp | template-2d | 1120×440, 34 KB | Start screen, Civic chip, click the Flood risk card (civic-flood-risk); Kind of article left on Words & pictures (2D); viewport 1280×800, crop 80,16 1120×440 (dialog top down to just above How it works) |
 | shot-text-width.webp | text-width-pictures | 360×344, 10 KB | place-story, Publish › Look, click the Text width row to open it. Viewport 1280×1500; crop 0,856 360×344 (from the Title card row to the Pull quotes row). |
@@ -110,8 +110,6 @@ label and checked on an overlay drawn like the Help center (720 px wide, 26 px d
 opened on each article to check the picture loads and shows its dots. Old images: scratchpad `helpshots2/old/`.
 Earlier pass the same day: shot-editor, shot-templates, shot-brand, shot-ask-studio, shot-design-check, and the new
 shot-template-version, shot-text-width, shot-hotspot-editor, shot-block-editor, shot-story-sheet. (shot-calm-layout was removed with the calm layout on 2026-11-26.)
-Before release: the Truck (3D scan) test button is visible in shot-scene-elements and shot-scale-reference;
-retake those two after the test file and button are removed.
 
 ### Earlier status (2026-11-21)
 
@@ -121,8 +119,13 @@ Retaken: shot-editor, shot-templates, shot-scene-elements, shot-camera, shot-eff
 shot-text-slides, shot-article, shot-preview, shot-publish, shot-brand.
 New: shot-splat-editor, shot-title-card, shot-accent-colour, shot-closing-picture, shot-pull-quotes,
 shot-scale-reference, shot-design-check, shot-web-lookups, shot-ai-draft, shot-ask-studio.
-Before release: the Truck (3D scan) test button is visible in shot-scene-elements and
-shot-scale-reference — retake those two after the test file and button are removed.
+
+### The stand-in scan (2026-12-24)
+
+The three pictures with a splat (shot-scene-elements, shot-scale-reference, shot-splat-editor) use a scan made from
+our own CC0 library model `assets/library/museum/antique-camera.glb`: about 170,000 small splats sampled on its
+surface, a round patch of ground and, for the splat editor only, 450 loose specks. It is not shipped. Any scan
+you have the rights to works too. The old Truck sample was removed on 2026-12-24 because its licence was unclear.
 
 ## Rules
 

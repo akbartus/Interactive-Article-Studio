@@ -93,7 +93,7 @@
 #ias-se-block .ias-se-rows li > span { min-width: 0; display: flex; flex-direction: column; }
 #ias-se-block .ias-se-rows b { font: 600 12.5px var(--font-ui); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #ias-se-block .ias-se-rows em { font: normal 500 10.5px var(--font-mono); color: var(--accent-hover); text-transform: uppercase; letter-spacing: .08em; }
-#ias-se-block .ias-se-rows button { flex: none; white-space: nowrap; }
+#ias-se-block .ias-se-rows button { flex: none; width: auto; margin: 0; white-space: nowrap; }
 #ias-se-block .ias-se-rows button.ias-se-primary { background: #c73e29; border-color: #c73e29; color: #fff; }
 
 @media (max-width: 700px) {

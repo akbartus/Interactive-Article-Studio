@@ -335,6 +335,7 @@
   }
 
   function logout() {
+    try { IAS.autosave.forgetRefresh(); } catch (e) {}
     api("/api/auth/logout", {}).catch(function () {}).then(function () {
       var u = new URL(location.href);
       location.href = u.pathname + u.search; // keeps ?room= so the invite still works after logging in

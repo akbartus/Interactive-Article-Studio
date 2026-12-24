@@ -271,7 +271,7 @@ t("3M synthetic: parse, pack, project+rect, floaters, export", function () {
 });
 
 /* ── optional real file ── */
-var real = process.argv[2] || path.join(__dirname, "..", "test", "truck.splat");
+var real = process.argv[2] || path.join(__dirname, "..", "test", "tiny.splat");
 if (fs.existsSync(real)) t("real file " + path.basename(real), function () {
   var ab = toAB(fs.readFileSync(real)), t0 = Date.now(), d = D.parseSplat(ab), tp = Date.now() - t0;
   var out = D.encodeSplat(D.exportData(d, null, null));

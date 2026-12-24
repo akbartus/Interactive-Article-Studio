@@ -184,7 +184,7 @@
     var l = document.createElement("link");
     l.id = "ias-splat-editor-css";
     l.rel = "stylesheet";
-    l.href = "ias-splat-editor.css";
+    l.href = "ias-splat-editor.css?v=2026-12-24g";
     document.head.appendChild(l);
   }
 

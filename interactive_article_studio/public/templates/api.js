@@ -1067,7 +1067,7 @@
 
       /**
        * Adds a Gaussian splat (.splat) the same way the asset loader does.
-       * @param {string} url  e.g. api.assets.truckSplat
+       * @param {string} url  e.g. "uploads/my-scan.splat"
        * @param {{position?:number[], rotation?:number[], scale?:number|number[]}} [opts]
        * @returns {Promise<Element>} the container entity (id "splatN")
        */

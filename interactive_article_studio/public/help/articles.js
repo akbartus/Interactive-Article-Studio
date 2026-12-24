@@ -479,15 +479,15 @@ window.IAS.helpData = {
       keywords: ["upload", "import", "add model", "3d file", "glb", "gltf", "obj", "add object", "add picture", "add image", "insert", "assets", "drag and drop", "library", "models library"],
       img: {
         src: "help/img/shot-scene-elements.webp",
-        alt: "Scene › On the stage: the On stage list first, then Add to the scene with Add a file… and Something for scale opened, and the truck scan selected on the stage next to the stage tools",
+        alt: "Scene › On the stage: the On stage list first, then Add to the scene with Add a file… and Something for scale opened, and a scan of an antique camera selected on the stage",
         kind: "shot",
         callouts: [
           { n: 1, x: 13.4, y: 14, label: "Sections of **Scene**: On the stage, Pop-up pictures (3D stage), Light & mood, Make a 3D scan" },
-          { n: 2, x: 14.5, y: 23.8, label: "**On stage** lists what is in the scene; click a row to select it" },
-          { n: 3, x: 14, y: 68.4, label: "**Add to the scene** › **Add a file…** adds models, splats or pictures" },
-          { n: 4, x: 25.6, y: 71.8, label: "**Something for scale ▾** opens a person, car, bus or field at true size" },
+          { n: 2, x: 14.5, y: 23.2, label: "**On stage** lists what is in the scene; click a row to select it" },
+          { n: 3, x: 14, y: 67.8, label: "**Add to the scene** › **Add a file…** adds models, splats or pictures" },
+          { n: 4, x: 25.6, y: 71.2, label: "**Something for scale ▾** opens a person, car, bus or field at true size" },
           { n: 5, x: 36.1, y: 23.4, label: "Move / rotate / scale tools (**W**, **E**, **R**) and **Focus**" },
-          { n: 6, x: 78.9, y: 53.8, label: "The new object is selected: drag the coloured handles to place it" },
+          { n: 6, x: 78.6, y: 50, label: "The new object is selected: drag the coloured handles to place it" },
           { n: 7, x: 22.8, y: 7.2, label: "**?** opens help for this section" },
         ],
       },
@@ -698,7 +698,7 @@ window.IAS.helpData = {
       keywords: ["clean up", "cleanup", "edit splat", "splat editor", "floaters", "specks", "junk", "noise", "background", "crop", "trim", "cut", "delete points", "straighten", "upside down", "level", "rotate scan", "supersplat", "tidy", "fix scan"],
       img: {
         src: "help/img/shot-splat-editor.webp",
-        alt: "The splat editor with the truck scan: tools on the left, floaters found and shown in yellow, Straighten & move and View on the right",
+        alt: "The splat editor with a scan of an antique camera: tools on the left, floaters found and shown in yellow, Straighten & move and View on the right",
         kind: "shot",
         callouts: [
           { n: 1, x: 8.4, y: 20, label: "**Look**: drag to turn, scroll to zoom" },
@@ -1628,14 +1628,14 @@ window.IAS.helpData = {
       keywords: ["scale", "size", "how big", "person", "car", "bus", "school bus", "football field", "basketball court", "compare size", "reference", "true size"],
       img: {
         src: "help/img/shot-scale-reference.webp",
-        alt: "Scene › On the stage › Add to the scene with Something for scale opened, and a person with a “Person, 1.75 m” label standing next to the selected truck scan",
+        alt: "Scene › On the stage › Add to the scene with Something for scale opened, and a person with a “Person, 1.75 m” label standing next to the selected scan of an antique camera",
         kind: "shot",
         callouts: [
-          { n: 1, x: 29.9, y: 36.8, label: "**Something for scale ▾** opens the choices" },
-          { n: 2, x: 25.9, y: 73.3, label: "Pick **Person**, **Car**, **School bus**, **Football field** or **Basketball court**" },
-          { n: 3, x: 29.4, y: 92.8, label: "**Show a label** adds a tag like “Person, 1.75 m”" },
-          { n: 4, x: 51.5, y: 53, label: "The selected object" },
-          { n: 5, x: 93.5, y: 62, label: "The person at true size, with its label" },
+          { n: 1, x: 29.9, y: 35.3, label: "**Something for scale ▾** opens the choices" },
+          { n: 2, x: 25.9, y: 71.8, label: "Pick **Person**, **Car**, **School bus**, **Football field** or **Basketball court**" },
+          { n: 3, x: 29.4, y: 87.2, label: "**Show a label** adds a tag like “Person, 1.75 m”" },
+          { n: 4, x: 55.5, y: 52, label: "The selected object" },
+          { n: 5, x: 86, y: 50, label: "The person at true size, with its label" },
         ],
       },
       steps: [
@@ -1956,6 +1956,7 @@ window.IAS.helpData = {
       keywords: ["autosave", "recover", "restore", "crash", "lost work", "unsaved", "backup", "browser closed", "power cut", "recovery"],
       img: { src: "help/img/recovery.webp", alt: "Paper life ring catching falling pages", kind: "illus" },
       steps: [
+        "**Refreshing the page** keeps your place: the same article opens again at the same step. Closing the tab does not; use **Restore from autosave…** below.",
         "After a crash the studio asks **Recover unsaved work**. Click **Preview** to look, then **Restore**.",
         "Any time later: **Project** › **Restore from autosave…** shows all copies with time and picture.",
         "Click **Restore** on the one you want. **Discard** deletes a copy.",

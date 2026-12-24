@@ -963,6 +963,7 @@ try {
   }
   function onPageHide() {
     if (AS.simulateCrash) return; // test hook: leave the session "unclean"
+    refreshSave();
     sessMark(SID, { clean: true, beat: Date.now() });
     if (bc) try { bc.postMessage({ t: "bye", sid: SID }); } catch (e) {}
   }
@@ -1350,6 +1351,10 @@ try {
     fmtAgo: fmtAgo,
     collabActive: collabActive,
     session: SID,
+    // a promise: true when a browser refresh brought this tab's article back
+    refreshed: function () { return refreshed; },
+    // logging out: the next person in this tab must not get the article back
+    forgetRefresh: function () { AS.loggedOut = true; refreshDrop(); },
     _touched: function () {
       if (!ready) return;
       AS.dirty = true;
@@ -1390,6 +1395,98 @@ try {
         info.sids = keep.filter(Boolean);
         return info;
       });
+    });
+  }
+
+  // ── browser refresh: reopen the same article at the same step ──
+  // Leaving the page writes {article, identity, step} to sessionStorage (this tab only, and
+  // written at once, unlike IndexedDB). A reload reads it back; a new visit never does.
+  // Too big for sessionStorage: "json" is left out and this tab's newest snapshot is used.
+  var SS_REFRESH = "ias.tab.refresh";
+  var REFRESH_MAX = 2.4e6; // chars (sessionStorage is ~5 MB, UTF-16)
+  function refreshDrop() { try { sessionStorage.removeItem(SS_REFRESH); } catch (e) {} }
+  function articleIsEmpty(d) {
+    var a = (d && d.articleStructure) || {};
+    return !d || !((a.sections || []).length || (d.entities || []).length || (d.annotations || []).length || (d.cameraRecordings || []).length);
+  }
+  function refreshSave() {
+    if (AS.refresh) return; // refreshed again before the article was back: keep the first record
+    if (AS.loggedOut || collabActive()) return refreshDrop();
+    var d = null;
+    try { d = serialize(); } catch (e) {}
+    if (articleIsEmpty(d)) return refreshDrop();
+    var p = projInfo();
+    var rec = { ts: Date.now(), projectId: p.id, projectName: p.name, dirty: true, step: null, panel: null };
+    try { rec.dirty = !!(IAS.project && IAS.project.isDirty && IAS.project.isDirty()); } catch (e) {}
+    try { rec.step = IAS.nav.step(); rec.panel = IAS.nav.current().panelId; } catch (e) {}
+    refreshDrop();
+    var small = JSON.stringify(rec);
+    try {
+      var json = JSON.stringify(d);
+      if (json.length <= REFRESH_MAX) rec.json = json;
+      sessionStorage.setItem(SS_REFRESH, JSON.stringify(rec));
+    } catch (e) {
+      try { sessionStorage.setItem(SS_REFRESH, small); } catch (e2) {}
+    }
+  }
+  function refreshRead() {
+    try {
+      var nav = performance.getEntriesByType("navigation")[0];
+      if (!nav || (nav.type !== "reload" && nav.type !== "back_forward") || collabActive()) { refreshDrop(); return null; }
+      return JSON.parse(sessionStorage.getItem(SS_REFRESH) || "null");
+    } catch (e) { return null; }
+  }
+  AS.refresh = refreshRead();
+  var refreshEnd = null;
+  // resolves true when a refresh brought the article back (the start screen waits for this)
+  var refreshed = new Promise(function (res) { refreshEnd = res; });
+  if (!AS.refresh) refreshEnd(false);
+  function refreshJson(rec) {
+    if (rec.json) return Promise.resolve(rec.json);
+    return listSnapshots().then(function (l) {
+      var m = l.filter(function (x) { return TAB_SIDS.indexOf(x.sid) !== -1; })[0];
+      if (!m) throw new Error("no snapshot of this tab");
+      return readSnapshot(m.id);
+    });
+  }
+  function refreshRestore() {
+    var rec = AS.refresh;
+    if (!rec) return Promise.resolve(false);
+    return refreshJson(rec).then(function (json) {
+      // ias-start.js records the empty studio first, or "New article" would start from this one
+      var n = 0;
+      return new Promise(function (res) {
+        (function wait() {
+          if (!IAS.project || IAS.project.ready || n++ > 80) res(json);
+          else setTimeout(wait, 100);
+        })();
+      });
+    }).then(function (json) {
+      var blobs = blobCount(json);
+      IAS.history._apply(JSON.parse(json), { full: true });
+      try { IAS.project.setIdentity(rec.projectId, rec.projectName); } catch (e) {}
+      if (rec.dirty) try { IAS.project.markUnsaved(); } catch (e) {}
+      reset(); // (also marks a saved article as saved) the refreshed article is the start of undo, not a step
+      TAB_SIDS.forEach(function (s) { sessMark(s, { handled: true }); });
+      // the step fills the panel, so it opens once the restored parts are on the page
+      return new Promise(function (res) { setTimeout(res, 250); }).then(function () {
+        try {
+          if (rec.step) IAS.nav.goStep(rec.step, { focus: false, menu: false });
+          if (rec.panel && IAS.nav.current().panelId !== rec.panel) {
+            var b = document.querySelector('[data-sub="' + rec.panel + '"]');
+            if (b) b.click();
+          }
+        } catch (e) { console.warn("[IAS.autosave] step after refresh", e); }
+        if (blobs) IAS.toast && IAS.toast(blobs + " uploaded file(s) could not be kept over the refresh. Please add them again.", { kind: "warning", timeout: 9000 });
+        return true;
+      });
+    }).catch(function (e) {
+      console.warn("[IAS.autosave] refresh", e);
+      return false;
+    }).then(function (ok) {
+      AS.refresh = null;
+      refreshEnd(ok);
+      return ok;
     });
   }
 
@@ -1525,13 +1622,16 @@ try {
       // let SceneManager + initial UI settle before taking the baseline
       setTimeout(function () {
         if (!sm()) return setTimeout(start, 500);
-        var d;
-        try { d = serialize(); } catch (e) { d = null; }
-        current = d ? intern(d) : null;
-        ready = true;
-        emit();
-        startAutosave(d);
-      }, 1500);
+        refreshRestore().then(function (back) {
+          var d;
+          try { d = serialize(); } catch (e) { d = null; }
+          current = d ? intern(d) : null;
+          ready = true;
+          emit();
+          startAutosave(d);
+          if (back) setTimeout(function () { writeAutosave(false); }, 1500);
+        });
+      }, AS.refresh ? 600 : 1500);
     }
     if (scene && !scene.hasLoaded) scene.addEventListener("loaded", start, { once: true });
     else start();

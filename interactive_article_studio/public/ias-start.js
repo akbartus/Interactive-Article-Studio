@@ -1354,8 +1354,12 @@ try {
             // about to load, so don't put the template gallery over the join dialog.
             var invited = false;
             try { invited = new URLSearchParams(location.search).has("room"); } catch (e) {}
-            if (!invited && projectIsEmpty()) showStart();
-            else removeBootCover();
+            // After a browser refresh the article that was open comes back first (ias-story.js).
+            var back = IAS.autosave && IAS.autosave.refreshed ? IAS.autosave.refreshed() : Promise.resolve(false);
+            back.then(function (restored) {
+              if (!restored && !invited && projectIsEmpty()) showStart();
+              else removeBootCover();
+            });
           });
         }, 700);
       };
@@ -1423,6 +1427,7 @@ try {
   var state = {
     id: null, // server id (null = never saved / unsaved copy)
     name: UNTITLED,
+    unsavedUntil: 0,
     savedSnap: null, // serialized project when it was last saved / opened / reset
     savedName: UNTITLED,
     dirty: false,
@@ -2158,6 +2163,8 @@ try {
   function onHistoryChange(st) {
     if (st && st.size > 0 && Date.now() - saveNote.loadedAt > 4000) editSeen = true;
     if (st && st.size === 0) {
+      // the article came back after a browser refresh with unsaved work: it stays unsaved
+      if (Date.now() < state.unsavedUntil) return;
       // history (re)took a clean baseline: startup, or a project was loaded
       markClean(1300);
       return;
@@ -3010,6 +3017,10 @@ try {
       setMeta(id, name);
       scheduleDirty(0);
     },
+    /** After a browser refresh: the restored article still has unsaved work. */
+    markUnsaved: function () { state.unsavedUntil = Date.now() + 4000; state.savedSnap = ""; scheduleDirty(0); },
+    /** The empty studio was recorded (what a new article starts from): content may be loaded now. */
+    get ready() { return state.ready; },
     openTemplates: function () { openTemplateGallery(); },
     // open the Project menu (Help › "Show me")
     openMenu: function () { openMenu(0); },

@@ -56,7 +56,7 @@
   });
 
   var actions = {
-    truck: function () { return ed.load("../test/truck.splat"); },
+    truck: function () { return ed.load("../test/tiny.splat"); },
     synth: function () { var t0 = performance.now(); var b = SplatData.synthetic(3000000, 1); log("synth gen", Math.round(performance.now() - t0), "ms"); return ed.load(b, { name: "synthetic-3M.splat" }); },
     tests: function () { return runTests(); },
     bench: function () { return ed.benchmark({ frames: 120 }).then(function (r) { log("bench", JSON.stringify(r)); }); },
@@ -107,7 +107,7 @@
     function now() { return performance.now(); }
     var t0, r, info;
     log("— tests: truck —");
-    t0 = now(); info = await ed.load("../test/truck.splat"); M.truckLoadMs = Math.round(now() - t0);
+    t0 = now(); info = await ed.load("../test/tiny.splat"); M.truckLoadMs = Math.round(now() - t0);
     ok(info.count === 561174, "truck count " + info.count);
     ok(ed.stats().drawn > 500000, "sorted & drawn " + ed.stats().drawn);
     r = await ed.benchmark({ frames: 90 }); M.truckBench = r;

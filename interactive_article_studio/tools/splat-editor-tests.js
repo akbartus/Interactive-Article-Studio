@@ -143,12 +143,10 @@ if (fs.existsSync(tiny)) {
   eq(t.length, 32000, "tiny.splat is 1,000 splats");
   eq(Buffer.compare(t, makeTinySplat()), 0, "tiny.splat matches the generator");
 } else ok(false, "tiny.splat missing (run with --write-tiny)");
-var truck = path.join(testDir, "truck.splat");
-if (fs.existsSync(truck)) ok(fs.statSync(truck).size % 32 === 0, "truck.splat is whole rows");
 
 /* index.html loads the studio side once */
 var html = fs.readFileSync(path.join(pub, "index.html"), "utf8");
-eq((html.match(/<script src="ias-splat-editor\.js"><\/script>/g) || []).length, 1, "index.html loads ias-splat-editor.js once");
+eq((html.match(/<script src="ias-splat-editor\.js(?:\?v=[^"]*)?"><\/script>/g) || []).length, 1, "index.html loads ias-splat-editor.js once");
 
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

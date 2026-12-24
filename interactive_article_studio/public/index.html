@@ -57,7 +57,7 @@
     <script src="ias-help.js?v=2026-12-19b"></script>
     <!-- Accounts: login screen, account menu (top right), role hints. No-op without the server -->
     <link rel="stylesheet" href="ias-auth.css?v=2026-12-19b" />
-    <script src="ias-auth.js?v=2026-12-19b"></script>
+    <script src="ias-auth.js?v=2026-12-24g"></script>
     <!-- Local AI (Draft article from text): runtime is imported only when used -->
     <script type="importmap">
       { "imports": {
@@ -71,7 +71,7 @@
     <script src="ias-storysheet.js?v=2026-12-24d"></script>
     <script src="aframe.min.js"></script>
     <!-- scene extras + draw-call optimizer (was ias-scene-extras.js, ias-optimize.js) -->
-    <script src="ias-scene-core.js"></script>
+    <script src="ias-scene-core.js?v=2026-12-24g"></script>
     <script src="ias-perf.js?v=2026-12-19b"></script>
     <script src="post-processing.js"></script>
     <script src="postfx-kernel.js"></script>
@@ -93,7 +93,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
     <!-- IAS design system: all editor chrome styles + CSS tokens, safety-net UI, then the UX simplicity pass
          (was ias-ui.css, ias-safety.css, ias-ux.css; same order) -->
-    <link rel="stylesheet" href="ias-studio.css?v=2026-12-19m" />
+    <link rel="stylesheet" href="ias-studio.css?v=2026-12-24g" />
     <link rel="stylesheet" href="ias-simple-a1.css?v=2026-12-19b" />
     <link rel="stylesheet" href="ias-simple-a2.css?v=2026-12-19b" />
     <link rel="stylesheet" href="ias-simple-a3.css?v=2026-12-19b" />
@@ -3229,37 +3229,6 @@
             wasdEntity.setAttribute("wasd-controls", "acceleration", speed);
           });
         }
-        // "Truck (3D scan)": adds the sample Gaussian splat
-        document
-          .getElementById("preloadGS")
-          ?.addEventListener("click", function () {
-            const url = "splat-editor/test/truck.splat";
-            const splatEntity = document.createElement("a-entity");
-            let modelContainer = document.createElement("a-entity");
-            splatEntityId++; // unique id per preload (was reused: duplicate "splat0")
-            modelContainer.id = `splat${splatEntityId}`;
-            modelContainer.setAttribute("geometry", {
-              primitive: "box",
-              width: 5,
-              height: 5,
-              depth: 5,
-            });
-            modelContainer.setAttribute("material", {
-              color: "white",
-              wireframe: true,
-              side: THREE.DoubleSide,
-              transparent: true,
-              opacity: 0.1,
-              visible: false,
-            });
-            document.querySelector("a-scene").appendChild(modelContainer);
-            modelContainer.appendChild(splatEntity);
-            splatEntity.setAttribute("gaussian-splatting", `src: ${url};`);
-            // (Splat position/rotation sync removed: the ias-pivot wrapper keeps the splat inside its container.)
-            window.setTimeout(() => {
-              new Editor();
-            }, 100);
-          });
         document
           .getElementById("preloadGLTF")
           ?.addEventListener("click", function () {
@@ -6833,10 +6802,6 @@ ${articleStructure.sections.some((sec) => sec.type === "hotspot" && hotspotsList
           <div id="ias-scale-slot" class="ias-scale-slot" hidden></div>
         </div>
 
-        <label>Test file (for testing only)</label>
-        <div class="button-container">
-          <button id="preloadGS" title="A photo-real 3D scan (Gaussian splat) of a truck, for testing the splat editor">Truck (3D scan)</button>
-        </div>
         <hr />
 
         <!-- Text Annotations Subsection -->
@@ -8324,7 +8289,7 @@ ${articleStructure.sections.some((sec) => sec.type === "hotspot" && hotspotsList
     <script src="ias-core.js?v=2026-12-19b"></script>
     <script src="ias-toast.js?v=2026-12-19b"></script>
     <!-- undo/redo, shortcuts, preview, reader narration, scroll animations (was ias-history.js, ias-shortcuts.js, ias-preview.js, ias-reader.js, ias-animate.js) -->
-    <script src="ias-story.js?v=2026-12-19n"></script>
+    <script src="ias-story.js?v=2026-12-24g"></script>
     <script src="ias-2d-blocks.js?v=2026-12-19j"></script>
     <!-- plug-in interactive blocks (IAS2D_REGISTER, see ias-2d-blocks.js) -->
     <script src="ias-2d-x-reader.js?v=2026-12-19b"></script>
@@ -8334,7 +8299,7 @@ ${articleStructure.sections.some((sec) => sec.type === "hotspot" && hotspotsList
     <script src="templates/api.js?v=2026-12-19b"></script>
     <script>if (window.IAS && IAS.lazy && IAS.lazy.defer) IAS.lazy.defer("templates", "frame"); else document.write('<script src="templates/index.js"><\/script>');</script>
     <!-- start screen and project open/save (was ias-onboarding.js, ias-project.js) -->
-    <script src="ias-start.js?v=2026-12-19m"></script>
+    <script src="ias-start.js?v=2026-12-24g"></script>
     <script>if (window.IAS && IAS.lazy && IAS.lazy.defer) IAS.lazy.defer("publish", "frame"); else document.write('<script src="ias-publish.js"><\/script>');</script>
     <script>if (window.IAS && IAS.lazy && IAS.lazy.defer) IAS.lazy.defer("collab", "idle"); else document.write('<script src="ias-collab.js"><\/script>');</script>
     <!-- brand, design, checks, cinema, research, assistant, guide, trust (was ias-brand.js, ias-design.js, ias-layout-check.js, ias-design-check.js, ias-scale.js, ias-cinema.js, ias-web.js, ias-pubdata.js, ias-assistant.js, ias-ux.js, ias-guide.js, ias-clickedit.js, ias-trust.js) -->
@@ -8348,7 +8313,7 @@ ${articleStructure.sections.some((sec) => sec.type === "hotspot" && hotspotsList
     <script src="ias-campath.js?v=2026-12-19b"></script>
     <!-- data story, spreadsheet/PDF readers, files, audio text (was ias-datastory.js, ias-xlsx.js, ias-pdf.js, ias-files.js, ias-audio-text.js) -->
     <script src="ias-data-files.js?v=2026-12-19b"></script>
-    <script src="ias-splat-editor.js"></script>
+    <script src="ias-splat-editor.js?v=2026-12-24g"></script>
     <!-- live view of the section being added or edited, in the preview on the right -->
     <script src="ias-live-section.js?v=2026-12-19j"></script>
   </body>

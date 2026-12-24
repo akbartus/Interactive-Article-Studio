@@ -11,7 +11,6 @@ if your template uses a **CC-BY** library model, also credit it in the article (
 |---|---|---|---|---|
 | foresthouse.glb | bundled with Interactive Article Studio | project sample | 0.3 MB | _example |
 | sample_video.mp4 | bundled with Interactive Article Studio | project sample | 2.1 MB | _example |
-| truck.splat | bundled with Interactive Article Studio | project sample | 18 MB | (available as api.assets.truckSplat) |
 | ui-assets/hero-sample-project.png | generated for this project (ComfyUI) | project asset | 1.3 MB | _example |
 | templates/civic-city-budget/img/hero.jpg | generated for this project (ComfyUI, local) | project asset | 100 KB | civic-city-budget |
 | templates/civic-city-budget/img/closing.jpg | generated for this project (ComfyUI, local) | project asset | 106 KB | civic-city-budget |
