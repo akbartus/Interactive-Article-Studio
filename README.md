@@ -19,7 +19,7 @@ publish it on your own website. Free and open source. It runs in your browser.
 
 **Contents:** [Why it exists](#why-it-exists) · [How it works](#how-it-works) · [Features](#features) ·
 [Install](#install-and-run) · [Demo](#what-the-demo-can-and-cannot-do) · [AI models](#ai-models-where-they-come-from) ·
-[Limits](#limits) · [Settings](#settings) · [Developing](#developing) · [Licence](#licence)
+[Limits](#limits) · [Settings](#settings) · [Licence](#licence)
 
 ## Why it exists
 
@@ -238,17 +238,6 @@ All optional, set as environment variables:
 
 Projects, uploads and accounts are saved in the app folder (`database.db`, `public/uploads/`,
 `public/audio/`). Git ignores them. Back them up yourself.
-
-## Developing
-
-Plain JavaScript, no build step. The server is `server.js` and `server-*.js`; the studio is in `public/`.
-
-```sh
-npm test
-```
-
-- [Story file format](interactive_article_studio/docs/STORY-FORMAT.md)
-- [Story sheet examples](interactive_article_studio/docs/STORY-SHEET-EXAMPLES.md)
 
 ## Licence
 
