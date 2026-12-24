@@ -127,9 +127,11 @@ mapping, the flipbook timing, the 360 slicing geometry, the `.splat` conversion,
 and the FreeSplatter head decode. Each file argues one failure mode, and they
 are the silent ones — a transposed rotation still renders, it is just wrong.
 
-## Credits
+## Licence and credits
 
-WebSplat bundles code from two MIT-licensed projects: the `.splatv` viewer is
-a fork of [antimatter15/splaTV](https://github.com/antimatter15/splaTV), and the
-360 cubemap slicer is ported from Splat.js. Full notices in
+WebSplat is MIT-licensed ([`LICENSE`](LICENSE)). It includes code from other projects:
+the `.splatv` viewer is a fork of [antimatter15/splaTV](https://github.com/antimatter15/splaTV)
+(MIT), the 360 cubemap slicer is ported from Splat.js (MIT), the FreeSplatter stage is ported from
+[free-splatter.cpp](https://github.com/localai-org/free-splatter.cpp) (Apache 2.0), and its
+dequantisation from [ggml](https://github.com/ggml-org/ggml) (MIT). Full notices in
 [`docs/LICENSES.md`](docs/LICENSES.md).

@@ -38,16 +38,16 @@ standalone top bar would be missing).
 
 ## WebSplat itself
 
-**WebSplat's own licence is not yet stated in this folder.** There is no `LICENSE`
-file. The owner must add one (for example `LICENSE` next to `README.md`) before the
-studio is distributed with WebSplat included.
+WebSplat's own code is MIT-licensed: see `LICENSE` in this folder.
 
-## Bundled third-party code (MIT)
+## Bundled third-party code
 
 Full notices are in `docs/LICENSES.md`, which must stay with this folder.
 
 - splaTV, the `.splatv` viewer (`js/splatv_viewer.js`): MIT, © 2024 Kevin Kwok
 - Splat.js, the 360 cubemap slicer (`js/pano360.js`): MIT, © 2026 Stratum1 GmbH
+- free-splatter.cpp, the FreeSplatter stage (`js/splatter/`, `shaders/splatter/`): Apache-2.0
+- ggml, dequantisation (`js/splatter/dequant.js`): MIT, © 2023-2026 The ggml authors
 
 ## Optional model files (not included; place them beside the HTML in this folder)
 

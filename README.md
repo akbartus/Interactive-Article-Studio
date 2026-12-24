@@ -151,7 +151,7 @@ npm test
 
 ## Licence
 
-The studio's own code is MIT ([LICENSE](LICENSE)). Models, textures and libraries made by
+The studio's own code, including WebSplat, is MIT ([LICENSE](LICENSE)). Models, textures and libraries made by
 others keep their own licences: see
 [THIRD_PARTY_NOTICES.md](interactive_article_studio/THIRD_PARTY_NOTICES.md) and the
 [model library credits](interactive_article_studio/public/assets/library/CREDITS.md).
