@@ -1974,7 +1974,7 @@
 
   /* ───────────────────────── platform guides (Embed tab) ─────────────────────────
      kind: "plugin" (own tag + downloadable plugin/module), "html" (paste the HTML
-     embed code into an HTML/embed block), "link" (no iframes: share card + link).
+     embed code into an HTML/embed block).
      Menu names are kept generic on purpose; they differ between versions/setups. */
   var PLATFORMS = [
     { id: "wordpress", name: "WordPress / Newspack", kind: "plugin", badge: "Recommended", codeLabel: "Shortcode",
@@ -1995,44 +1995,11 @@
         "System › Manage › Plugins: enable “Content - Article Studio Embed”. Optionally set allowed domains, default height and lazy loading.",
         "Paste the tag above into an article (any editor) and save.",
       ] },
-    { id: "blox", name: "BLOX CMS (TownNews)", kind: "html",
+    { id: "wix", name: "Wix", kind: "html",
       steps: [
-        "In the BLOX admin, create an HTML / embed-code asset and paste the HTML embed code.",
-        "Attach it to your article, or place it in a block on the page.",
-        "Preview the article to check the height, then publish.",
-      ] },
-    { id: "arc", name: "Arc XP", kind: "html",
-      steps: [
-        "In the story editor, add an HTML block (or your organization's custom embed) and paste the HTML embed code.",
-        "If raw HTML is not available for your role, ask your Arc administrator to allow iframes from your story's host.",
-        "Preview, then publish.",
-      ] },
-    { id: "grove", name: "Grove (NPR)", kind: "html",
-      steps: [
-        "In the story, add an embed / HTML code block and paste the HTML embed code.",
-        "Preview the story to check the size, then publish.",
-      ] },
-    { id: "ghost", name: "Ghost", kind: "html",
-      steps: [
-        "In the post editor, add an HTML card and paste the HTML embed code.",
-        "Preview the post, then publish.",
-      ] },
-    { id: "builder", name: "Squarespace / Wix / Webflow", kind: "html",
-      steps: [
-        "Add a code / embed block (an “HTML embed” element) to the page and paste the HTML embed code.",
-        "If the builder asks for a block height, give it plenty: the story scrolls inside the frame.",
-        "Some plans allow custom code only on paid tiers.",
-      ] },
-    { id: "newsletter", name: "Substack / beehiiv", kind: "link",
-      steps: [
-        "Newsletter editors do not allow iframes, so readers open the story through a link.",
-        "Paste the story link on its own line. Where the editor offers a link preview, it shows the share card from the page's share tags.",
-        "Or insert the share image (Download share image) and link it to the story (Copy link).",
-      ] },
-    { id: "other", name: "Any other website", kind: "html",
-      steps: [
-        "Paste the HTML embed code into an HTML / embed block, or straight into the page's HTML.",
-        "Choose “Full screen height” above: scroll-driven stories feel best in a tall frame.",
+        "In the Wix editor, add an Embed HTML element to the page and paste the HTML embed code.",
+        "Drag the element tall enough: the story scrolls inside the frame.",
+        "Preview the page, then publish. Some custom code needs a paid Wix plan.",
       ] },
   ];
   var PLATFORM_NOTE = "Menu names vary by version and by how your site is set up; look for an HTML, code or embed block.";
@@ -2939,7 +2906,7 @@
     zip: ["Next: send this ZIP to your web person (by email or a file-sharing link), or unzip it and upload the folder to your website. ", "How to put it online", "share-download"],
     html: ["Next: give this page to your web team with the article’s pictures (uploads folder). For one package that works on its own, download the ZIP instead. ", "What is in each download", "share-download"],
     plugin: ["Next: in WordPress go to Plugins › Add New › Upload Plugin and choose this file. ", "WordPress steps", "embed-wordpress"],
-    share: ["Next: attach it to your social post or newsletter. ", null, null],
+    share: ["Next: attach it to your social post. ", null, null],
     video: ["Next: post it on social media, or keep it with the ZIP. ", null, null],
     story: ["Keep it somewhere safe. To open it later: Publish › Backup file › Open a backup file. ", null, null],
   };
@@ -3432,7 +3399,7 @@
   }
   function renderEmbed(p) {
     p.appendChild(el("h3", { text: "Embed in another page" }));
-    p.appendChild(el("p", { class: "iap-lead", text: "Put the article inside a news site, blog or CMS page. The article must be online first: your web person uploads the unzipped ZIP (from Download) to your website" + (server.ok ? ", or use the Preview link for colleagues" : "") + ". Then paste its address below." }));
+    p.appendChild(el("p", { class: "iap-lead", text: "Put the article inside a WordPress, Drupal, Joomla or Wix page. The article must be online first: your web person uploads the unzipped ZIP (from Download) to your website" + (server.ok ? ", or use the Preview link for colleagues" : "") + ". Then paste its address below." }));
     var wpHow = el("p", { class: "iap-small" });
     wpHow.appendChild(document.createTextNode("WordPress can’t take a ZIP of pages by itself: the folder goes on your web server (or a hosting service), and the shortcode below shows it in a post. "));
     wpHow.appendChild(helpLink("How to put it online", "share-download"));
@@ -3468,7 +3435,7 @@
       var t = el("span", { text: pl.name });
       if (pl.badge) t.appendChild(el("span", { class: "iap-badge", text: pl.badge }));
       l.appendChild(t);
-      l.appendChild(el("small", { text: pl.kind === "plugin" ? (pl.id === "drupal" ? "module" : "plugin") : pl.kind === "link" ? "link + share card" : "HTML embed" }));
+      l.appendChild(el("small", { text: pl.kind === "plugin" ? (pl.id === "drupal" ? "module" : "plugin") : "HTML embed" }));
       grid.appendChild(l);
     });
     fs.appendChild(grid);
@@ -3478,7 +3445,7 @@
     var oembedNote = el("div");
     p.appendChild(oembedNote);
 
-    // Share card (all platforms; essential for newsletters and social media)
+    // Share card (all platforms; for social media and pasted links)
     p.appendChild(el("h3", { text: "Share card", style: "margin-top:22px" }));
     p.appendChild(el("p", { class: "iap-lead", text: "A 1200 × 630 picture with the title over " + (twoD() ? "the title picture" : "the 3D view as it is on screen now") + ". ZIP downloads" + (server.ok ? " and preview links" : "") + " include it, so a pasted link can show a picture and title. (Details: share tags, Open Graph and Twitter card.)" }));
     var prevBox = el("div", { class: "iap-share" });
@@ -3534,12 +3501,10 @@
         bs.appendChild(btn(d.label, "", function () { var zb = zip.build(d.files()); download(zb, d.file); toast(d.done, "success", 7000); savedNote(plOut, d.file, fmtBytes(zb.size), pl.id === "wordpress" ? "plugin" : null, d.done); }));
         panel.appendChild(bs);
         panel.appendChild(plOut);
-      } else if (pl.kind === "html") {
+      } else {
         var code = codeBox("HTML embed code", embedCode(o), "iap-emb-code", true);
         bs.appendChild(btn("Copy embed code", "primary", function () { copyText(code.value, "Embed code"); }));
         panel.appendChild(bs);
-      } else {
-        panel.appendChild(note("No iframe here: use the link and the share card below."));
       }
       var ol = el("ol", { class: "iap-steps" });
       pl.steps.forEach(function (t) { ol.appendChild(el("li", { text: t })); });

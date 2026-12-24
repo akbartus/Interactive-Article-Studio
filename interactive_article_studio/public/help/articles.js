@@ -1293,7 +1293,7 @@ window.IAS.helpData = {
         "First comes **Before you publish** (see [[publish-check|Check before you publish]]). Fix what it lists, or click **Publish anyway**: it never stops you. A clean article shows **Ready to publish** and goes straight to the options below.",
         "**Download**: a ZIP of the finished article to upload to any web server. Best for newsrooms. After the download the box under the button says where the file went and what to do next ([[share-download|Where did my download go?]]).",
         "**Preview link** (only when the studio runs on your office computer; otherwise the tab is hidden): an instant link and QR code for colleagues on the same Wi-Fi, with optional reader stats. Not on the internet.",
-        "**Embed**: code to place an online article inside WordPress, Drupal, Joomla or any page, plus a share card for newsletters and social media.",
+        "**Embed**: code to place an online article inside WordPress, Drupal, Joomla or Wix, plus a share card for social media.",
         "**Video version** (3D articles only): a video of the camera flight for weak devices and social media.",
         "**Backup file**: one file with the whole project, to keep it or move it to another studio (**Save backup file** / **Open a backup file…**).",
       ],
@@ -1523,9 +1523,9 @@ window.IAS.helpData = {
     {
       id: "embed",
       cat: "publish",
-      title: "Embed in WordPress, Drupal, Joomla or any website",
-      summary: "Pick where you publish; copy the shortcode, Drupal or Joomla tag, or the iframe code. Newsletters get a share card + link.",
-      keywords: ["embed", "iframe", "wordpress", "newspack", "drupal", "joomla", "blox", "townnews", "arc xp", "grove", "ghost", "squarespace", "wix", "webflow", "substack", "beehiiv", "oembed", "cms", "shortcode", "plugin", "module", "insert into website", "blog"],
+      title: "Embed in WordPress, Drupal, Joomla or Wix",
+      summary: "Pick where you publish; copy the shortcode, Drupal or Joomla tag, or the embed code for Wix.",
+      keywords: ["embed", "iframe", "wordpress", "newspack", "drupal", "joomla", "wix", "oembed", "cms", "shortcode", "plugin", "module", "insert into website", "blog"],
       steps: [
         "Put the article online first: your web person uploads the unzipped ZIP to your website (WordPress can't take a ZIP of pages by itself; see [[share-download|Where did my download go?]]).",
         "Click **Publish** (top right) › **Embed** and paste the article address.",
@@ -1535,7 +1535,7 @@ window.IAS.helpData = {
         "Drupal 10/11: **Download Drupal module (.zip)**, add it (Extend › Add new module, or unzip into modules/custom) and install \"Article Studio Embed\".",
         "Drupal: in your text format turn on \"Article Studio embeds\" (after \"Limit allowed HTML\"), then paste the **Drupal tag** into the body.",
         "Joomla 4/5: install the plugin, enable \"Content - Article Studio Embed\", then paste the **Joomla tag**.",
-        "BLOX, Arc XP, Grove, Ghost, Squarespace, Wix, Webflow or any site: **Copy embed code** and paste it into an HTML / embed block.",
+        "Wix: **Copy embed code**, add an **Embed HTML** element to the page and paste it there.",
       ],
       tips: [
         "Menu names vary by version and by how a site is set up; look for an HTML, code or embed block.",
@@ -1547,14 +1547,14 @@ window.IAS.helpData = {
     {
       id: "share-card",
       cat: "publish",
-      title: "Share card for Substack, beehiiv and social media",
+      title: "Share card for social media",
       summary: "A 1200×630 picture plus share tags so a pasted link shows a rich preview.",
-      keywords: ["share card", "share image", "preview image", "open graph", "og:image", "twitter card", "social media", "substack", "beehiiv", "newsletter", "link preview"],
+      keywords: ["share card", "share image", "preview image", "open graph", "og:image", "twitter card", "social media", "link preview"],
       steps: [
         "Position the 3D view the way you want it to look in the picture.",
         "Click **Publish** (top right) › **Embed** and click **Make share image** (it is also made automatically the first time you export a ZIP or publish a link).",
         "ZIP files and preview links contain share-card.png and share tags (title, description, picture).",
-        "Newsletters (Substack, beehiiv) do not allow iframes: paste the story link on its own line, or insert the picture (**Download share image**) and link it (**Copy link**).",
+        "Sharing by hand? **Download share image** gives you the picture and **Copy link** the address.",
       ],
       tips: ["Social sites need the picture's full address. Preview links get it automatically; for a ZIP on your own server, check the preview with your site's link checker after uploading."],
       related: ["embed", "share-link"],
