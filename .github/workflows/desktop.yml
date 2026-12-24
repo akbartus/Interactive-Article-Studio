@@ -1,6 +1,6 @@
 # Builds the Interactive Article Studio desktop app for macOS (Apple Silicon +
-# Intel) and Windows (x64) on every version tag (v*), or by hand from the
-# Actions tab. Each target is built on its own OS/CPU so the native
+# Intel) and Windows (x64), by hand from the Actions tab. With "release" ticked
+# the tested files are put in a draft release, to check and publish. Each target is built on its own OS/CPU so the native
 # prebuilt addons (onnxruntime-node, sharp) match what ships.
 #
 # Optional repository secrets (builds are unsigned when they are missing):
@@ -14,9 +14,12 @@
 name: Desktop build
 
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      release:
+        description: Put the files in a draft release
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -92,9 +95,9 @@ jobs:
             echo "CSC_LINK=$WIN_CSC_LINK" >> "$GITHUB_ENV"
             echo "CSC_KEY_PASSWORD=$WIN_CSC_KEY_PASSWORD" >> "$GITHUB_ENV"
           else
-            # No certificate: electron-builder finds no identity and leaves the
-            # app unsigned (macOS: ad-hoc signed on Apple Silicon). Users then
-            # see the Gatekeeper / SmartScreen prompts.
+            # No certificate: macOS apps get an ad-hoc signature ("identity": "-"
+            # in package.json; remove that line to use a real certificate).
+            # Users see the Gatekeeper / SmartScreen prompts.
             echo "No signing certificate for $RUNNER_OS: building unsigned."
           fi
 
@@ -105,6 +108,10 @@ jobs:
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           GH_TOKEN: ""   # never publish from here; artifacts are uploaded below
+
+      - name: Check the macOS signature
+        if: runner.os == 'macOS'
+        run: codesign --verify --deep --strict --verbose=1 dist/mac*/*.app
 
       - name: Smoke test packaged app
         shell: bash
@@ -144,3 +151,31 @@ jobs:
             interactive_article_studio/dist/*.dmg
             interactive_article_studio/dist/*.zip
             interactive_article_studio/dist/*.exe
+
+  release:
+    name: Draft release
+    needs: build
+    if: inputs.release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Interactive-Article-Studio-*
+          path: files
+          merge-multiple: true
+
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./interactive_article_studio/package.json').version")
+          (cd files && sha256sum *)
+          gh release create "v$VERSION" files/* --draft --target "$GITHUB_SHA" \
+            --title "Interactive Article Studio $VERSION" --notes-file .github/release-notes.md
