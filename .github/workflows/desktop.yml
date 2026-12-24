@@ -115,6 +115,26 @@ jobs:
           cat "$IAS_SMOKE_OUT"
           grep -q '"ok": true' "$IAS_SMOKE_OUT"
 
+      - name: Install with the setup file and test the installed app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          IAS_SMOKE_OUT: ${{ runner.temp }}/smoke-installed.json
+        run: |
+          $setup = (Get-ChildItem dist/*-setup.exe)[0].FullName
+          Start-Process $setup -ArgumentList '/S', '/D=C:\ias-installed' -Wait
+          Start-Process 'C:\ias-installed\Interactive Article Studio.exe' -ArgumentList '--smoke-test' -Wait
+          $out = Get-Content $env:IAS_SMOKE_OUT -Raw
+          Write-Output $out
+          if (-not ($out | ConvertFrom-Json).ok) { exit 1 }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-${{ runner.os }}-${{ runner.arch }}
+          path: ${{ runner.temp }}/smoke*
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:

@@ -301,6 +301,12 @@ if (!app.requestSingleInstanceLock()) {
       );
       result.tts = tts && tts.success ? tts.audioUrl : `FAILED: ${tts && (tts.details || tts.error)}`;
       result.ok = result.projects === 200 && Boolean(tts && tts.success);
+      if (process.env.IAS_SMOKE_OUT) {
+        // a picture of the window, next to the result file
+        await new Promise((r) => setTimeout(r, 4000));
+        const shot = await Promise.race([wc.capturePage(), new Promise((r) => setTimeout(r, 15000, null))]);
+        if (shot && !shot.isEmpty()) fs.writeFileSync(`${process.env.IAS_SMOKE_OUT}.png`, shot.toPNG());
+      }
     } catch (err) {
       result.error = String(err && err.stack ? err.stack : err);
     }
