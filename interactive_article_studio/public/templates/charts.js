@@ -17,7 +17,7 @@
  * Colours: the article accent (IAS.articleDesign.accent()) for the highlighted series, grey
  * (theme.neutral) for the others; else the active brand kit (IAS.brand.get(): accent/secondary/
  * primary) when present, else a newsroom palette. Charts are static (no scroll-driven build-up: the exported
- * reader has no per-object frame hook). See templates/README.md › Charts.
+ * reader has no per-object frame hook).
  */
 (function () {
   "use strict";

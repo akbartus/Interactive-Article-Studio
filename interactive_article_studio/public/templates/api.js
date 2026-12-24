@@ -1,7 +1,6 @@
 /* IAS.templates — template registry + the stable, high-level "api" object
  * handed to every template's build(api) function.
  *
- * Template authors: read templates/README.md and copy templates/_example/.
  * You never need to touch editor internals; everything goes through `api`.
  *
  *   IAS.templates.register(def)  def = { id, title, category, inspiredBy,
@@ -1678,7 +1677,7 @@
         return i;
       },
 
-      // ── Animated article layouts (ias-animate.js; see README "Scroll animations") ──
+      // ── Animated article layouts (ias-animate.js) ──
       // Each is a text section with a `layout` + `data`; all accept title, html (intro),
       // background, height and anim {preset, intensity, direction, stagger}. Return the section index.
 

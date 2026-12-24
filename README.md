@@ -248,7 +248,6 @@ npm test
 
 - [Story file format](interactive_article_studio/docs/STORY-FORMAT.md)
 - [Story sheet examples](interactive_article_studio/docs/STORY-SHEET-EXAMPLES.md)
-- [How templates work](interactive_article_studio/public/templates/README.md)
 
 ## Licence
 

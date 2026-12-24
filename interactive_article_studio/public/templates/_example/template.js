@@ -1,7 +1,7 @@
 /* templates/_example/template.js — reference template ("Forest house sample").
  *
  * Copy this file to templates/<your-id>/template.js and change it. It shows
- * every api method once; see templates/README.md for the full reference.
+ * every api method once.
  * Plain JavaScript, classic script: no import/export, no TypeScript.
  * Everything runs inside build(api); never touch editor internals directly.
  */

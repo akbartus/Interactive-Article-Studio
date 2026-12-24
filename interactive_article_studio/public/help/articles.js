@@ -308,7 +308,7 @@ window.IAS.helpData = {
         "Tick **Don't show this at startup** if you don't want the gallery each time.",
         "On an empty stage, the **Start your article** card also offers **Start from a template**.",
       ],
-      related: ["start-article", "template-2d", "change-pictures", "title-card", "closing-picture", "template-authoring"],
+      related: ["start-article", "template-2d", "change-pictures", "title-card", "closing-picture"],
       panel: "ias-onb-start",
     },
     {
@@ -2174,24 +2174,6 @@ window.IAS.helpData = {
       tips: ["Shortcuts pause while you type in a text field (Ctrl/⌘+S still works)."],
       related: ["move-objects", "undo"],
     },
-    {
-      id: "template-authoring",
-      cat: "settings",
-      title: "Create your own template (for developers)",
-      summary: "Add a folder in templates/ with a template.js file; it appears in the gallery.",
-      keywords: ["make template", "create template", "custom template", "developer", "template.js", "register", "author", "newsroom template"],
-      steps: [
-        "Copy the folder **public/templates/_example** to **public/templates/your-id**.",
-        "In **template.js**, set id, title, category, description and the **build** function.",
-        "Add a thumbnail **thumb.png** (16:10, about 800×500, under ~250 KB).",
-        "Add your id to the ORDER list in **templates/index.js**.",
-        "Credit every asset in **ASSETS.md**; mark text to replace with [square brackets].",
-        "Test: **Project** › **New from template…**, Preview, Save/Open and export.",
-      ],
-      tips: ["Full details: public/templates/README.md."],
-      related: ["templates"],
-    },
-
     /* ───────────────────────────── FAQ ───────────────────────────── */
     {
       id: "faq-objects-behind-captions",

@@ -18,7 +18,7 @@ try {
 /* ===== was ias-onboarding.js ===== */
 try {
 /* IAS.onboarding — first-run "Start from a template" gallery (templates from
- * IAS.templates, see templates/README.md; plus Blank), legacy sample builder,
+ * IAS.templates; plus Blank), legacy sample builder,
  * 5-step coach-mark tour, and inline empty / blocked states.
  * Uses the editor's own functions (camera-movement-recorder, scroll-animator,
  * openArticleSectionModal/saveArticleSection, open3DSectionModal/save3DSection,
