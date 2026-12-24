@@ -16,10 +16,10 @@ and runs in the browser or as an app for Windows and Mac.
   </tr>
 </table>
 
-[Why I made it](#why-i-made-it) · [Features](#features) · [Install](#install) · [Demo](#demo) ·
+[Purpose](#purpose) · [Features](#features) · [Install](#install) · [Demo](#demo) ·
 [AI models](#ai-models) · [Limits](#limits) · [Settings](#settings) · [Licence](#licence)
 
-## Why I made it
+## Purpose
 
 Articles with moving charts, maps or 3D scenes usually need a developer and a designer. Many reporters
 and small newsrooms have neither. With this editor, one person can make such an article and put it on
