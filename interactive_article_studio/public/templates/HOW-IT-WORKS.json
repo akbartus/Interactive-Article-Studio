@@ -1,85 +1,149 @@
 {
  "_about": {
-  "what": "Drawings of the “How it works” strip in the template chooser (three steps). 3d: the 3D version; 2d: panels of the 2D version that have no picture of their own. nums: sample numbers shown on the picture, the same as in the template.",
-  "made": "2026-12, local AI (ComfyUI, Z-Image Turbo), paper-cut style as templates/*/2d/*-drawn.webp"
+  "what": "Drawings of the “How it works” strip in the template chooser: three steps, 3d for the 3D version, 2d for the 2D version. nums: sample numbers shown on the picture, the same as in the template.",
+  "made": "drawn in code: tools/how-drawings (node tools/how-drawings/build.mjs --json)"
  },
  "product-teardown": {
   "3d": [
    {
-    "src": "templates/product-teardown/how/3d1.webp?v=2",
-    "label": "The product at home"
+    "src": "templates/product-teardown/how/3d1.svg?v=3",
+    "label": "The product at home",
+    "alt": "A dark smart speaker with a light bar stands on a coffee table in a living room"
    },
    {
-    "src": "templates/product-teardown/how/3d2.webp?v=2",
-    "label": "Scroll: the camera goes part by part"
+    "src": "templates/product-teardown/how/3d2.svg?v=3",
+    "label": "Scroll: the camera goes part by part",
+    "alt": "The speaker is taken apart into six parts in a row, and the camera moves along them"
    },
    {
-    "src": "templates/product-teardown/how/3d3.webp?v=2",
-    "label": "What it costs to make"
+    "src": "templates/product-teardown/how/3d3.svg?v=3",
+    "label": "What it costs to make",
+    "alt": "The speaker in one piece with a price tag, next to six stacks of coins, one for each cost"
    }
   ],
   "2d": [
    {
-    "src": "templates/product-teardown/how/2d3.webp?v=2",
-    "n": 3
+    "src": "templates/product-teardown/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the speaker at home and a headline"
+   },
+   {
+    "src": "templates/product-teardown/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The six parts in a row, each with a numbered note; the note on the logic board is open"
+   },
+   {
+    "src": "templates/product-teardown/how/2d3.svg?v=3",
+    "n": 3,
+    "alt": "A bar chart of what each part costs with the logic board in red, and below it the finished speaker at home"
    }
   ]
  },
  "place-story": {
   "3d": [
    {
-    "src": "templates/place-story/how/3d1.webp?v=2",
-    "label": "High above: the whole valley"
+    "src": "templates/place-story/how/3d1.svg?v=3",
+    "label": "High above: the whole valley",
+    "alt": "A valley with three mountains, a river and a red-roofed cabin, seen from high above"
    },
    {
-    "src": "templates/place-story/how/3d2.webp?v=2",
-    "label": "Scroll: fly down the trail"
+    "src": "templates/place-story/how/3d2.svg?v=3",
+    "label": "Scroll: fly down the trail",
+    "alt": "The camera follows a dashed trail towards the cabin"
    },
    {
-    "src": "templates/place-story/how/3d3.webp?v=2",
-    "label": "Four stops, each with a caption"
+    "src": "templates/place-story/how/3d3.svg?v=3",
+    "label": "Four stops, each with a caption",
+    "alt": "The trail with four numbered stops and a caption card"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/place-story/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the valley and a headline"
+   },
+   {
+    "src": "templates/place-story/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same picture with a red frame zooming in on the cabin"
+   },
+   {
+    "src": "templates/place-story/how/2d3.svg?v=3",
+    "n": 3,
+    "alt": "A flat map of the valley with the trail and three numbered stops"
    }
   ]
  },
  "visual-investigation": {
   "3d": [
    {
-    "src": "templates/visual-investigation/how/3d1.webp?v=2",
-    "label": "The scene from straight above"
+    "src": "templates/visual-investigation/how/3d1.svg?v=3",
+    "label": "The scene from straight above",
+    "alt": "A street crossing seen from straight above, with a truck turning and a cyclist beside it"
    },
    {
-    "src": "templates/visual-investigation/how/3d2.webp?v=2",
-    "label": "Scroll through the seconds before"
+    "src": "templates/visual-investigation/how/3d2.svg?v=3",
+    "label": "Scroll through the seconds before",
+    "alt": "The same crossing with see-through copies of the truck and the cyclist at earlier seconds, and clocks above them"
    },
    {
-    "src": "templates/visual-investigation/how/3d3.webp?v=2",
-    "label": "Who could see it: cameras and witnesses"
+    "src": "templates/visual-investigation/how/3d3.svg?v=3",
+    "label": "Who could see it: cameras and witnesses",
+    "alt": "The same crossing with the view of two street cameras and three marked witnesses"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/visual-investigation/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the truck and the cyclist at the crossing, and a headline"
+   },
+   {
+    "src": "templates/visual-investigation/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same picture with three numbered notes, one of them tapped and open"
+   },
+   {
+    "src": "templates/visual-investigation/how/2d3.svg?v=3",
+    "n": 3,
+    "alt": "A timeline of three moments with small pictures of the crossing, then a wide closing picture"
    }
   ]
  },
  "data-story": {
   "3d": [
    {
-    "src": "templates/data-story/how/3d1.webp?v=2",
-    "label": "The whole chart as a 3D scene"
+    "src": "templates/data-story/how/3d1.svg?v=3",
+    "label": "The whole chart as a 3D scene",
+    "alt": "Five pairs of columns on a board, one pair for each way of commuting, seen from above"
    },
    {
-    "src": "templates/data-story/how/3d2.webp?v=2",
-    "label": "The camera visits each column"
+    "src": "templates/data-story/how/3d2.svg?v=3",
+    "label": "The camera visits each column",
+    "alt": "The film camera moves along a dashed line past all five pairs of columns"
    },
    {
-    "src": "templates/data-story/how/3d3.webp?v=2",
-    "label": "The surprise stands out"
+    "src": "templates/data-story/how/3d3.svg?v=3",
+    "label": "The surprise stands out",
+    "alt": "Close to the bus: its red column stands out, the other columns are pale"
    }
   ],
   "2d": [
    {
-    "src": "templates/data-story/how/2d2.webp?v=2",
-    "n": 2
+    "src": "templates/data-story/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the columns and the five ways of commuting, and a headline"
    },
    {
-    "src": "templates/data-story/how/2d3.webp?v=2",
+    "src": "templates/data-story/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same numbers as a flat chart, with three small pictures showing how it changes from step to step"
+   },
+   {
+    "src": "templates/data-story/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "A big number above a closing picture of the same columns",
     "nums": [
      "58% → 41%"
     ]
@@ -89,22 +153,36 @@
  "architecture-tour": {
   "3d": [
    {
-    "src": "templates/architecture-tour/how/3d1.webp?v=2",
-    "label": "From the street"
+    "src": "templates/architecture-tour/how/3d1.svg?v=3",
+    "label": "From the street",
+    "alt": "A white house with a timber tower and a roof terrace, seen from the street by a film camera"
    },
    {
-    "src": "templates/architecture-tour/how/3d2.webp?v=2",
-    "label": "Circle the house, climb to the roof"
+    "src": "templates/architecture-tour/how/3d2.svg?v=3",
+    "label": "Circle the house, climb to the roof",
+    "alt": "A dashed red line circles the same house and climbs to the camera on its roof terrace"
    },
    {
-    "src": "templates/architecture-tour/how/3d3.webp?v=2",
-    "label": "The house opens up: look inside"
+    "src": "templates/architecture-tour/how/3d3.svg?v=3",
+    "label": "The house opens up: look inside",
+    "alt": "The front wall of the same house swings open and shows the stairs, living room, bedroom and study"
    }
   ],
   "2d": [
    {
-    "src": "templates/architecture-tour/how/2d3.webp?v=2",
+    "src": "templates/architecture-tour/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the white house and a headline"
+   },
+   {
+    "src": "templates/architecture-tour/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same picture with three details marked; the roof terrace is framed in red and shown enlarged"
+   },
+   {
+    "src": "templates/architecture-tour/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Space for the big numbers above a closing picture of the house at dusk with its windows lit",
     "nums": [
      "210 m²",
      "$1.1M"
@@ -115,68 +193,108 @@
  "science-explainer": {
   "3d": [
    {
-    "src": "templates/science-explainer/how/3d1.webp?v=2",
-    "label": "The house, cut open"
+    "src": "templates/science-explainer/how/3d1.svg?v=3",
+    "label": "The house, cut open",
+    "alt": "A house cut open at the front, with a heat pump in the snow outside and coloured pipes between them"
    },
    {
-    "src": "templates/science-explainer/how/3d2.webp?v=2",
-    "label": "The camera stops at each stage"
+    "src": "templates/science-explainer/how/3d2.svg?v=3",
+    "label": "The camera stops at each stage",
+    "alt": "A film camera follows a dashed line past the four numbered stages of the heat pump"
    },
    {
-    "src": "templates/science-explainer/how/3d3.webp?v=2",
-    "label": "A close-up and one card per stage"
+    "src": "templates/science-explainer/how/3d3.svg?v=3",
+    "label": "A close-up and one card per stage",
+    "alt": "A close-up of the compressor and the outdoor unit with the card of stage two"
    }
   ],
   "2d": [
    {
-    "src": "templates/science-explainer/how/2d2.webp?v=2",
-    "n": 2
+    "src": "templates/science-explainer/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the cut-open house in the snow and a headline"
    },
    {
-    "src": "templates/science-explainer/how/2d3.webp?v=2",
-    "n": 3
+    "src": "templates/science-explainer/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same picture with four numbered notes; a hand taps note two and its text opens"
+   },
+   {
+    "src": "templates/science-explainer/how/2d3.svg?v=3",
+    "n": 3,
+    "alt": "A bar chart shown in two steps, the heat pump bar turning red, and a closing picture of the house"
    }
   ]
  },
  "history-timeline": {
   "3d": [
    {
-    "src": "templates/history-timeline/how/3d1.webp?v=2",
-    "label": "Start in 1825"
+    "src": "templates/history-timeline/how/3d1.svg?v=3",
+    "label": "Start in 1825",
+    "alt": "A small fishing harbour in 1825 with a cottage, a windmill on a hill, a wooden jetty and two boats"
    },
    {
-    "src": "templates/history-timeline/how/3d2.webp?v=2",
-    "label": "Glide from era to era"
+    "src": "templates/history-timeline/how/3d2.svg?v=3",
+    "label": "Glide from era to era",
+    "alt": "The camera follows a dated line past the same harbour in 1870, 1910 and 1965"
    },
    {
-    "src": "templates/history-timeline/how/3d3.webp?v=2",
-    "label": "Then and now, and what remains"
+    "src": "templates/history-timeline/how/3d3.svg?v=3",
+    "label": "Then and now, and what remains",
+    "alt": "The harbour in 1825 and in 2025 side by side; pins mark the cottage and the windmill that are still there"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/history-timeline/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the harbour today and a headline"
+   },
+   {
+    "src": "templates/history-timeline/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "A vertical timeline: the same harbour in 1870, 1910 and 1965, each with a date and a short text"
+   },
+   {
+    "src": "templates/history-timeline/how/2d3.svg?v=3",
+    "n": 3,
+    "alt": "A slider over one view of the harbour, 1825 on the left and 2025 on the right, and an evening picture below"
    }
   ]
  },
  "landscape-flyover": {
   "3d": [
    {
-    "src": "templates/landscape-flyover/how/3d1.webp?v=2",
-    "label": "The valley from downstream"
+    "src": "templates/landscape-flyover/how/3d1.svg?v=3",
+    "label": "The valley from downstream",
+    "alt": "A glacier valley seen from its mouth: a village, a river, a lake and the ice far up between the mountains"
    },
    {
-    "src": "templates/landscape-flyover/how/3d2.webp?v=2",
-    "label": "Fly over the old ice lines"
+    "src": "templates/landscape-flyover/how/3d2.svg?v=3",
+    "label": "Fly over the old ice lines",
+    "alt": "The camera flies up the valley along a dashed route, over two coloured lines that mark where the ice once ended"
    },
    {
-    "src": "templates/landscape-flyover/how/3d3.webp?v=2",
-    "label": "Before and after, side by side"
+    "src": "templates/landscape-flyover/how/3d3.svg?v=3",
+    "label": "Before and after, side by side",
+    "alt": "The same valley twice: full of ice before, and with a short glacier and a lake after"
    }
   ],
   "2d": [
    {
-    "src": "templates/landscape-flyover/how/2d2.webp?v=2",
-    "n": 2
+    "src": "templates/landscape-flyover/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the glacier valley and a headline"
    },
    {
-    "src": "templates/landscape-flyover/how/2d3.webp?v=2",
+    "src": "templates/landscape-flyover/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same picture with a slider: on the left the valley is full of ice, on the right the ice has gone back and left a lake"
+   },
+   {
+    "src": "templates/landscape-flyover/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Three big numbers with short notes, then a closing picture of the lake and the village",
     "nums": [
      "3.5 km",
      "50%",
@@ -188,26 +306,36 @@
  "sports-breakdown": {
   "3d": [
    {
-    "src": "templates/sports-breakdown/how/3d1.webp?v=2",
-    "label": "The whole pitch"
+    "src": "templates/sports-breakdown/how/3d1.svg?v=3",
+    "label": "The whole pitch",
+    "alt": "The whole football pitch from high above, with both goals, all the players and the ball's route in red"
    },
    {
-    "src": "templates/sports-breakdown/how/3d2.webp?v=2",
-    "label": "One stop per touch, behind the ball"
+    "src": "templates/sports-breakdown/how/3d2.svg?v=3",
+    "label": "One stop per touch, behind the ball",
+    "alt": "The camera stands behind the ball; five numbered pins mark the five touches on the way to the goal"
    },
    {
-    "src": "templates/sports-breakdown/how/3d3.webp?v=2",
-    "label": "The goal, seen from the goal line"
+    "src": "templates/sports-breakdown/how/3d3.svg?v=3",
+    "label": "The goal, seen from the goal line",
+    "alt": "The goal seen from the goal line: the ball is in the net behind the keeper"
    }
   ],
   "2d": [
    {
-    "src": "templates/sports-breakdown/how/2d2.webp?v=2",
-    "n": 2
+    "src": "templates/sports-breakdown/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the attack in front of the goal and a headline"
    },
    {
-    "src": "templates/sports-breakdown/how/2d3.webp?v=2",
+    "src": "templates/sports-breakdown/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "A flat diagram of the pitch; three small diagrams below show the red route growing touch by touch"
+   },
+   {
+    "src": "templates/sports-breakdown/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Space for the match numbers above a closing picture of the ball in the net",
     "nums": [
      "34 s",
      "9.4 m",
@@ -219,42 +347,72 @@
  "museum-object": {
   "3d": [
    {
-    "src": "templates/museum-object/how/3d1.webp?v=2",
-    "label": "One object, one light"
+    "src": "templates/museum-object/how/3d1.svg?v=3",
+    "label": "One object, one light",
+    "alt": "A painted jug on a plinth in a dark gallery, lit by one lamp"
    },
    {
-    "src": "templates/museum-object/how/3d2.webp?v=2",
-    "label": "Circle it, stop on the details"
+    "src": "templates/museum-object/how/3d2.svg?v=3",
+    "label": "Circle it, stop on the details",
+    "alt": "A film camera circles the jug on a dashed ring; three details of the jug are ringed in red"
    },
    {
-    "src": "templates/museum-object/how/3d3.webp?v=2",
-    "label": "Tap the pins to read its story"
+    "src": "templates/museum-object/how/3d3.svg?v=3",
+    "label": "Tap the pins to read its story",
+    "alt": "A close-up of the jug with three numbered pins; a hand taps one and its card opens"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/museum-object/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the jug under one lamp and a headline"
+   },
+   {
+    "src": "templates/museum-object/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The jug closer up with four numbered notes; a hand taps note one and its text opens"
+   },
+   {
+    "src": "templates/museum-object/how/2d3.svg?v=3",
+    "n": 3,
+    "alt": "A timeline of four dated events with small pictures, then a closing picture of visitors looking at the jug"
    }
   ]
  },
  "travel-guide": {
   "3d": [
    {
-    "src": "templates/travel-guide/how/3d1.webp?v=2",
-    "label": "Drop in from above"
+    "src": "templates/travel-guide/how/3d1.svg?v=3",
+    "label": "Drop in from above",
+    "alt": "An old town street with a yellow tram, a market and a windmill, seen from high above by a camera that is coming down"
    },
    {
-    "src": "templates/travel-guide/how/3d2.webp?v=2",
-    "label": "Walk the street, stop by stop"
+    "src": "templates/travel-guide/how/3d2.svg?v=3",
+    "label": "Walk the street, stop by stop",
+    "alt": "The camera walks along the street on a dashed red line past the café, the market and the tram stop to the windmill"
    },
    {
-    "src": "templates/travel-guide/how/3d3.webp?v=2",
-    "label": "Map, prices and tips"
+    "src": "templates/travel-guide/how/3d3.svg?v=3",
+    "label": "Map, prices and tips",
+    "alt": "The same street with a small map, a card with tram and bike prices and a card with tips"
    }
   ],
   "2d": [
    {
-    "src": "templates/travel-guide/how/2d2.webp?v=2",
-    "n": 2
+    "src": "templates/travel-guide/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the old town street and a headline"
    },
    {
-    "src": "templates/travel-guide/how/2d3.webp?v=2",
+    "src": "templates/travel-guide/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "A flat map of the same street: the red route has reached the third stop, the rest is still dotted"
+   },
+   {
+    "src": "templates/travel-guide/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Three price and time figures for tram, bike and travel time, above a closing picture of the street and windmill in the evening",
     "nums": [
      "€2.40",
      "€15",
@@ -266,22 +424,36 @@
  "property-tour": {
   "3d": [
    {
-    "src": "templates/property-tour/how/3d1.webp?v=2",
-    "label": "Sweep round the house"
+    "src": "templates/property-tour/how/3d1.svg?v=3",
+    "label": "Sweep round the house",
+    "alt": "A red-roofed family house with a dashed red line sweeping round it and a film camera on the line"
    },
    {
-    "src": "templates/property-tour/how/3d2.webp?v=2",
-    "label": "Walk through every room"
+    "src": "templates/property-tour/how/3d2.svg?v=3",
+    "label": "Walk through every room",
+    "alt": "The same house with its front wall open; a dashed red line leads through the living room, kitchen, bathroom and bedroom"
    },
    {
-    "src": "templates/property-tour/how/3d3.webp?v=2",
-    "label": "Garden, key facts and a viewing"
+    "src": "templates/property-tour/how/3d3.svg?v=3",
+    "label": "Garden, key facts and a viewing",
+    "alt": "The garden behind the same house, with a card of key facts and a calendar with the viewing day in red"
    }
   ],
   "2d": [
    {
-    "src": "templates/property-tour/how/2d3.webp?v=2",
+    "src": "templates/property-tour/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the red-roofed house and a headline"
+   },
+   {
+    "src": "templates/property-tour/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same house opened up, with a numbered note in every room; a hand taps note 2 and its text opens"
+   },
+   {
+    "src": "templates/property-tour/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Space for the big numbers above a closing picture of the garden and the house at dusk",
     "nums": [
      "4 beds",
      "186 m²",
@@ -293,22 +465,36 @@
  "space-explainer": {
   "3d": [
    {
-    "src": "templates/space-explainer/how/3d1.webp?v=2",
-    "label": "Lift-off at the pad"
+    "src": "templates/space-explainer/how/3d1.svg?v=3",
+    "label": "Lift-off at the pad",
+    "alt": "A white and red rocket lifts off from the launch pad on top of the Earth"
    },
    {
-    "src": "templates/space-explainer/how/3d2.webp?v=2",
-    "label": "Follow the route to the Moon"
+    "src": "templates/space-explainer/how/3d2.svg?v=3",
+    "label": "Follow the route to the Moon",
+    "alt": "The rocket flies along a dashed red route from the Earth to the Moon"
    },
    {
-    "src": "templates/space-explainer/how/3d3.webp?v=2",
-    "label": "The rover at the south pole"
+    "src": "templates/space-explainer/how/3d3.svg?v=3",
+    "label": "The rover at the south pole",
+    "alt": "The rover stands at the Moon's south pole with the Earth behind it"
    }
   ],
   "2d": [
    {
-    "src": "templates/space-explainer/how/2d3.webp?v=2",
+    "src": "templates/space-explainer/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the Earth, the rocket and the Moon above a headline"
+   },
+   {
+    "src": "templates/space-explainer/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same picture with the route and three numbered notes; a hand taps note 2 and its text opens"
+   },
+   {
+    "src": "templates/space-explainer/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Two big numbers, then a closing picture of the rover on the Moon with the Earth in the sky",
     "nums": [
      "384,400 km",
      "3 days"
@@ -319,22 +505,36 @@
  "brand-launch": {
   "3d": [
    {
-    "src": "templates/brand-launch/how/3d1.webp?v=2",
-    "label": "The reveal"
+    "src": "templates/brand-launch/how/3d1.svg?v=3",
+    "label": "The reveal",
+    "alt": "Copper-coloured headphones on a white plinth, lit by two spotlights on a stage"
    },
    {
-    "src": "templates/brand-launch/how/3d2.webp?v=2",
-    "label": "Move round every feature"
+    "src": "templates/brand-launch/how/3d2.svg?v=3",
+    "label": "Move round every feature",
+    "alt": "The camera moves round the headphones past five numbered details"
    },
    {
-    "src": "templates/brand-launch/how/3d3.webp?v=2",
-    "label": "Colours, price and pre-order"
+    "src": "templates/brand-launch/how/3d3.svg?v=3",
+    "label": "Colours, price and pre-order",
+    "alt": "The same headphones in four colours on four plinths, with a price tag and a pre-order button"
    }
   ],
   "2d": [
    {
-    "src": "templates/brand-launch/how/2d3.webp?v=2",
+    "src": "templates/brand-launch/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the headphones and a headline"
+   },
+   {
+    "src": "templates/brand-launch/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The headphones close up with five numbered notes; the note on the touch controls is open"
+   },
+   {
+    "src": "templates/brand-launch/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Three big numbers for battery life, weight and price, and a closing picture of the headphones",
     "nums": [
      "60 h",
      "250 g",
@@ -346,22 +546,36 @@
  "wildlife-habitat": {
   "3d": [
    {
-    "src": "templates/wildlife-habitat/how/3d1.webp?v=2",
-    "label": "High over the valley"
+    "src": "templates/wildlife-habitat/how/3d1.svg?v=3",
+    "label": "High over the valley",
+    "alt": "A wooded valley with a waterfall, a river and small animals, seen from high above"
    },
    {
-    "src": "templates/wildlife-habitat/how/3d2.webp?v=2",
-    "label": "Follow the river, meet each animal"
+    "src": "templates/wildlife-habitat/how/3d2.svg?v=3",
+    "label": "Follow the river, meet each animal",
+    "alt": "The camera follows the river along a dashed line, past the wolf, the bear, the deer, the fox and the rabbit"
    },
    {
-    "src": "templates/wildlife-habitat/how/3d3.webp?v=2",
-    "label": "Who eats whom"
+    "src": "templates/wildlife-habitat/how/3d3.svg?v=3",
+    "label": "Who eats whom",
+    "alt": "Red arrows lead from each food to the animal that eats it: rabbit to fox, deer to wolf, trout to bear"
    }
   ],
   "2d": [
    {
-    "src": "templates/wildlife-habitat/how/2d3.webp?v=2",
+    "src": "templates/wildlife-habitat/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the valley and its animals and a headline"
+   },
+   {
+    "src": "templates/wildlife-habitat/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same picture with four numbered notes; a finger taps one and its text opens"
+   },
+   {
+    "src": "templates/wildlife-habitat/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Three big numbers with short notes, then a closing picture of the animals by the river",
     "nums": [
      "7",
      "420",
@@ -373,22 +587,31 @@
  "infographics": {
   "3d": [
    {
-    "src": "templates/infographics/how/3d1.webp?v=2",
-    "label": "A ring of 3D charts"
+    "src": "templates/infographics/how/3d1.svg?v=3",
+    "label": "A ring of 3D charts",
+    "alt": "Six different 3D charts standing in a ring on a round board, seen from above"
    },
    {
-    "src": "templates/infographics/how/3d2.webp?v=2",
-    "label": "The camera stops at each chart"
+    "src": "templates/infographics/how/3d2.svg?v=3",
+    "label": "The camera stops at each chart",
+    "alt": "The film camera in the middle turns along a dashed circle, with a numbered stop at each of the six charts"
    },
    {
-    "src": "templates/infographics/how/3d3.webp?v=2",
-    "label": "One chart, one clear message"
+    "src": "templates/infographics/how/3d3.svg?v=3",
+    "label": "One chart, one clear message",
+    "alt": "Close to one chart: the tallest column is red, with a caption card beside it"
    }
   ],
   "2d": [
    {
-    "src": "templates/infographics/how/2d2.webp?v=2",
+    "src": "templates/infographics/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the six charts and a headline"
+   },
+   {
+    "src": "templates/infographics/how/2d2.svg?v=3",
     "n": 2,
+    "alt": "Three big numbers with a small drawing under each, above the picture of the charts",
     "nums": [
      "412,000",
      "€1,240",
@@ -396,50 +619,81 @@
     ]
    },
    {
-    "src": "templates/infographics/how/2d3.webp?v=2",
-    "n": 3
+    "src": "templates/infographics/how/2d3.svg?v=3",
+    "n": 3,
+    "alt": "The new homes as a flat chart, three small pictures of its steps, and the closing picture below"
    }
   ]
  },
  "article-product": {
   "3d": [
    {
-    "src": "templates/article-product/how/3d1.webp?v=2",
-    "label": "The product, big and first"
+    "src": "templates/article-product/how/3d1.svg?v=3",
+    "label": "The product, big and first",
+    "alt": "A sage-green portable speaker stands big on a rock by a mountain lake"
    },
    {
-    "src": "templates/article-product/how/3d2.webp?v=2",
-    "label": "Turn it and see each feature"
+    "src": "templates/article-product/how/3d2.svg?v=3",
+    "label": "Turn it and see each feature",
+    "alt": "The camera circles the speaker, and four numbered pins mark its features"
    },
    {
-    "src": "templates/article-product/how/3d3.webp?v=2",
-    "label": "Old and new compared"
+    "src": "templates/article-product/how/3d3.svg?v=3",
+    "label": "Old and new compared",
+    "alt": "The old grey box speaker with a handle next to the new round green one"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/article-product/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the green speaker by the lake and a headline"
+   },
+   {
+    "src": "templates/article-product/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The speaker close up with four numbered notes; the note on its buttons is open"
+   },
+   {
+    "src": "templates/article-product/how/2d3.svg?v=3",
+    "n": 3,
+    "alt": "A slider between the old grey speaker and the new green one in the same place, and a closing picture below"
    }
   ]
  },
  "article-data-brief": {
   "3d": [
    {
-    "src": "templates/article-data-brief/how/3d1.webp?v=2",
-    "label": "What the numbers are about"
+    "src": "templates/article-data-brief/how/3d1.svg?v=3",
+    "label": "What the numbers are about",
+    "alt": "A street of six houses with solar panels on their roofs; the columns behind them have not grown yet"
    },
    {
-    "src": "templates/article-data-brief/how/3d2.webp?v=2",
-    "label": "Columns grow as readers scroll"
+    "src": "templates/article-data-brief/how/3d2.svg?v=3",
+    "label": "Columns grow as readers scroll",
+    "alt": "Columns grow behind the houses, one for each year; dashed outlines show how high the last ones will be"
    },
    {
-    "src": "templates/article-data-brief/how/3d3.webp?v=2",
-    "label": "The key finding"
+    "src": "templates/article-data-brief/how/3d3.svg?v=3",
+    "label": "The key finding",
+    "alt": "All columns are full height and the red one, the year of the jump, stands out beside a caption card"
    }
   ],
   "2d": [
    {
-    "src": "templates/article-data-brief/how/2d2.webp?v=2",
-    "n": 2
+    "src": "templates/article-data-brief/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the solar houses and the columns, and a headline"
    },
    {
-    "src": "templates/article-data-brief/how/2d3.webp?v=2",
+    "src": "templates/article-data-brief/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "The same numbers as a flat chart, with three small pictures showing how it changes from step to step"
+   },
+   {
+    "src": "templates/article-data-brief/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Three big numbers with a small drawing under each, above a closing picture of the same street",
     "nums": [
      "12,400",
      "61 MW",
@@ -451,26 +705,36 @@
  "civic-flood-risk": {
   "3d": [
    {
-    "src": "templates/civic-flood-risk/how/3d1.webp?v=2",
-    "label": "The town and the river"
+    "src": "templates/civic-flood-risk/how/3d1.svg?v=3",
+    "label": "The town and the river",
+    "alt": "A small town beside a river, with a school on the hill behind it"
    },
    {
-    "src": "templates/civic-flood-risk/how/3d2.webp?v=2",
-    "label": "See how deep the water gets"
+    "src": "templates/civic-flood-risk/how/3d2.svg?v=3",
+    "label": "See how deep the water gets",
+    "alt": "The same town with the river over its banks: water stands halfway up the doors, next to a red and white depth gauge"
    },
    {
-    "src": "templates/civic-flood-risk/how/3d3.webp?v=2",
-    "label": "The way to the shelter"
+    "src": "templates/civic-flood-risk/how/3d3.svg?v=3",
+    "label": "The way to the shelter",
+    "alt": "The same flooded town with a dashed red route from a house by the river up the hill to the shelter"
    }
   ],
   "2d": [
    {
-    "src": "templates/civic-flood-risk/how/2d2.webp?v=2",
-    "n": 2
+    "src": "templates/civic-flood-risk/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the town by the river and a headline"
    },
    {
-    "src": "templates/civic-flood-risk/how/2d3.webp?v=2",
+    "src": "templates/civic-flood-risk/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "A flat map of the same town with the flooded streets in blue; the red route has reached the second stop on the way to the shelter"
+   },
+   {
+    "src": "templates/civic-flood-risk/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "One hundred small houses, 26 of them red, above a closing picture of the flooded town in the evening",
     "nums": [
      "26 in 100"
     ]
@@ -480,22 +744,36 @@
  "civic-development": {
   "3d": [
    {
-    "src": "templates/civic-development/how/3d1.webp?v=2",
-    "label": "The site today"
+    "src": "templates/civic-development/how/3d1.svg?v=3",
+    "label": "The site today",
+    "alt": "A car park with a planning notice between two brick shops, seen from above by a film camera"
    },
    {
-    "src": "templates/civic-development/how/3d2.webp?v=2",
-    "label": "The plan, at its real height"
+    "src": "templates/civic-development/how/3d2.svg?v=3",
+    "label": "The plan, at its real height",
+    "alt": "The planned five-storey building stands on the same site; a red mark shows its height above the dashed line allowed today"
    },
    {
-    "src": "templates/civic-development/how/3d3.webp?v=2",
-    "label": "How to have your say"
+    "src": "templates/civic-development/how/3d3.svg?v=3",
+    "label": "How to have your say",
+    "alt": "Residents talk at a notice board in front of the planned building, with a caption card"
    }
   ],
   "2d": [
    {
-    "src": "templates/civic-development/how/2d3.webp?v=2",
+    "src": "templates/civic-development/how/2d1.svg?v=3",
+    "n": 1,
+    "alt": "An article page with a big picture of the car park between two shops and a headline"
+   },
+   {
+    "src": "templates/civic-development/how/2d2.svg?v=3",
+    "n": 2,
+    "alt": "A slider on the same picture: the car park today on the left, the planned building on the right"
+   },
+   {
+    "src": "templates/civic-development/how/2d3.svg?v=3",
     "n": 3,
+    "alt": "Space for the big numbers above a closing picture of residents in front of the planned building",
     "nums": [
      "142 homes",
      "62 ft",
@@ -507,101 +785,110 @@
  "article-longform": {
   "2d": [
    {
-    "src": "templates/article-longform/how/2d1.webp?v=2",
+    "src": "templates/article-longform/how/2d1.svg?v=3",
+    "n": 1,
     "label": "Big picture and opening text",
-    "n": 1
+    "alt": "An article page with a big picture of a small red car ferry crossing a river between two landings, and the opening text below"
    },
    {
-    "src": "templates/article-longform/how/2d2.webp?v=2",
+    "src": "templates/article-longform/how/2d2.svg?v=3",
+    "n": 2,
     "label": "A picture stays while the text scrolls",
-    "n": 2
+    "alt": "The picture of the ferry and its ferryman stays on the left while text cards scroll past on the right"
    },
    {
-    "src": "templates/article-longform/how/2d3.webp?v=2",
+    "src": "templates/article-longform/how/2d3.svg?v=3",
+    "n": 3,
     "label": "A pull quote and a quiet ending",
-    "n": 3
+    "alt": "A page with large quotation marks above the quote, then the empty ferry moored at the village landing in the evening"
    }
   ]
  },
  "article-photo-essay": {
   "2d": [
    {
-    "src": "templates/article-photo-essay/how/2d1.webp?v=2",
+    "src": "templates/article-photo-essay/how/2d1.svg?v=3",
+    "n": 1,
     "label": "One picture fills the screen",
-    "n": 1
+    "alt": "One photo of salt pans at sunset, with a shed, white salt cones and two workers, fills the whole screen"
    },
    {
-    "src": "templates/article-photo-essay/how/2d2.webp?v=2",
+    "src": "templates/article-photo-essay/how/2d2.svg?v=3",
+    "n": 2,
     "label": "Short text passes over the picture",
-    "n": 2
+    "alt": "The same photo stays in place while a short text moves up over it"
    },
    {
-    "src": "templates/article-photo-essay/how/2d3.webp?v=2",
+    "src": "templates/article-photo-essay/how/2d3.svg?v=3",
+    "n": 3,
     "label": "A strip of pictures to swipe",
-    "n": 3
+    "alt": "A row of photos from the same salt pans, the salt cones, a worker raking and the shed, with a hand swiping sideways"
    }
   ]
  },
  "article-listicle": {
   "2d": [
    {
-    "src": "templates/article-listicle/how/2d1.webp?v=2",
+    "src": "templates/article-listicle/how/2d1.svg?v=3",
+    "n": 1,
     "label": "Title and what the list is about",
-    "n": 1
+    "alt": "An article page with a rider and a bicycle, a headline, and the four numbered cards of the list below it"
    },
    {
-    "src": "templates/article-listicle/how/2d2.webp?v=2",
-    "label": "Numbered cards slide in",
+    "src": "templates/article-listicle/how/2d2.svg?v=3",
     "n": 2,
-    "dots": [
-     [
-      0.12,
-      0.23
-     ]
-    ]
+    "label": "Numbered cards slide in",
+    "alt": "The numbered cards slide in one after another from the left and the right"
    },
    {
-    "src": "templates/article-listicle/how/2d3.webp?v=2",
+    "src": "templates/article-listicle/how/2d3.svg?v=3",
+    "n": 3,
     "label": "A checklist to finish",
-    "n": 3
+    "alt": "The same four cards as a checklist: all are ticked, and a hand has just ticked the last one"
    }
   ]
  },
  "article-qa": {
   "2d": [
    {
-    "src": "templates/article-qa/how/2d1.webp?v=2",
+    "src": "templates/article-qa/how/2d1.svg?v=3",
+    "n": 1,
     "label": "A big portrait",
-    "n": 1
+    "alt": "An article page with a big portrait of a mapmaker in front of a map of city trees, and a headline"
    },
    {
-    "src": "templates/article-qa/how/2d2.webp?v=2",
+    "src": "templates/article-qa/how/2d2.svg?v=3",
+    "n": 2,
     "label": "Question, then answer",
-    "n": 2
+    "alt": "Two questions, each followed by the mapmaker's answer beside a small portrait"
    },
    {
-    "src": "templates/article-qa/how/2d3.webp?v=2",
+    "src": "templates/article-qa/how/2d3.svg?v=3",
+    "n": 3,
     "label": "A pull quote and who they are",
-    "n": 3
+    "alt": "A large pull quote, and below it a box with the mapmaker's portrait and a short biography"
    }
   ]
  },
  "article-timeline": {
   "2d": [
    {
-    "src": "templates/article-timeline/how/2d1.webp?v=2",
+    "src": "templates/article-timeline/how/2d1.svg?v=3",
+    "n": 1,
     "label": "Dated cards, swipe through time",
-    "n": 1
+    "alt": "A row of dated cards showing one street in 1895, 1923 and 2025, with a hand swiping"
    },
    {
-    "src": "templates/article-timeline/how/2d2.webp?v=2",
+    "src": "templates/article-timeline/how/2d2.svg?v=3",
+    "n": 2,
     "label": "The picture changes with each date",
-    "n": 2
+    "alt": "The street in 1971 with cars and no tram; a row of dates below shows how the picture changes"
    },
    {
-    "src": "templates/article-timeline/how/2d3.webp?v=2",
-    "label": "Key numbers and what comes next",
+    "src": "templates/article-timeline/how/2d3.svg?v=3",
     "n": 3,
+    "label": "Key numbers and what comes next",
+    "alt": "The street today with a modern tram and riders; below, the line's map with a dashed red extension to come",
     "nums": [
      "130 years",
      "80k riders"
@@ -612,19 +899,22 @@
  "article-before-after": {
   "2d": [
    {
-    "src": "templates/article-before-after/how/2d1.webp?v=2",
+    "src": "templates/article-before-after/how/2d1.svg?v=3",
+    "n": 1,
     "label": "The place as it was",
-    "n": 1
+    "alt": "An article page with a picture of a grey street packed with cars"
    },
    {
-    "src": "templates/article-before-after/how/2d2.webp?v=2",
+    "src": "templates/article-before-after/how/2d2.svg?v=3",
+    "n": 2,
     "label": "Drag to compare before and after",
-    "n": 2
+    "alt": "The same street behind a slider: cars on the left, trees, cyclists and people on the right"
    },
    {
-    "src": "templates/article-before-after/how/2d3.webp?v=2",
-    "label": "The change in numbers",
+    "src": "templates/article-before-after/how/2d3.svg?v=3",
     "n": 3,
+    "label": "The change in numbers",
+    "alt": "The street today, and bars that show fewer cars and more people on foot",
     "nums": [
      "−41% cars",
      "+63% on foot"
@@ -635,61 +925,70 @@
  "civic-city-budget": {
   "2d": [
    {
-    "src": "templates/civic-city-budget/how/2d1.webp?v=2",
+    "src": "templates/civic-city-budget/how/2d1.svg?v=3",
+    "n": 1,
     "label": "Where the money comes from",
-    "n": 1
+    "alt": "Coins from a home and a shop flow along a red arrow into the city hall; bars below compare the sources"
    },
    {
-    "src": "templates/civic-city-budget/how/2d2.webp?v=2",
+    "src": "templates/civic-city-budget/how/2d2.svg?v=3",
+    "n": 2,
     "label": "Where it goes, part by part",
-    "n": 2
+    "alt": "From the city hall the coins go out to the fire station and the park; a bar below is split into eight parts"
    },
    {
-    "src": "templates/civic-city-budget/how/2d3.webp?v=2",
+    "src": "templates/civic-city-budget/how/2d3.svg?v=3",
+    "n": 3,
     "label": "What it costs you, then the vote",
-    "n": 3
+    "alt": "In front of the city hall a resident stands by a small stack of coins, next to a ballot box; a timeline below ends at the vote"
    }
   ]
  },
  "civic-ballot-measure": {
   "2d": [
    {
-    "src": "templates/civic-ballot-measure/how/2d1.webp?v=2",
+    "src": "templates/civic-ballot-measure/how/2d1.svg?v=3",
+    "n": 1,
     "label": "Yes and no, the same space for both",
-    "n": 1
+    "alt": "A ballot box between two boards of the same size, one with a tick for yes and one with a cross for no"
    },
    {
-    "src": "templates/civic-ballot-measure/how/2d2.webp?v=2",
-    "label": "What it costs a household",
+    "src": "templates/civic-ballot-measure/how/2d2.svg?v=3",
     "n": 2,
+    "label": "What it costs a household",
+    "alt": "A house with two stacks of coins: the yearly tax now, and one coin higher if the measure passes",
     "nums": [
      "$1,410",
      "$1,496"
     ]
    },
    {
-    "src": "templates/civic-ballot-measure/how/2d3.webp?v=2",
+    "src": "templates/civic-ballot-measure/how/2d3.svg?v=3",
+    "n": 3,
     "label": "Dates, and how to vote",
-    "n": 3
+    "alt": "A voter at the ballot box, a line of five dates with election day in red, and a checklist"
    }
   ]
  },
  "civic-council-decision": {
   "2d": [
    {
-    "src": "templates/civic-council-decision/how/2d1.webp?v=2",
+    "src": "templates/civic-council-decision/how/2d1.svg?v=3",
+    "n": 1,
     "label": "What was decided",
-    "n": 1
+    "alt": "A council chamber with seven members; the board behind them shows a house, two carts and a collection truck, marked as approved"
    },
    {
-    "src": "templates/civic-council-decision/how/2d2.webp?v=2",
+    "src": "templates/civic-council-decision/how/2d2.svg?v=3",
+    "n": 2,
     "label": "Who voted how",
-    "n": 2
+    "alt": "The same seven members, each with a vote sign: five yes, two no"
    },
    {
-    "src": "templates/civic-council-decision/how/2d3.webp?v=2",
-    "label": "What changes for residents, and when",
+    "src": "templates/civic-council-decision/how/2d3.svg?v=3",
     "n": 3,
+    "label": "What changes for residents, and when",
+    "alt": "The house with its two carts and the collection truck, above a calendar and a timeline of three dates",
     "nums": [
      "$18.50 → $21.75"
     ]
@@ -699,19 +998,22 @@
  "civic-election-results": {
   "2d": [
    {
-    "src": "templates/civic-election-results/how/2d1.webp?v=2",
+    "src": "templates/civic-election-results/how/2d1.svg?v=3",
+    "n": 1,
     "label": "Who won",
-    "n": 1
+    "alt": "The winner stands on the taller red column, marked with a tick, beside the runner-up, a ballot box and the town hall"
    },
    {
-    "src": "templates/civic-election-results/how/2d2.webp?v=2",
+    "src": "templates/civic-election-results/how/2d2.svg?v=3",
+    "n": 2,
     "label": "Race by race, the winner in red",
-    "n": 2
+    "alt": "Four races, each with a bar for every candidate; the winners' bars are red"
    },
    {
-    "src": "templates/civic-election-results/how/2d3.webp?v=2",
+    "src": "templates/civic-election-results/how/2d3.svg?v=3",
+    "n": 3,
     "label": "Every race, district by district",
-    "n": 3
+    "alt": "The town from above, divided into five numbered wards, with a results row for every ward below"
    }
   ]
  }

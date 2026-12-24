@@ -1,0 +1,7 @@
+// node look.mjs <publicDir> <out.jpg> <id> [id…]  : strips of the drawn svg files, one row per version
+import {spawn} from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import os from "node:os";
+const [,,PUB,OUT,...ids]=process.argv; const rows=[];for(const id of ids)for(const m of ["3d","2d"]){const p=[1,2,3].map(n=>path.join(PUB,"templates",id,"how",m+n+".svg"));if(p.every(x=>fs.existsSync(x)))rows.push([id+" · "+m,p])}
+const html=`<body style="margin:8px;width:1584px;background:#fff;font:700 18px system-ui">`+rows.map(([t,p])=>`<div>${t}</div><div style="display:flex;gap:12px;margin:4px 0 14px">${p.map(x=>`<img width=520 style="border-radius:10px" src="file://${x}">`).join("")}</div>`).join("");
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),"look-"));fs.writeFileSync(dir+"/i.html",html);
+const c=spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",["--headless=new","--mute-audio","--no-first-run","--hide-scrollbars","--allow-file-access-from-files","--user-data-dir="+dir+"/p","--window-size=1600,"+(rows.length*372+20),"--screenshot="+dir+"/o.png","file://"+dir+"/i.html"],{stdio:"ignore"});
+await Promise.race([new Promise(r=>c.on("exit",r)),new Promise(r=>setTimeout(r,25000))]);c.kill("SIGKILL");spawn("sips",["-s","format","jpeg","-s","formatOptions","82",dir+"/o.png","--out",OUT],{stdio:"ignore"}).on("exit",()=>{fs.rmSync(dir,{recursive:true,force:true});console.log(rows.length+" rows -> "+OUT)});

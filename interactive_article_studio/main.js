@@ -127,6 +127,19 @@ if (!app.requestSingleInstanceLock()) {
       openExternal(url);
       return { action: "deny" };
     });
+    // A page with unsaved work asks before closing. Electron shows no question by
+    // itself: without this the window would just refuse to close.
+    contents.on("will-prevent-unload", (event) => {
+      const choice = dialog.showMessageBoxSync(BrowserWindow.fromWebContents(contents) || undefined, {
+        type: "question",
+        buttons: ["Keep Editing", "Close Without Saving"],
+        defaultId: 0,
+        cancelId: 0,
+        message: "You have changes that are not saved.",
+        detail: "If you close now, these changes are lost.",
+      });
+      if (choice === 1) event.preventDefault(); // close anyway
+    });
     // Never navigate an app window away to a foreign site.
     contents.on("will-navigate", (event, url) => {
       if (!isAppUrl(url)) {
@@ -361,12 +374,14 @@ if (!app.requestSingleInstanceLock()) {
     if (process.platform !== "darwin") app.quit();
   });
 
-  // Close the server, the database and the TTS model before quitting.
-  app.on("before-quit", (event) => {
+  // Close the server, the database and the TTS model once every window is closed
+  // (not earlier: "Keep Editing" must leave a working studio).
+  app.on("will-quit", (event) => {
     if (quitting || !serverInstance) return;
     event.preventDefault();
     quitting = true;
-    const done = () => app.quit();
+    // all windows are closed here; a second app.quit() would leave the process running on macOS
+    const done = () => app.exit(process.exitCode || 0);
     const timer = setTimeout(done, 5000); // never hang on quit
     serverInstance
       .close()

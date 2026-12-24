@@ -75,7 +75,7 @@
     // Story › pacing badges
     pacing: { js: ["ias-pacing.js"] },
     // start-screen templates: templates/index.js loads templates/<id>/template.js
-    templates: { js: ["templates/index.js?v=2026-12-19m"], ready: function () { return W.IAS.templates && W.IAS.templates.ready; } },
+    templates: { js: ["templates/index.js?v=2026-12-24h"], ready: function () { return W.IAS.templates && W.IAS.templates.ready; } },
     // Publish dialog (+ IAS.publish.transform used by exports)
     publish: { js: ["ias-publish.js"], stubs: { "IAS.publish": ["open"] } },
     // live collaboration (Invite); loaded at once with ?room= / ?collab=

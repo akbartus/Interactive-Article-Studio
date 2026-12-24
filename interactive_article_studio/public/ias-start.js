@@ -1822,10 +1822,10 @@ try {
   // (3D objects, labels, tooltips, hotspots, videos, audio, camera paths, lights). Settings alone
   // (look, sky, grid…) don't count — an untouched blank article never asks to be saved.
   function nothingToLose() {
-    if (sections().length) return false;
     var m = sm();
-    if (!m || typeof m.captureSceneData !== "function") return projectIsEmpty();
+    if (!m || typeof m.captureSceneData !== "function") return false;
     var d = m.captureSceneData() || {};
+    if (d.articleStructure && (d.articleStructure.sections || []).length) return false;
     var lists = ["entities", "tooltips", "cameraRecordings", "lights", "annotations", "hotspots", "videos", "audio"];
     for (var i = 0; i < lists.length; i++) if (Array.isArray(d[lists[i]]) && d[lists[i]].length) return false;
     return true;

@@ -90,7 +90,7 @@
   // 2D versions of templates (IAS.article2d: stills of the scene, flat charts, no-WebGL export)
   var article2d = IAS.article2d ? Promise.resolve(true) : new Promise(function (resolve) {
     var s = document.createElement("script");
-    s.src = "templates/article2d.js?v=2026-12-19m";
+    s.src = "templates/article2d.js?v=2026-12-24h";
     s.async = false;
     s.onload = s.onerror = function () { resolve(!!IAS.article2d); };
     (document.head || document.documentElement).appendChild(s);

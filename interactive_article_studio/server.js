@@ -596,7 +596,8 @@ export async function start(opts = {}) {
       success: true,
       url: relativePath,
       fullUrl: fullUrl,
-      filename: req.file.originalname,
+      // multer reads the name as latin1: turn it back into UTF-8 (é, ñ …)
+      filename: Buffer.from(req.file.originalname, "latin1").toString("utf8"),
       size: req.file.size,
     });
   });
