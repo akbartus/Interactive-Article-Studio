@@ -41,7 +41,7 @@ It is made for journalists, but also suits teachers, museums, researchers and lo
 
 | Step | What you do |
 |---|---|
-| **1. Title** | Headline, summary, byline, opening picture and article language |
+| **1. Title** | Headline, summary, byline and opening picture |
 | **2. Write** | Add and order the sections |
 | **3. Visuals** | Add pictures, charts, maps, video, audio and interactives |
 | **Scene** and **Camera** (3D articles only) | Build the 3D scene and choose how the camera moves as readers scroll |
@@ -69,7 +69,6 @@ A live preview shows the article on a phone, tablet or desktop screen while you 
 - **Sources**: a "How we did this" box, and source lines and data downloads for charts.
 - **12 animation styles** for the whole article, or a different one for a section.
 - **Your look**: logo, colours, fonts, text width and saved looks.
-- **Article language**: the buttons and dates readers see can be in English, Spanish, French or Portuguese. Write your own words in that language; they are not translated.
 
 ### Interactives
 
