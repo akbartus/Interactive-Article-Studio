@@ -1,11 +1,9 @@
 # Interactive Article Studio
 
-Make scroll-driven interactive articles in 2D and 3D without writing code. Start from a
-template or your own notes, add words, pictures, charts and 3D scenes, check the result, and
-publish it on your own website. Free and open source. Use it in your browser or as an app for Windows and Mac.
+An editor for making interactive 2D and 3D articles without writing code. It is free and open source,
+and runs in the browser or as an app for Windows and Mac.
 
-**[Try the demo](https://akbartus.github.io/Interactive-Article-Studio/)** (nothing to install) ·
-**[Download for Windows or Mac](https://github.com/akbartus/Interactive-Article-Studio/releases/latest)**
+[Try the demo](https://akbartus.github.io/Interactive-Article-Studio/) · [Download for Windows or Mac](https://github.com/akbartus/Interactive-Article-Studio/releases/latest)
 
 <table>
   <tr>
@@ -18,146 +16,109 @@ publish it on your own website. Free and open source. Use it in your browser or 
   </tr>
 </table>
 
-**Contents:** [Why it exists](#why-it-exists) · [How it works](#how-it-works) · [Features](#features) ·
-[Install](#install-and-run) · [Demo](#what-the-demo-can-and-cannot-do) · [AI models](#ai-models-where-they-come-from) ·
-[Limits](#limits) · [Settings](#settings) · [Licence](#licence)
+[Why I made it](#why-i-made-it) · [Features](#features) · [Install](#install) · [Demo](#demo) ·
+[AI models](#ai-models) · [Limits](#limits) · [Settings](#settings) · [Licence](#licence)
 
-## Why it exists
+## Why I made it
 
-Interactive stories, with charts that change as you scroll, maps that draw a route or a camera
-that flies through a 3D scene, usually need a developer and a designer. Many reporters and small
-newsrooms have neither.
+Articles with moving charts, maps or 3D scenes usually need a developer and a designer. Many reporters
+and small newsrooms have neither. With this editor, one person can make such an article and put it on
+their own website.
 
-This project lets one person with no technical skills make such a story:
-
-- **No code.** The steps follow the way a reporter works: title, words, visuals, check, publish.
-- **No subscription.** The studio is free, and the finished article is a normal web page that you host yourself.
-- **Private by default.** The AI runs on your own computer, so unpublished notes are not sent to an AI company.
-- **Accuracy first.** The studio checks numbers, quotes, sources and layout, and marks what AI wrote.
-
-It is made for journalists, but also suits teachers, museums, researchers and local organisations.
-
-## How it works
-
-| Step | What you do |
-|---|---|
-| **1. Title** | Headline, summary, byline and opening picture |
-| **2. Write** | Add and order the sections |
-| **3. Visuals** | Add pictures, charts, maps, video, audio and interactives |
-| **Scene** and **Camera** (3D articles only) | Build the 3D scene and choose how the camera moves as readers scroll |
-| **Check** | Fix problems on phones, in the design and in the writing style |
-| **Publish** | Download the article or get the code to embed it |
-
-A live preview shows the article on a phone, tablet or desktop screen while you work.
+It is made for journalists. Teachers, museums and researchers can use it too.
 
 ## Features
 
+You write the title, add sections, add visuals, check the article and publish it. 3D articles have two
+more steps, one for the scene and one for the camera. A preview shows the article on a phone, tablet or
+desktop screen as you work.
+
 ### Starting an article
 
-- **30 templates**: long reads, photo essays, interviews, data stories, timelines, travel, science, sports,
-  museum objects, investigations and more. Six are for local news: city budget, ballot measure, flood
-  risk, council decision, election results and development project.
-- **2D or 3D**: each template comes as a light 2D article or with a live 3D scene.
-- **Blank article**, in 2D or 3D.
-- **Draft from my text**: the AI turns notes, a press release, a PDF or a spreadsheet into a draft.
-- **Story sheets**: write in Word, Google Docs or a text file using the template's headings, then load it back.
+There are 30 templates, each in a 2D and a 3D version. They include long reads, photo essays, interviews,
+timelines, data stories, travel, science and sports. Six are for local news: city budget, ballot measure,
+flood risk, council decision, election results and development project.
 
-### Words and pictures
+You can also start with a blank page, or write the text in Word or Google Docs and load it into a template.
 
-- Text, pull quotes, key numbers, photo rows, chapter titles and pictures with scrolling text.
-- **Pictures** with captions, credits, alt text and a focus point that stays in view on phones.
-- **Sources**: a "How we did this" box, and source lines and data downloads for charts.
-- **12 animation styles** for the whole article, or a different one for a section.
-- **Your look**: logo, colours, fonts, text width and saved looks.
+### Text and pictures
 
-### Interactives
+- Quotes, key numbers, photo rows and chapter titles
+- Captions, credits and alt text for pictures
+- A "How we did this" box for sources and methods
+- Your own logo, colours and fonts
+- 12 animation styles, or none
 
-| Type | What readers can do |
+### Charts, maps and interactives
+
+| Type | What it does |
 |---|---|
-| **Chart** | Watch bars, lines or rings change as they scroll |
-| **Map** | Follow a route stop by stop |
-| **Timeline** | Step or swipe through events |
-| **Before/after** | Drag a slider between two pictures |
-| **Picture with notes** | Tap numbered dots to read more |
-| **Picture sequence**, **Scroll video** | Move through pictures or a video by scrolling or sliding |
-| **Story cards** | Tap through full-screen cards |
-| **Annotated document** | Read notes on a document |
-| **Data table** | Sort and search |
-| **Find your place** | Type their town and see its numbers |
-| **Compare places** | See two or three places side by side |
-| **Where do you fit?** | Enter a number and see where they stand |
-| **Calculator** | Move sliders and see the answer change |
-| **Dot groups** | See dots regroup to explain a share of people |
-| **You draw it**, **Guess the number**, **Quiz** | Make a guess, then see the answer |
+| Chart | Bars, lines or rings that change as the reader scrolls |
+| Map | Shows a route stop by stop |
+| Timeline | Goes through events one at a time |
+| Before/after | Two pictures with a slider between them |
+| Picture with notes | Numbered dots that open notes |
+| Picture sequence, Scroll video | Pictures or video that move as the reader scrolls |
+| Story cards | Full-screen cards to tap through |
+| Annotated document | A document with notes on it |
+| Data table | A table to sort and search |
+| Find your place | Readers type their town and see its numbers |
+| Compare places | Two or three places side by side |
+| Where do you fit? | Readers enter a number and see where it falls |
+| Calculator | Readers change the inputs and see the result |
+| Dot groups | Dots that regroup to show shares of people |
+| You draw it, Guess the number, Quiz | Readers answer first, then see the facts |
 
 ### 3D scenes
 
-- **Your own files**: GLB and GLTF models, Gaussian splats (`.splat`, `.ply`) and pictures.
-- **Model library**: about 150 free models, such as buildings, vehicles, people, animals and nature.
-- **Camera paths**: ready-made moves, point by point, drawn on a map or recorded while you fly.
-- **Captions** tied to moments on the camera path, edited on a timeline.
-- **Labels and pop-up pictures** with notes, video, audio, links and more.
-- **Mood and effects**: 8 one-click moods and about 60 visual effects.
-- **Something for scale**: a person, car, bus or sports field at true size.
-- **Splat editor**: remove stray specks, crop and straighten a 3D scan.
-- **WebSplat**: make a 3D scan from photos or 360° panoramas in the browser.
+You can use your own models (`.glb`, `.gltf`), 3D scans (`.splat`, `.ply`) and pictures, or pick from about
+150 free models that come with the studio.
 
-### Help from AI (optional)
+The camera moves as the reader scrolls. You can choose a ready-made move, set it point by point, draw it on
+a map or record it while you fly through the scene. Captions appear at the points you choose on the way.
 
-The AI works with **text only**. It does not make or suggest pictures.
+There are lighting and colour effects, text labels, and people, cars and buses at true size to show scale.
+A separate tool, WebSplat, makes a 3D scan from photos or 360° panoramas.
 
-- **Draft**: writes an article from your text, into a template or from scratch.
-- **Ask**: answers questions about the studio, and changes the article when you tell it to in plain words. One Undo reverses the whole request.
-- **Data to story**: the studio works out the key facts from a table, and the AI writes around those facts.
-- **Key points**: a three-bullet summary for you to approve.
-- **Voice-over**: turns text into speech. In 3D sections readers can press **Listen & scroll**.
-- **Web lookups** (off by default): checks facts on Wikipedia and other sources, and gets U.S. public data
-  from the Census Bureau, National Weather Service, USGS and FEMA. You see each query before it is sent,
-  unless you choose to skip that.
+### AI
 
-**Safeguards:** AI-written sections are marked and need a person's review before publishing, unless an editor
-overrides it. A note can tell readers what AI did.
+The AI is optional and runs on your own computer. It works with text only and does not make pictures.
 
-### Checks before publishing
+- It can turn notes, a PDF or a spreadsheet into a first draft.
+- It can change the article when you ask, for example "make section 3 shorter".
+- It can suggest three key points for the top of the article.
+- It can read text aloud for a voice-over.
+- It can look up facts on Wikipedia and in U.S. government data. This is off until you turn it on.
 
-- **Leftovers**: template words and pictures you have not replaced.
-- **Layout**: hard-to-read colours, tiny text, long captions and cut-off labels, on phone and desktop.
-- **Design**: opening, colour, spacing and ending, with one-click fixes.
-- **House style**: numbers, dates, money, titles, quotes and spelling, in American or British newsroom styles.
-- **Pacing**: a warning when captions pass too fast to read.
+Sections written by AI are marked, and the studio asks you to review them before you publish. You can add a
+note telling readers what AI was used for.
+
+### Checking
+
+Before you publish, the studio looks for template text you forgot to replace, text that is hard to read on a
+phone, captions that go by too fast, and mistakes in how numbers, dates and quotes are written. Many of these
+have a button that fixes them.
 
 ### Publishing
 
-- **ZIP file** for your website, with an option to work without internet, or a single HTML page.
-- **Embed** in WordPress, Drupal or Joomla with the included plugins, or in Wix with embed code.
-- **Preview link** and QR code for people on your network.
-- **Reader statistics** for preview links, without cookies.
-- **Share picture** for social media.
-- **Video version** of a 3D article, without sound.
+- Download the article as a ZIP or a single HTML page and put it on your website.
+- Embed it in WordPress, Drupal, Joomla or Wix.
+- Share a preview link or QR code with people on your network, and see how far they read. No cookies are used.
+- Make a picture for social media, or a silent video of a 3D article.
 
-### For readers
+Readers can change the text size, reduce motion and raise the contrast. Articles work with a keyboard and a
+screen reader.
 
-- Works on phones and computers.
-- **Reading settings**: text size, less motion and high-contrast captions.
-- Alt text, keyboard controls and data tables behind charts for screen readers.
-- **Ask this article** (optional): readers type a question and get matching passages from the text.
+### Working with others
 
-### Working together
+People can have different roles: admin, editor, 3D editor or reviewer. Several people can edit the same article
+at once and leave comments. Work is saved in the browser as you go, and you can undo the last 50 steps.
 
-- **Accounts and roles**: Admin, Editor, 3D editor and Reviewer.
-- **Live editing** through an invite link, with comments, mentions and saved versions.
-- **Autosave**, 50 steps of undo, and recovery after a crash or page refresh.
+## Install
 
-The **Help** button explains each part with pictures.
+[Download the app](https://github.com/akbartus/Interactive-Article-Studio/releases/latest) for Windows or Mac.
 
-## Install and run
-
-The easiest way is to [download the app](https://github.com/akbartus/Interactive-Article-Studio/releases/latest) for
-Windows or Mac. The download page says which file to choose and how to open it the first time.
-
-To run the studio in your browser from the source code instead:
-
-You need [Node.js](https://nodejs.org) 22.13 or newer and a recent Chrome, Edge, Firefox or Safari.
+To run it from the source code instead, you need [Node.js](https://nodejs.org) 22.13 or newer:
 
 ```sh
 git clone https://github.com/akbartus/Interactive-Article-Studio.git
@@ -166,83 +127,68 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000. The first visit asks you to create the admin account.
+Then open http://localhost:3000 and create the admin account. If you forget the password, run
+`node tools/reset-password.mjs`.
 
-To reset a forgotten password, run `node tools/reset-password.mjs`.
+## Demo
 
-## What the demo can and cannot do
+The [demo](https://akbartus.github.io/Interactive-Article-Studio/) runs without a server. You can use the templates, edit in 2D and 3D, run the checks and
+download the article. AI writing needs a model download of 2.9 GB or more.
 
-The [demo](https://akbartus.github.io/Interactive-Article-Studio/) is the studio without its server.
+Voice-over, accounts, shared editing, preview links, web search, and Census and weather data need the
+installed version.
 
-| Works in the demo | Needs the installed version |
-|---|---|
-| Templates and editing in 2D and 3D | Accounts, shared projects and live editing |
-| Checks and Help | Voice-over |
-| Downloading the finished article | Preview links and reader statistics |
-| AI writing, after downloading a model (2.9 GB or more) | Web search, Census and weather data |
+The demo keeps your article in your browser only. Download a copy if you want to keep it.
 
-Your article is kept only in your own browser, so download a copy to keep it. Uploaded files may
-have to be added again after a refresh. A computer with a recent Chrome or Edge works best.
+## AI models
 
-## AI models: where they come from
+The models are downloaded from [Hugging Face](https://huggingface.co). You don't need an account, and your text
+is not sent there.
 
-The AI features are optional. The models are not in this repository. They are downloaded from
-[Hugging Face](https://huggingface.co), and no account is needed.
+| Model | Used for | Size | Source |
+|---|---|---|---|
+| Gemma 4 E2B (faster) | Writing | 2.9 GB | [onnx-community/gemma-4-E2B-it-ONNX](https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX) |
+| Gemma 4 E4B (better, slower) | Writing | 4.9 GB | [onnx-community/gemma-4-E4B-it-ONNX](https://huggingface.co/onnx-community/gemma-4-E4B-it-ONNX) |
+| Kokoro 82M | Voice-over | 120 MB | [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) |
 
-| Model | Used for | Size | Downloaded from | When |
-|---|---|---|---|---|
-| Gemma 4 E2B ("Faster, good quality") | AI writing | 2.9 GB | [onnx-community/gemma-4-E2B-it-ONNX](https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX) | When you set up the AI in the studio and choose it |
-| Gemma 4 E4B ("Best quality, slower") | AI writing | 4.9 GB | [onnx-community/gemma-4-E4B-it-ONNX](https://huggingface.co/onnx-community/gemma-4-E4B-it-ONNX) | The same |
-| Kokoro 82M | Voice-over | about 120 MB | [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) | When you run `npm run get-voice` |
+The studio asks before it downloads a writing model. In the browser, writing needs a recent Chrome or Edge.
+If you already have the files, put the folder `gemma-4-e2b-it-onnx` or `gemma-4-e4b-it-onnx` in any folder and
+set `IAS_MODELS_DIR` to that folder.
 
-The models run on your own computer: your text is not sent to Hugging Face.
+The voice model is included in the Windows and Mac apps. If you run from the source code, get it with
+`npm run get-voice`.
 
-`npm install` also gets one 0.5 MB library file, the official Transformers.js browser build, from
-the jsDelivr CDN and checks its fingerprint. If that failed, run `npm run get-ai-runtime`.
+`npm install` also downloads the Transformers.js library (0.5 MB) from jsDelivr. If that fails, run
+`npm run get-ai-runtime`.
 
-**AI writing** runs in the browser and needs WebGPU: a recent Chrome or Edge. The
-browser downloads the model once and keeps it; clearing the browser's data removes it. If you
-already have the files, put the folder `gemma-4-e2b-it-onnx` or `gemma-4-e4b-it-onnx` in a folder
-of your choice and start the studio with `IAS_MODELS_DIR` set to that folder.
-
-**Voice-over** needs its model once. It is saved in `models/kokoro/`:
-
-```sh
-npm run get-voice
-```
-
-**WebSplat** needs WebGPU for training. Two optional files are not included:
-
-- `opencv.js`, for finding camera positions. Put it in `interactive_article_studio/public/websplat/`.
-- A FreeSplatter model (`.gguf`), for making a scan from 2–4 photos. Tencent's licence says it is not
-  intended for use in the European Union.
-
-See [NOTICE-STUDIO.md](interactive_article_studio/public/websplat/NOTICE-STUDIO.md).
+WebSplat can use two files that are not included: `opencv.js`, to work out camera positions, and a FreeSplatter
+model, to make a scan from 2 to 4 photos. Tencent's licence says FreeSplatter is not intended for use in the
+European Union. See [NOTICE-STUDIO.md](interactive_article_studio/public/websplat/NOTICE-STUDIO.md).
 
 ## Limits
 
-- **AI makes mistakes.** Check every fact, name and quote before you publish.
-- **You need your own website** to publish. Preview links work only while your computer and the studio are running.
-- **The editor needs internet**: some libraries and fonts load from public CDNs.
-- **3D is heavy.** Large models and splats can be slow on older phones and computers.
-- **The studio itself is in English**, including its menus, Help and voice-over voices. House style is also written
+- The AI makes mistakes. Check every fact, name and quote.
+- You need your own website to publish. Preview links stop working when you close the studio.
+- The editor needs internet, because some libraries and fonts load from the web.
+- Large 3D scenes can be slow on older phones and computers.
+- The studio itself is in English, including its menus, Help and voice-over voices. House style is also written
   for English; other languages get only the general checks.
-- **Public data** sources cover the United States.
+- The government data covers the United States only.
 
 ## Settings
 
-All optional, set as environment variables:
+These environment variables are optional.
 
 | Variable | What it does |
 |---|---|
-| `PORT` | Port to use (3000) |
-| `IAS_MODELS_DIR` | Folder with the Gemma model folders |
-| `IAS_AUTH=off` | No accounts. Only for a computer nobody else can reach |
-| `IAS_BRAVE_KEY`, `IAS_GOOGLE_KEY` + `IAS_GOOGLE_CX`, `IAS_SEARXNG_URL` | Web search for the web lookups |
-| `IAS_CENSUS_KEY` | US Census data lookups |
+| `PORT` | Port number. The default is 3000 |
+| `IAS_MODELS_DIR` | Folder that holds the Gemma model folders |
+| `IAS_AUTH=off` | Turns accounts off. Use it only on a computer nobody else can reach |
+| `IAS_BRAVE_KEY`, `IAS_GOOGLE_KEY` + `IAS_GOOGLE_CX`, `IAS_SEARXNG_URL` | Web search service for looking up facts |
+| `IAS_CENSUS_KEY` | Key for U.S. Census data |
 
-Projects, uploads and accounts are saved in the app folder (`database.db`, `public/uploads/`,
-`public/audio/`). Git ignores them. Back them up yourself.
+When you run from the source code, projects and accounts are saved in `database.db`, `public/uploads/` and
+`public/audio/`. Git ignores them, so back them up yourself.
 
 ## Licence
 
