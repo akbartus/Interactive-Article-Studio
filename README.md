@@ -68,7 +68,7 @@ A live preview shows the article on a phone, tablet or desktop screen while you 
 - **Sources**: a "How we did this" box, and source lines and data downloads for charts.
 - **12 animation styles** for the whole article, or a different one for a section.
 - **Your look**: logo, colours, fonts, text width and saved looks.
-- **Article language**: English, Spanish, French or Portuguese for buttons and dates. Your own words are not translated.
+- **Article language**: the buttons and dates readers see can be in English, Spanish, French or Portuguese. Write your own words in that language; they are not translated.
 
 ### Interactives
 
@@ -220,7 +220,8 @@ See [NOTICE-STUDIO.md](interactive_article_studio/public/websplat/NOTICE-STUDIO.
 - **You need your own website** to publish. Preview links work only while your computer and the studio are running.
 - **The editor needs internet**: some libraries and fonts load from public CDNs.
 - **3D is heavy.** Large models and splats can be slow on older phones and computers.
-- **House style** is written for English. Other languages get only the general checks.
+- **The studio itself is in English**, including its menus, Help and voice-over voices. House style is also written
+  for English; other languages get only the general checks.
 - **Public data** sources cover the United States.
 
 ## Settings
