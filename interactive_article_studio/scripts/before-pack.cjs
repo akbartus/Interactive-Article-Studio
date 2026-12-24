@@ -59,8 +59,7 @@ module.exports = async function beforePack(context) {
     throw new Error(
       `Cannot package ${platform}-${arch}: missing\n  - ${missing.join("\n  - ")}\n\n` +
         `Native packages must match the target. Build on a ${platform}-${arch} machine/CI runner (recommended), ` +
-        `or add the prebuilt packages first (downloads ~8-20 MB):\n    ${npmFix}\n` +
-        "See docs/DESKTOP.md > Cross-building.",
+        `or add the prebuilt packages first (downloads ~8-20 MB):\n    ${npmFix}\n`,
     );
   }
   console.log(`  • native prebuilds present for ${platform}-${arch} (onnxruntime-node, sharp)`);

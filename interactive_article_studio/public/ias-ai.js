@@ -1023,7 +1023,7 @@ try {
     var text = ui.text.value.trim();
     if (text.length < 40) return;
     if (!navigator.gpu) {
-      setStatus("This browser can't run the AI model (WebGPU is missing). Use a recent Chrome or Edge, or the desktop app.", { error: true });
+      setStatus("This browser can't run the AI model (WebGPU is missing). Use a recent Chrome or Edge.", { error: true });
       return;
     }
     var key = ui.model.value, M = MODELS[key];

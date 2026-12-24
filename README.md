@@ -2,7 +2,7 @@
 
 Make scroll-driven interactive articles in 2D and 3D without writing code. Start from a
 template or your own notes, add words, pictures, charts and 3D scenes, check the result, and
-publish it on your own website. Free and open source, for the browser and the desktop.
+publish it on your own website. Free and open source. It runs in your browser.
 
 **[Try the demo](https://akbartus.github.io/Interactive-Article-Studio/)** (nothing to install)
 
@@ -165,9 +165,6 @@ Open http://localhost:3000. The first visit asks you to create the admin account
 
 To reset a forgotten password, run `node tools/reset-password.mjs`.
 
-**Desktop app:** you can build it for macOS and Windows with Electron. There is no ready-made
-download at the moment. See [DESKTOP.md](interactive_article_studio/docs/DESKTOP.md).
-
 ## What the demo can and cannot do
 
 The [demo](https://akbartus.github.io/Interactive-Article-Studio/) is the studio without its server.
@@ -198,7 +195,7 @@ The models run on your own computer: your text is not sent to Hugging Face.
 `npm install` also gets one 0.5 MB library file, the official Transformers.js browser build, from
 the jsDelivr CDN and checks its fingerprint. If that failed, run `npm run get-ai-runtime`.
 
-**AI writing** runs in the browser and needs WebGPU: a recent Chrome or Edge, or the desktop app. The
+**AI writing** runs in the browser and needs WebGPU: a recent Chrome or Edge. The
 browser downloads the model once and keeps it; clearing the browser's data removes it. If you
 already have the files, put the folder `gemma-4-e2b-it-onnx` or `gemma-4-e4b-it-onnx` in a folder
 of your choice and start the studio with `IAS_MODELS_DIR` set to that folder.

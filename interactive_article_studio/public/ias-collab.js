@@ -1366,7 +1366,7 @@
     if (!server.ok) {
       b.innerHTML = '<p class="iasc-lead">' + esc(SERVER_MSG) + "</p>" +
         '<p class="iasc-muted">Live editing, comments and versions are kept by the studio on your office computer. Everything else keeps working here on its own.</p>' +
-        '<p class="iasc-muted" style="font-size:12px">Details: ask whoever set up the studio to start its server, or use the desktop app.</p>'; // QA 2026-11-28 (A7): no "npm start" 
+        '<p class="iasc-muted" style="font-size:12px">Details: ask whoever set up the studio to start its server.</p>'; // QA 2026-11-28 (A7): no "npm start" 
       return;
     }
     if (!live() && pendingJoin.token) {

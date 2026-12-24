@@ -176,7 +176,7 @@
 
   if (!A) return message("People & roles", "This page needs ias-auth.js.");
   A.ready.then(function (st) {
-    if (st.mode === "none") return message("People & roles", "Accounts need the Article Studio server or the desktop app. This copy of the studio runs without accounts, so everyone can do everything.</p><p class=\"iau-foot\">Details: start the server with <code>npm start</code> in the studio folder.");
+    if (st.mode === "none") return message("People & roles", "Accounts need the Article Studio server. This copy of the studio runs without accounts, so everyone can do everything.</p><p class=\"iau-foot\">Details: start the server with <code>npm start</code> in the studio folder.");
     if (st.mode === "off") return message("People & roles", "Accounts are switched off on this server (IAS_AUTH=off), so everyone can do everything.");
     if (!st.user) return; // the login screen is showing
     me = st.user;

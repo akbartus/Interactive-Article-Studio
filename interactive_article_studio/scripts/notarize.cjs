@@ -22,7 +22,7 @@ module.exports = async function notarizeHook(context) {
   if (!APPLE_ID || !APPLE_APP_SPECIFIC_PASSWORD || !APPLE_TEAM_ID) {
     console.log(
       "  • notarization skipped: APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID not set " +
-        "(the app is NOT notarized; see docs/DESKTOP.md > Gatekeeper)",
+        "(the app is NOT notarized)",
     );
     return;
   }

@@ -94,7 +94,7 @@ jobs:
           else
             # No certificate: electron-builder finds no identity and leaves the
             # app unsigned (macOS: ad-hoc signed on Apple Silicon). Users then
-            # see the Gatekeeper / SmartScreen prompts described in docs/DESKTOP.md.
+            # see the Gatekeeper / SmartScreen prompts.
             echo "No signing certificate for $RUNNER_OS: building unsigned."
           fi
 

@@ -5986,12 +5986,12 @@ try {
   async function postJson(path, body) {
     if (offline()) throw userErr("Offline: this computer has no internet connection.", { offline: true });
     var st = await server();
-    if (!st) throw userErr("This needs the studio running on your office computer (or the desktop app): web search, reading pages, Census figures and weather go through it. This page is served by a plain file server; Wikipedia, Wikidata, USGS and FEMA still work.", { noServer: true });
+    if (!st) throw userErr("This needs the studio running on your office computer: web search, reading pages, Census figures and weather go through it. This page is served by a plain file server; Wikipedia, Wikidata, USGS and FEMA still work.", { noServer: true });
     if (st.login) throw userErr("Please log in to the studio first.");
     var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 15000);
     try {
       var r = await fetch(path, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
-      if (r.status === 404 || r.status === 405 || r.status === 501) { serverState = false; throw userErr("Web search and page reading need the studio running on your office computer (or the desktop app).", { noServer: true }); }
+      if (r.status === 404 || r.status === 405 || r.status === 501) { serverState = false; throw userErr("Web search and page reading need the studio running on your office computer.", { noServer: true }); }
       var j = null; try { j = await r.json(); } catch (e) {}
       if (!r.ok || !j || !j.ok) throw userErr((j && j.error) || "The studio server could not do it (" + r.status + ").");
       return j;
@@ -6587,7 +6587,7 @@ try {
       '<div data-x="searxng"><label>SearXNG address <input type="text" data-k="searxUrl" value="' + esc(s.searxUrl) + '" placeholder="https://searx.example.org"></label></div>' +
       '<label data-x="srv"><input type="checkbox" data-k="serverKey"' + (s.serverKey ? " checked" : "") + "> Use the key / address stored on the studio server instead</label>" +
       '<p class="ias-web-small">Keys are kept in this browser only (never saved in projects or exports). Web search and page reading go through the studio server: ' +
-      (st && !st.login ? "<b>available</b>" + (sv.brave || sv.google || sv.searxng ? " (server has: " + ["brave", "google", "searxng"].filter(function (x) { return sv[x]; }).join(", ") + ")" : "") : st && st.login ? "log in first" : "<b>not available here</b> — web search needs the studio running on your office computer (or the desktop app). Wikipedia and Wikidata still work. (Details: the Article Studio server, npm start.)") + "</p>" +
+      (st && !st.login ? "<b>available</b>" + (sv.brave || sv.google || sv.searxng ? " (server has: " + ["brave", "google", "searxng"].filter(function (x) { return sv[x]; }).join(", ") + ")" : "") : st && st.login ? "log in first" : "<b>not available here</b> — web search needs the studio running on your office computer. Wikipedia and Wikidata still work. (Details: the Article Studio server, npm start.)") + "</p>" +
       "<h4>Public data (optional key)</h4>" +
       '<label>U.S. Census API key <input type="password" data-key="census" value="' + esc(k.census || "") + '" autocomplete="off"></label><p class="ias-web-small">Free from api.census.gov/data/key_signup.html. Needed for American Community Survey figures (income, poverty, rent…); population estimates work without it. NWS, USGS and FEMA need no key.</p>' +
       "<h4>This project</h4>" +
