@@ -1,0 +1,12 @@
+/* ias-look.css: the studio's "pop-up book" look. Shared values for ias-look-start / -editor / -panels.
+   Studio screens only: nothing here is copied into a published article. */
+:root {
+  --lk-red: #d6452f; --lk-teal: #2e8c99; --lk-ochre: #dca63c; --lk-green: #4f8a5b; --lk-navy: #2b4a5e; --lk-coral: #e2705c; --lk-sky: #a9d5d6; --lk-sand: #f0e3cb;
+  --lk-red-t: #fbe6e0; --lk-teal-t: #dceff0; --lk-ochre-t: #fbf0d6; --lk-green-t: #e2efe2; --lk-navy-t: #e0e8ee; --lk-coral-t: #fce7e2;
+  --lk-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --lk-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --lk-fast: 160ms; --lk-mid: 320ms; --lk-slow: 620ms;
+  /* paper edges: the stacked sheets under a raised card */
+  --lk-sheets: 0 2px 0 #fff, 0 4px 0 #e2705c, 0 6px 0 #dca63c, 0 8px 0 #2e8c99;
+  --lk-lift: 0 18px 40px -16px rgba(43, 40, 30, 0.35);
+}
+@media (prefers-reduced-motion: reduce) { :root { --lk-fast: 0ms; --lk-mid: 0ms; --lk-slow: 0ms; } }
