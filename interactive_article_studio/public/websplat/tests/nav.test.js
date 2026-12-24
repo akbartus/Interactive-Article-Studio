@@ -1,7 +1,7 @@
 /* The five tabs must agree on every page.
  *
  * 1.3.0 renamed the stages: Simple GS (camera poses + training, two pages),
- * FreeSplatter, 360 GS, FlipBook GS, Viewer, behind a Home page. A page
+ * FreeSplatter, 360 GS, Viewer, behind a Home page. A page
  * with a stale nav — one old
  * name, one missing link, two tabs lit — is the kind of thing that survives a
  * rename until a user finds it. This reads every page and checks the nav is
@@ -20,9 +20,9 @@ const ok = (n, c, e) => { c ? (pass++, console.log('  PASS ' + n + (e ? ' — ' 
  * It is checked separately, below. */
 const PAGES = { 'camera-poses.html': 'Simple GS', 'train.html': 'Simple GS',
                 'splatter.html': 'FreeSplatter', 'pano.html': '360 GS',
-                'sequence.html': 'FlipBook GS', 'splatv.html': 'Viewer' };
+                'splatv.html': 'Viewer' };
 const EXPECT = [['index.html', 'Home'], ['camera-poses.html', 'Simple GS'], ['splatter.html', 'FreeSplatter'],
-                ['pano.html', '360 GS'], ['sequence.html', 'FlipBook GS'], ['splatv.html', 'Viewer']];
+                ['pano.html', '360 GS'], ['splatv.html', 'Viewer']];
 
 /* The stage nav was removed from every page in 2.2.0: the landing page is the
  * index, so a stage needs a way BACK and its own name, not a copy of the whole
@@ -75,7 +75,7 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
   ok('the five stages sit in one centred row', /\.menu\{display:flex;justify-content:center/.test(s));
   ok('the brand is centred at the top', /\.brand\{display:flex;flex-direction:column;align-items:center/.test(s));
   ok('each block has an icon slot, filled from the shared set',
-     (s.match(/data-icon="(simple|free|pano|flip|viewer)"/g) || []).length === 5);
+     (s.match(/data-icon="(simple|free|pano|flip|viewer)"/g) || []).length === 4);
   ok('the background is the geometric lattice dissolving into splats',
      /hero-geometric\.svg/.test(s) && fs.existsSync('../brand/hero-geometric.svg'));
   ok('and it cannot scroll at desktop width', /html,body\{height:100%;overflow:hidden\}/.test(s));
@@ -93,7 +93,7 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
 {
   /* Simple GS always used #app's three-column grid; the other stages were
    * two-column scrolling documents, so each read like a different product. */
-  for (const [p, cols] of [['splatter.html', 3], ['pano.html', 3], ['sequence.html', 3], ['splatv.html', 2]]) {
+  for (const [p, cols] of [['splatter.html', 3], ['pano.html', 3], ['splatv.html', 2]]) {
     const s = fs.readFileSync('../' + p, 'utf8');
     const has = (id) => s.includes(`id="${id}"`);
     ok(`${p}: uses the shared shell with ${cols} columns`,
@@ -110,7 +110,7 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
 /* ---- the rename to WebSplat ------------------------------------------- */
 {
   const files = ['index.html', 'camera-poses.html', 'train.html', 'splatter.html',
-                 'pano.html', 'sequence.html', 'splatv.html', 'gpu_parity.html',
+                 'pano.html', 'splatv.html', 'gpu_parity.html',
                  'js/version.js', 'js/main.js', 'js/worker.js', 'css/style.css'];
   const stale = files.filter((f) => /Splatworks|SPLATWORKS|splatworks/.test(fs.readFileSync('../' + f, 'utf8'))
                                     && !/chunk\.websplat \|\| chunk\.splatworks/.test(fs.readFileSync('../' + f, 'utf8')));
@@ -131,8 +131,6 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
   const vw = fs.readFileSync('../js/splatv_viewer.js', 'utf8');
   ok('the viewer still reads the OLD .splatv metadata key',
      /const wsMeta = chunk\.websplat \|\| chunk\.splatworks;/.test(vw));
-  ok('and the exporter writes the new one',
-     /websplat: \{ build: BUILD, mode: 'flipbook'/.test(fs.readFileSync('../js/sequence.js', 'utf8')));
 
   // the three IndexedDB names must agree or the stage hand-offs break
   const dbs = ['js/camera-poses.js', 'js/main.js', 'js/pano.js']
@@ -150,7 +148,7 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
    * or a rename ships invisibly. */
   const ver = /const WEBSPLAT_VERSION = '([\d.]+)'/.exec(fs.readFileSync('../js/version.js', 'utf8'))[1];
   const pages = ['index.html', 'camera-poses.html', 'train.html', 'splatter.html',
-                 'pano.html', 'sequence.html', 'splatv.html', 'gpu_parity.html'];
+                 'pano.html', 'splatv.html', 'gpu_parity.html'];
   const bad = [];
   for (const p of pages) {
     const s = fs.readFileSync('../' + p, 'utf8');
@@ -170,7 +168,7 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
 /* ---- resizable columns ------------------------------------------------- */
 {
   const pages = ['camera-poses.html', 'train.html', 'splatter.html', 'pano.html',
-                 'sequence.html', 'splatv.html'];
+                 'splatv.html'];
   for (const p of pages) {
     const s = fs.readFileSync('../' + p, 'utf8');
     ok(`${p}: loads the column splitter`, /js\/columns\.js/.test(s));
@@ -195,7 +193,7 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
   /* Two copies of an icon set is one copy that is wrong, so they are defined
    * once in js/icons.js and injected into [data-icon] slots. */
   const icons = fs.readFileSync('../js/icons.js', 'utf8');
-  const names = ['simple', 'free', 'pano', 'flip', 'viewer', 'parity'];
+  const names = ['simple', 'free', 'pano', 'viewer', 'parity'];
   ok('every stage has an icon defined', names.every((n) => new RegExp('\\n  ' + n + ':').test(icons)));
   ok('they are filled from the brand palette', /#12245b/.test(icons) && /#1a73e8/.test(icons) && /#4d97f7/.test(icons));
   ok('each has a gradient on its subject', (icons.match(/Gradient id="__ID__/g) || []).length >= 5);
@@ -216,12 +214,12 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
     ok('every url() reference resolves inside its own svg',
        refsOf(one).every((r) => idsOf(one).includes(r)) && refsOf(two).every((r) => idsOf(two).includes(r)));
     ok('every stage renders to real markup',
-       ['simple', 'free', 'pano', 'flip', 'viewer', 'parity']
+       ['simple', 'free', 'pano', 'viewer', 'parity']
          .every((n) => /^<svg class="wsicon"/.test(mod.websplatIconSvg(n, 24))));
   }
 
   const PAGE_ICON = { 'camera-poses.html': 'simple', 'train.html': 'simple',
-                      'splatter.html': 'free', 'pano.html': 'pano', 'sequence.html': 'flip',
+                      'splatter.html': 'free', 'pano.html': 'pano', 
                       'splatv.html': 'viewer', 'gpu_parity.html': 'parity' };
   for (const [p, key] of Object.entries(PAGE_ICON)) {
     const s2 = fs.readFileSync('../' + p, 'utf8');
@@ -231,7 +229,7 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
   }
   // the landing menu must use the SAME keys, or the two drift
   const land = fs.readFileSync('../index.html', 'utf8');
-  for (const k of ['simple', 'free', 'pano', 'flip', 'viewer'])
+  for (const k of ['simple', 'free', 'pano', 'viewer'])
     ok(`the menu and the pages agree on the ${k} icon`, land.includes(`data-icon="${k}"`));
   ok('no hand-drawn icon markup survives', !/<svg viewBox="0 0 48 48"/.test(land));
 }
@@ -253,7 +251,7 @@ ok('360 GS hands off as "Send to Simple GS"', /Send to Simple GS/.test(fs.readFi
      /viewBox="0 0 (\d+) (\d+)"/.test(mark) &&
      (() => { const m = /viewBox="0 0 (\d+) (\d+)"/.exec(mark); return +m[1] / +m[2] > 1.5; })());
   const pages = ['index.html', 'camera-poses.html', 'train.html', 'splatter.html',
-                 'pano.html', 'sequence.html', 'splatv.html', 'gpu_parity.html'];
+                 'pano.html', 'splatv.html', 'gpu_parity.html'];
   const square = pages.filter((p) => /class="mark"[^>]*width="(\d+)" height="\1"/.test(fs.readFileSync('../' + p, 'utf8')));
   ok('no page squashes it into a square box', square.length === 0, square.join(', '));
   ok('the favicon keeps a tile, so it survives at 32 px',

@@ -104,7 +104,7 @@ const css = fs.readFileSync('../css/style.css', 'utf8');
   ok('the topbar wraps rather than overflows on narrow screens', /@media \(max-width:980px\)\{\s*\n\s*#topbar\{height:auto; flex-wrap:wrap/.test(css));
   ok('tab labels never wrap mid-word', /\.stagenav a\{padding:7px 13px; white-space:nowrap\}/.test(css));
   // every page shares the topbar, so the rules must not assume the Trainer
-  for (const p of ['camera-poses.html', 'splatter.html', 'pano.html', 'sequence.html', 'splatv.html', 'gpu_parity.html'])
+  for (const p of ['camera-poses.html', 'splatter.html', 'pano.html', 'splatv.html', 'gpu_parity.html'])
     ok(`${p} uses the same topbar and stylesheet`,
        /<header id="topbar">/.test(fs.readFileSync('../' + p, 'utf8')) && /css\/style\.css/.test(fs.readFileSync('../' + p, 'utf8')));
 }
@@ -115,7 +115,7 @@ const css = fs.readFileSync('../css/style.css', 'utf8');
   /* The logo existed in brand/ but the pages still drew a four-square CSS
    * glyph and the topbar still wore Google's four-colour bar, so the identity
    * was in the repo and not in the product. */
-  const pages = ['index.html', 'train.html', 'camera-poses.html', 'splatter.html', 'pano.html', 'sequence.html', 'splatv.html', 'gpu_parity.html'];
+  const pages = ['index.html', 'train.html', 'camera-poses.html', 'splatter.html', 'pano.html', 'splatv.html', 'gpu_parity.html'];
   for (const p of pages) {
     const s = fs.readFileSync('../' + p, 'utf8');
     ok(`${p}: shows the mark and links the favicon`,
@@ -129,7 +129,7 @@ const css = fs.readFileSync('../css/style.css', 'utf8');
    * the halves. */
   ok('the wordmark splits Web / Splat', /<span class="wm"><b>Web<\/b>Splat<\/span>/.test(html));
   const wmPages = ['index.html', 'camera-poses.html', 'train.html', 'splatter.html',
-                   'pano.html', 'sequence.html', 'splatv.html', 'gpu_parity.html'];
+                   'pano.html', 'splatv.html', 'gpu_parity.html'];
   const wrong = wmPages.filter((p) => {
     const s = fs.readFileSync('../' + p, 'utf8');
     return /<b>Splat<\/b>works/.test(s) || /<b>Splat<\/b><i>works<\/i>/.test(s);

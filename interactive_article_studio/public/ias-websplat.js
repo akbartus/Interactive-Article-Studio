@@ -3,7 +3,7 @@
    ias-websplat.js (plain JS, no build). Loaded just before ias-nav.js.
 
    WebSplat (photos → camera poses → WebGPU training → .splat/.ply, plus
-   360, FreeSplatter, FlipBook and Viewer) ships inside the studio at
+   360, FreeSplatter and Viewer) ships inside the studio at
    public/websplat/ and is served from the same origin as the editor.
    Its files stay as upstream; all integration lives here.
 
@@ -16,7 +16,7 @@
      • hand-off: on every iframe load it patches the iframe window
        (same origin): URL.createObjectURL / revokeObjectURL keep a map of
        blob URLs → Blob, HTMLAnchorElement.prototype.click and a capture
-       click listener catch "download" clicks of .splat / .ply / .splatv.
+       click listener catch "download" clicks of .splat / .ply.
        The user then picks "Add to scene" or "Download only".
      • "Add to scene": .ply → .splat conversion in the browser, IAS.upload
        (persists in /uploads), window.iasAddSplat(url) (index.html, the
@@ -33,20 +33,15 @@
 
   var BASE = "websplat/";
   var LS_KEY = "ias.websplat.page";
-  var CATCH = /\.(splat|ply|splatv)$/i; // downloads we offer to bring into the scene
+  var CATCH = /\.(splat|ply)$/i; // downloads we offer to bring into the scene
   var PAGES = [
     { page: "index.html", label: "Home" },
     { page: "camera-poses.html", label: "1 · Poses" },
     { page: "train.html", label: "2 · Train" },
     { page: "pano.html", label: "360" },
     { page: "splatter.html", label: "FreeSplatter" },
-    { page: "sequence.html", label: "FlipBook" },
     { page: "splatv.html", label: "Viewer" },
   ];
-  var LICENCE_NOTE =
-    "Depth models: only small.onnx (Depth Anything V2 Small, Apache-2.0) may be used commercially. " +
-    "medium.onnx / large.onnx (Base / Large) are CC-BY-NC-4.0, non-commercial only.";
-
   // Paper-cut style icons (studio tokens: paper, ink, red, cyan, ochre)
   var ICONS = {
     photos:
@@ -55,8 +50,6 @@
       '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="12" width="56" height="22" rx="11" fill="#F4EFE6" stroke="#1B1A17" stroke-width="2"/><path d="M8 30 L20 20 L28 26 L38 16 L56 30 Z" fill="#2E8C99"/><circle cx="46" cy="19" r="3" fill="#C99A2E"/><path d="M14 40 h36" stroke="#D6452F" stroke-width="3" stroke-linecap="round"/></svg>',
     freesplatter:
       '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="8" width="16" height="13" rx="2" fill="#F4EFE6" stroke="#1B1A17" stroke-width="2"/><rect x="4" y="27" width="16" height="13" rx="2" fill="#F4EFE6" stroke="#1B1A17" stroke-width="2"/><path d="M24 24 h10" stroke="#1B1A17" stroke-width="2.5" stroke-linecap="round"/><path d="M31 19 l5 5 -5 5" fill="none" stroke="#1B1A17" stroke-width="2.5" stroke-linecap="round"/><circle cx="49" cy="22" r="9" fill="#D6452F"/><circle cx="44" cy="31" r="5" fill="#C99A2E"/><circle cx="55" cy="32" r="4" fill="#2E8C99"/></svg>',
-    flipbook:
-      '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="16" y="6" width="34" height="34" rx="3" fill="#C99A2E" transform="rotate(6 33 23)"/><rect x="12" y="8" width="34" height="34" rx="3" fill="#2E8C99" transform="rotate(-4 29 25)"/><rect x="10" y="10" width="34" height="32" rx="3" fill="#F4EFE6" stroke="#1B1A17" stroke-width="2"/><path d="M22 18 v16 l13 -8 z" fill="#D6452F"/></svg>',
     viewer:
       '<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 24 C14 8 50 8 60 24 C50 40 14 40 4 24 Z" fill="#F4EFE6" stroke="#1B1A17" stroke-width="2"/><circle cx="32" cy="24" r="10" fill="#2E8C99"/><circle cx="32" cy="24" r="4" fill="#1B1A17"/><circle cx="50" cy="10" r="4" fill="#D6452F"/><circle cx="56" cy="16" r="2.5" fill="#C99A2E"/></svg>',
   };
@@ -81,21 +74,14 @@
       icon: "freesplatter",
       title: "2–4 photos (FreeSplatter)",
       desc: "One feed-forward pass, no training. Needs a FreeSplatter .gguf model file.",
+      note: "Tencent's licence says this model is not intended for use in the European Union.",
       gpu: true,
-    },
-    {
-      page: "sequence.html",
-      icon: "flipbook",
-      title: "Video → FlipBook (.splatv)",
-      desc: "Per-frame depth into an animated splat. Single frames (.splat) can go into the scene.",
-      gpu: true,
-      licence: true,
     },
     {
       page: "splatv.html",
       icon: "viewer",
       title: "Open / inspect splat (Viewer)",
-      desc: "Look at a .splat, .splatv or .ply before you use it. Works without WebGPU.",
+      desc: "Look at a .splat or .ply before you use it. Works without WebGPU.",
       gpu: false,
     },
   ];
@@ -249,7 +235,7 @@
         '<button type="button" class="ias-ws-card" data-page="' + c.page + '"' + (c.gpu ? ' data-gpu="1"' : "") + ">" +
         ICONS[c.icon] +
         "<div><b>" + esc(c.title) + "</b><span>" + esc(c.desc) + "</span>" +
-        (c.licence ? "<small>Only the small depth model is OK for commercial use (medium/large are non-commercial).</small>" : "") +
+        (c.note ? "<small>" + esc(c.note) + "</small>" : "") +
         "</div></button>"
       );
     }).join("");
@@ -260,9 +246,8 @@
       "<p>WebSplat runs right here in the browser. When you export a result, choose <b>Add to scene</b> and it lands in this project.</p>" +
       '<div id="ias-ws-panel-notes"></div>' +
       '<div class="ias-ws-cards">' + cards + "</div>" +
-      '<p class="ias-ws-meta">Goes straight into the scene: <code>.splat</code>, and <code>.ply</code> (converted to .splat). ' +
-      "<code>.splatv</code> (animated) is download-only for now.</p>" +
-      '<p class="ias-ws-meta">Optional model files (<code>opencv.js</code>, <code>small.onnx</code>) go in ' +
+      '<p class="ias-ws-meta">Goes straight into the scene: <code>.splat</code>, and <code>.ply</code> (converted to .splat).</p>' +
+      '<p class="ias-ws-meta">The optional <code>opencv.js</code> goes in ' +
       "<code>public/websplat/</code>, beside the HTML; a FreeSplatter <code>.gguf</code> is picked with its file button. " +
       '<a href="' + BASE + 'index.html" target="_blank" rel="noopener">Open WebSplat in a new tab</a>.</p>' +
       "</div>";
@@ -381,7 +366,8 @@
     var g = gpuNow();
     if (g !== "ok" && page !== "splatv.html" && page !== "index.html")
       html += '<div class="ias-ws-notice">' + esc(gpuMessage(g)) + "</div>";
-    if (page === "sequence.html") html += '<div class="ias-ws-notice ias-ws-info">' + esc(LICENCE_NOTE) + "</div>";
+    if (page === "splatter.html")
+      html += '<div class="ias-ws-notice ias-ws-info">' + esc("Tencent's licence says the FreeSplatter model is not intended for use in the European Union.") + "</div>";
     if (perfTier() === "low" && (page === "train.html" || page === "camera-poses.html" || page === "pano.html"))
       html += '<div class="ias-ws-notice ias-ws-info">Low performance tier: pick a smaller budget / fewer steps in the trainer.</div>';
     noteEl.innerHTML = html;
@@ -573,10 +559,6 @@
       why =
         "The .ply is converted to .splat in your browser. WebSplat's “points” .ply holds positions and colours only, " +
         "so it shows as small round splats; for full quality export <b>.splat</b> instead.";
-    if (ext === "splatv")
-      why =
-        "Animated .splatv files can't be placed in the scene yet (the studio renders static splats). " +
-        "Download it, or export a single frame as .splat from FlipBook and add that.";
     offerEl.innerHTML =
       '<h4 id="ias-ws-offer-title">' + esc(name) + " · " + fmtMB(blob.size) + "</h4>" +
       "<p>" + (canAdd ? "Put this splat into your scene? It is saved with the project (in /uploads)." : "") + "</p>" +

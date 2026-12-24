@@ -7,7 +7,9 @@ presentation-only studio theme, listed below.
 
 ## Studio modifications (re-apply after dropping in a newer WebSplat)
 
-WebSplat's `js/`, `shaders/`, `css/style.css` and `brand/` are untouched.
+The FlipBook stage (video to animated splat) was removed on 2026-12-24: `sequence.html`,
+`js/sequence.js`, its test, menu entry, icon and docs. Do not copy them back when upgrading.
+The rest of WebSplat's `js/`, `shaders/`, `css/style.css` and `brand/` is untouched.
 
 1. **Two added files** in this folder (keep them when replacing WebSplat):
    - `ias-theme.css` — restyles WebSplat in the studio's "Editorial Darkroom"
@@ -21,7 +23,7 @@ WebSplat's `js/`, `shaders/`, `css/style.css` and `brand/` are untouched.
      page favicon for the studio's (`../favicon.svg`, `../icon.ico`).
 2. **Two added lines per page**, directly after `<link rel="stylesheet" href="css/style.css">`,
    in `index.html`, `camera-poses.html`, `train.html`, `pano.html`, `splatter.html`,
-   `sequence.html`, `splatv.html`, `gpu_parity.html` (and any new page):
+   `splatv.html`, `gpu_parity.html` (and any new page):
    ```html
    <link rel="stylesheet" href="ias-theme.css">
    <script src="ias-embed.js"></script>
@@ -56,15 +58,13 @@ None of these ship with the studio. Users add them themselves.
 | File | What | Licence | Commercial use |
 |---|---|---|---|
 | `opencv.js` | OpenCV.js (camera poses) | Apache-2.0 | yes |
-| `small.onnx` | Depth Anything V2 **Small** (FlipBook) | Apache-2.0 | yes |
-| `medium.onnx` | Depth Anything V2 **Base** (FlipBook) | **CC-BY-NC-4.0** | **no, non-commercial only** |
-| `large.onnx` | Depth Anything V2 **Large** (FlipBook) | **CC-BY-NC-4.0** | **no, non-commercial only** |
-| `*.gguf` | FreeSplatter weights (FreeSplatter stage) | Apache-2.0 | yes |
+| `*.gguf` | FreeSplatter weights (FreeSplatter stage) | Apache-2.0, see the EU note below | yes, outside the EU |
 
-For commercial work with the FlipBook stage, use only `small.onnx`.
+**FreeSplatter and the EU:** Tencent's [licence for FreeSplatter](https://github.com/TencentARC/FreeSplatter/blob/main/LICENSE)
+says the model "is not intended for use within the European Union". Its
+[Hugging Face page](https://huggingface.co/TencentARC/FreeSplatter) says only Apache-2.0. Check the
+licence before using the model in the EU.
 
 ## Loaded from CDNs at runtime (not bundled)
 
-The FlipBook page (`sequence.html`) loads three.js (MIT) and onnxruntime-web (MIT)
-from cdn.jsdelivr.net, and the pages use Google Fonts, so they need an internet
-connection.
+The pages use Google Fonts, so they need an internet connection.

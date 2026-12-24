@@ -76,7 +76,7 @@
     <script src="post-processing.js"></script>
     <script src="postfx-kernel.js"></script>
     <script src="transform-controls-multi.js"></script>
-    <script src="gaussian-splat-viewer.js?v=perf3"></script>
+    <script src="gaussian-splat-viewer.js?v=perf4"></script>
     <script src="https://unpkg.com/aframe-troika-text@0.14.0/dist/aframe-troika-text.min.js"></script>
     <!-- SceneManager + frees the GPU memory of 3D models that left the scene (editor only) (was scene-manager.js, ias-reclaim.js) -->
     <script src="ias-scene-editor.js?v=2026-12-19b"></script>
@@ -8319,7 +8319,7 @@ ${articleStructure.sections.some((sec) => sec.type === "hotspot" && hotspotsList
       </div>
     </div>
     <!-- Not needed for the first screen: loaded after the first 3D frame / when idle (ias-lazy.js) -->
-    <script>if (window.IAS && IAS.lazy && IAS.lazy.defer) IAS.lazy.defer("websplat", "idle"); else document.write('<script src="ias-websplat.js"><\/script>');</script>
+    <script>if (window.IAS && IAS.lazy && IAS.lazy.defer) IAS.lazy.defer("websplat", "idle"); else document.write('<script src="ias-websplat.js?v=2026-12-24f"><\/script>');</script>
     <!-- navigation, progress, uploads, sync bus, timeline (was ias-nav.js, ias-progress.js, ias-upload.js, ias-sync.js, ias-timeline.js) -->
     <script src="ias-core.js?v=2026-12-19b"></script>
     <script src="ias-toast.js?v=2026-12-19b"></script>

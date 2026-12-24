@@ -9,7 +9,7 @@
  *  in ~3.14 s no matter how long it actually is, fast through the middle and
  *  stalled at the ends. Here `time` comes from SPLATV_PLAYER instead, which has
  *  an explicit duration, play/pause, scrubbing, loop vs ping-pong, and a choice
- *  of linear or sine easing. Files written by the WebSplat FlipBook GS carry
+ *  of linear or sine easing. Paged files carry
  *  a `websplat` block in their JSON chunk, so the player configures itself to
  *  match how the file was authored.
  * ===================================================================== */

@@ -319,7 +319,7 @@ input[type="range"]:focus-visible { outline-offset: 4px; }
 .logwrap #log .ph { color: var(--ias-accent-2-ink); }
 .logwrap #log .am { color: var(--ias-ochre-ink); }
 .logwrap #log .mg { color: var(--ias-danger); }
-/* page logs WebSplat already draws dark (360, FlipBook, FreeSplatter, parity) → studio stage */
+/* page logs WebSplat already draws dark (360, FreeSplatter, parity) → studio stage */
 :root pre.log,
 :root pre.out,
 :root #log:not(.logwrap #log) {
@@ -336,24 +336,6 @@ input[type="range"]:focus-visible { outline-offset: 4px; }
 :root #overlay small, :root #spinner { color: var(--ias-stage-muted); }
 :root #quality, :root #caminfo { color: var(--ias-stage-muted); }
 :root .drop { outline-color: var(--ias-accent-2); }
-
-/* FlipBook: depth controls floating over the render */
-:root .depth-overlay {
-  background: rgba(28, 28, 32, 0.88);
-  border-color: var(--ias-stage-rule);
-  color: var(--ias-stage-text);
-  border-radius: var(--ias-radius);
-}
-:root .depth-overlay > summary { background: rgba(28, 28, 32, 0.96); border-bottom-color: var(--ias-stage-rule); font-family: var(--ias-font-ui); }
-:root .depth-overlay .ov-sub,
-:root .depth-overlay > summary::before,
-:root .ov-body .field > label i,
-:root .ov-tips,
-:root .ov-body.show-tips .hint { color: var(--ias-stage-muted); }
-:root .ov-body .field > label, :root .ov-body .chk { color: var(--ias-stage-text); }
-:root .ov-body .val { color: var(--ias-accent-2-light); }
-:root .ov-body .btn.ghost { background: rgba(255, 255, 255, 0.05); color: var(--ias-accent-2-light); border-color: var(--ias-stage-rule); }
-:root .ov-body .btn.ghost:hover:not(:disabled) { background: rgba(124, 196, 206, 0.14); }
 
 /* ── status chips / banners ────────────────────────────────────────── */
 .backend-badge { background: var(--ias-surface); border-color: var(--ias-rule); color: var(--ias-text-2); font-size: 11.5px; }

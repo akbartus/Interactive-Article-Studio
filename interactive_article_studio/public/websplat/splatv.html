@@ -109,7 +109,7 @@
     <div id="info"></div>
     <div id="overlay">
       <b>Drop any splat here — .splat, .splatv or .ply</b>
-      <small>Or use <b>Open .splatv</b>. Files exported from the FlipBook GS carry their own
+      <small>Or use <b>Open .splatv</b>. Paged .splatv files carry their own
       page table, so playback duration is configured automatically and each page is drawn on its
       own — unlike stock splaTV, which is locked to a 3.14&nbsp;second sweep and cross-fades every
       frame into its neighbours.</small>
@@ -120,7 +120,7 @@
   <p class="hint">This viewer is a fork of <a href="https://github.com/antimatter15/splaTV">antimatter15/splaTV</a>
   (MIT, © 2024 Kevin Kwok). Three changes: the playback clock is yours to set, rather than the hard-coded
   <code>time = sin(now)/2 + 0.5</code> 3.14&nbsp;s sweep; the canvas is sized from its own CSS box instead of
-  the window, so the scene is no longer stretched to the window's aspect ratio; and a WebSplat flipbook is
+  the window, so the scene is no longer stretched to the window's aspect ratio; and a paged .splatv is
   drawn one page at a time instead of submitting every gaussian in the sequence on every frame, which is what
   keeps it above 30&nbsp;fps.</p>
   </div>

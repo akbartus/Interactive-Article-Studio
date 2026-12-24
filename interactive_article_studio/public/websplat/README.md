@@ -11,12 +11,9 @@ python3 -m http.server 5500      # or any static server
 # http://localhost:5500/index.html   (the home page)
 ```
 
-Needs WebGPU. Two optional files go **next to the HTML**, not in a subfolder,
-because that is where the pages fetch them from: `opencv.js` (the Poses stage's
-optional ORB engine) and the Depth Anything models `small.onnx` /
-`medium.onnx` / `large.onnx` (the Sequence stage). Both stages work without
-them — Poses falls back to its built-in detector, and Sequence tells you what
-is missing.
+Needs WebGPU. One optional file goes **next to the HTML**, not in a subfolder,
+because that is where the page fetches it from: `opencv.js` (the Poses stage's
+optional ORB engine). Without it Poses falls back to its built-in detector.
 
 ## The stages
 
@@ -28,7 +25,6 @@ is missing.
 | `camera-poses.html` → `train.html` | **Simple GS** | camera poses, then training — the full 3DGS pipeline |
 | `splatter.html` | **FreeSplatter** | 2–4 unposed photos → gaussians in one forward pass |
 | `pano.html` | **360 GS** | panoramas → six pinhole views each, then Simple GS |
-| `sequence.html` | **FlipBook GS** | video → per-frame depth → a `.splatv` flipbook |
 | `splatv.html` | **GS Viewer** | opens `.splat`, `.splatv` and `.ply` |
 | `gpu_parity.html` | — | compares the GPU and CPU training backends |
 
@@ -46,13 +42,13 @@ Full documentation: [`docs/STAGES.md`](docs/STAGES.md).
 
 ```
 *.html            one entry point per stage; these stay at the root because the
-                  pages fetch opencv.js and the .onnx models beside themselves
+                  pages fetch opencv.js beside themselves
 css/              style.css — one stylesheet, shared by every stage
 js/               all application code
   main.js           Trainer UI
   worker.js         the training loop and the WebGPU backend
   poses.js          Poses UI          sfm_worker.js   SfM solver
-  sequence.js       Sequence stage    splatv_viewer.js  the .splatv viewer
+  splatv_viewer.js  the .splat / .splatv / .ply viewer
   pano.js           360 UI            pano360.js      cubemap slicing
   version.js        one version number, stamped into every topbar
   splatter/         FreeSplatter engine, GGUF reader, preview renderer
@@ -97,9 +93,8 @@ was audited against the same bar:
 What will actually limit a phone is memory, not shaders: the Trainer keeps
 the model and its Adam state on the CPU too, and reads gradients back every
 step unless **GPU-resident training** is on — turn it on. Keep the budget in
-the tens of thousands of splats and images at 512 px. The **Sequence** and
-**Splatter** stages load 50–350 MB neural networks and are not realistic on a
-phone.
+the tens of thousands of splats and images at 512 px. The **Splatter**
+stage loads a neural network of hundreds of MB and is not realistic on a phone.
 
 **Reaching it from a phone.** WebGPU exists only on a secure page — https://,
 or http://localhost. Opening `http://192.168.x.x:5500` from your laptop's
@@ -123,7 +118,7 @@ node tests/run.mjs
 ```
 
 Everything testable without a GPU: the dispatch grid maths, the splat-budget
-mapping, the flipbook timing, the 360 slicing geometry, the `.splat` conversion,
+mapping, the 360 slicing geometry, the `.splat` conversion,
 and the FreeSplatter head decode. Each file argues one failure mode, and they
 are the silent ones — a transposed rotation still renders, it is just wrong.
 

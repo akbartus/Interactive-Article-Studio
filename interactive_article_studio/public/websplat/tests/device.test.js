@@ -73,7 +73,7 @@ const D = require('../js/device.js');
   ok('the memory ceiling is explained in the schedule log', /memory ceiling: \$\{fmtBudget\(d\.gaussianCeiling\)\}/.test(main));
   /* index.html is a landing page since 1.10.0: it has no controls, so it has
    * nothing to size to the device and does not load device.js. */
-  for (const p of ['train.html', 'camera-poses.html', 'splatter.html', 'pano.html', 'sequence.html', 'splatv.html'])
+  for (const p of ['train.html', 'camera-poses.html', 'splatter.html', 'pano.html', 'splatv.html'])
     ok(`${p} loads device.js`, /js\/device\.js/.test(fs.readFileSync('../' + p, 'utf8')));
   ok('the orbit canvas will not scroll the page under a finger', /#orbitCanvas\{touch-action:none\}/.test(fs.readFileSync('../css/style.css', 'utf8')));
   const pano = fs.readFileSync('../js/pano.js', 'utf8'), poses = fs.readFileSync('../js/camera-poses.js', 'utf8');

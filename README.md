@@ -100,11 +100,9 @@ npm run get-voice
 WebSplat makes Gaussian splats from photos in the browser. Open it from
 **Scene → Capture**, or at http://localhost:3000/websplat/index.html. Training needs WebGPU.
 
-Some optional model files are not included. They go in `interactive_article_studio/public/websplat/`:
-
-- `opencv.js` (camera poses)
-- `small.onnx`, `medium.onnx`, `large.onnx` (FlipBook depth). Only `small.onnx` may be used
-  commercially; the other two are CC-BY-NC-4.0.
+The optional `opencv.js` (camera poses) is not included. It goes in `interactive_article_studio/public/websplat/`.
+The FreeSplatter stage needs a model file (`.gguf`) that you download yourself. Tencent's licence says
+it is not intended for use in the European Union.
 
 See [NOTICE-STUDIO.md](interactive_article_studio/public/websplat/NOTICE-STUDIO.md).
 

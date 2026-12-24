@@ -35,12 +35,6 @@ const WEBSPLAT_ICONS = {
     body: '<circle cx="7.6" cy="12" r="6.2" fill="url(#__ID__a)"/><ellipse cx="7.6" cy="12" rx="2.5" ry="6.2" fill="none" stroke="#dbe7fb" stroke-width="0.9"/><path d="M1.4 12h12.4" stroke="#dbe7fb" stroke-width="0.9"/><path d="M14.6 12h2" stroke="#9cc2f8" stroke-width="1.3" stroke-linecap="round"/><rect x="17.4" y="4.4" width="5" height="4.2" rx="0.9" fill="#12245b"/><rect x="17.4" y="9.9" width="5" height="4.2" rx="0.9" fill="#1a73e8"/><rect x="17.4" y="15.4" width="5" height="4.2" rx="0.9" fill="#4d97f7"/>',
   },
 
-  // frames in a sequence on a timeline, the front one playing
-  flip: {
-    defs: '<linearGradient id="__ID__a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d97f7"/><stop offset="1" stop-color="#12245b"/></linearGradient><radialGradient id="__ID__b" cx="0.38" cy="0.32" r="0.78"><stop offset="0" stop-color="#9cc2f8"/><stop offset="1" stop-color="#1a73e8"/></radialGradient><linearGradient id="__ID__c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbe7fb"/><stop offset="1" stop-color="#9cc2f8"/></linearGradient>',
-    body: '<rect x="1.4" y="4.6" width="11" height="8" rx="1.3" fill="#dbe7fb"/><rect x="4.8" y="7.2" width="11" height="8" rx="1.3" fill="#9cc2f8"/><rect x="8.2" y="9.8" width="11" height="8" rx="1.3" fill="url(#__ID__a)"/><path d="M12.4 12.4l3.6 1.7-3.6 1.7z" fill="#fff"/><path d="M2.4 20.6h19.2" stroke="#9cc2f8" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="20.6" r="1.5" fill="#1a73e8"/>',
-  },
-
   // a splat seen through a lens, with a few scattering free
   viewer: {
     defs: '<linearGradient id="__ID__a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d97f7"/><stop offset="1" stop-color="#12245b"/></linearGradient><radialGradient id="__ID__b" cx="0.38" cy="0.32" r="0.78"><stop offset="0" stop-color="#9cc2f8"/><stop offset="1" stop-color="#1a73e8"/></radialGradient><linearGradient id="__ID__c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbe7fb"/><stop offset="1" stop-color="#9cc2f8"/></linearGradient>',

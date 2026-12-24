@@ -192,7 +192,7 @@ export async function start(opts = {}) {
       // Models, splats, images and videos added in the editor are all stored here
       // so they survive reloads, saved projects and exports.
       const allowed = [
-        ".gltf", ".glb", ".splat", ".ply", ".splatv", // .ply/.splatv: WebSplat results
+        ".gltf", ".glb", ".splat", ".ply", // .ply: WebSplat results
         ".jpg", ".jpeg", ".png", ".gif", ".webp",
         ".mp4", ".webm", ".ogg", ".ogv", ".mov",
       ];

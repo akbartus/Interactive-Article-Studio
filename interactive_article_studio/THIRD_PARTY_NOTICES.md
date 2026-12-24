@@ -9,6 +9,10 @@ Interactive Article Studio's own code is MIT-licensed (see LICENSE). The AI mode
 | pdf.js (Mozilla) | reading PDFs | Apache 2.0 | `public/ai/vendor/pdfjs/LICENSE-pdfjs.txt` |
 | Transformers.js (Hugging Face), ONNX Runtime Web (Microsoft) | running models in the browser | Apache 2.0 / MIT | `public/ai/vendor/` |
 
+## Splat viewer (`public/gaussian-splat-viewer.js`)
+
+Based on [aframe-gaussian-splatting](https://github.com/quadjr/aframe-gaussian-splatting), MIT, Copyright (c) 2023 Kevin Kwok, Mark Kellogg, Junya Kuwada. The full notice is at the top of the file, so exported articles carry it too.
+
 ## WebSplat (`public/websplat/`)
 
 WebSplat's own code is MIT-licensed (`public/websplat/LICENSE`). It includes code from splaTV, Splat.js and ggml (MIT) and free-splatter.cpp (Apache 2.0): see `public/websplat/docs/LICENSES.md`.
