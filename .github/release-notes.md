@@ -11,12 +11,14 @@ Make scroll-driven interactive articles in 2D and 3D without code. This is the s
 
 The `.zip` files hold the same apps without an installer.
 
-## The first time you open it
+## First launch
 
-The app has no paid security certificate, so your computer shows a warning once.
+This release is not signed with a commercial code-signing certificate. Windows and macOS therefore display a security notice the first time the application is opened.
 
-- **Windows:** when you see "Windows protected your PC", click **More info**, then **Run anyway**.
-- **Mac:** drag the app to **Applications** and try to open it. Then go to **System Settings > Privacy & Security** and click **Open Anyway**.
+- **Windows:** If the message "Windows protected your PC" appears, select **More info**, then **Run anyway**.
+- **macOS:** Move the application to the **Applications** folder and open it. If macOS blocks it, go to **System Settings > Privacy & Security** and select **Open Anyway**.
+
+This step is required only once. Please download the application only from this page.
 
 ## Good to know
 
