@@ -3164,10 +3164,11 @@ try {
         setTimeout(function () {
           scrollTo(ps.index, ps.fraction);
         }, 400);
-      } else if (state.restoreY) {
+      } else if (state.restoreY || (state.restoreY === 0 && !state.freshOpen)) {
+        // 0 is a real place too: a reader at the title stays at the title
         var y = state.restoreY;
-        state.restoreY = 0;
-        var ss = state.restoreSync && IAS.sync && IAS.sync.state;
+        state.restoreY = null;
+        var ss = y > 0 && state.restoreSync && IAS.sync && IAS.sync.state;
         state.restoreSync = false;
         setTimeout(function () {
           // Rebuilt reader: go back to the shared moment if it is a 3D one,
@@ -3184,6 +3185,7 @@ try {
         // Opening the preview: read from the beginning, like a real reader.
         // (Before: it jumped to the editor's current frame, i.e. mid-article.)
         state.freshOpen = false;
+        state.restoreY = null;
         try { w.__iasSyncMuteUntil = Date.now() + 800; w.scrollTo(0, 0); } catch (e) {}
       } else {
         var s0 = IAS.sync && IAS.sync.state;

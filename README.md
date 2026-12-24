@@ -5,14 +5,13 @@ and runs in the browser.
 
 [Try the demo](https://akbartus.github.io/Interactive-Article-Studio/)
 
+[![A 27-second tour: choosing a template, changing the headline, scrolling through the 3D story, adding a chart and checking the article](docs/media/studio-demo.gif)](docs/media/studio-demo.mp4)
+
 <table>
   <tr>
-    <td><img src="interactive_article_studio/public/help/img/shot-editor.webp" alt="The editor with a 3D story and its phone preview"></td>
-    <td><img src="interactive_article_studio/public/help/img/shot-templates.webp" alt="The template picker"></td>
-  </tr>
-  <tr>
-    <td><img src="interactive_article_studio/public/help/img/shot-camera.webp" alt="The Camera step with saved camera paths"></td>
-    <td><img src="interactive_article_studio/public/help/img/shot-block-editor.webp" alt="The editor for charts, maps and other 2D blocks"></td>
+    <td><img src="docs/media/start.webp" alt="The start window with three ways to begin and the templates"></td>
+    <td><img src="docs/media/camera.webp" alt="The Camera step: a caption over the 3D scene and the timeline below"></td>
+    <td><img src="docs/media/chart.webp" alt="The chart editor next to the phone preview"></td>
   </tr>
 </table>
 
