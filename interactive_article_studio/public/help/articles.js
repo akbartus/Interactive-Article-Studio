@@ -661,7 +661,7 @@ window.IAS.helpData = {
       summary: "Load .splat or .ply scans and tune how they look.",
       keywords: ["splat", "gaussian", "3d scan", "point cloud", "ply", "photogrammetry", "scan", "realistic", "nerf"],
       steps: [
-        "Add a **.splat** or **.ply** file in **Scene** › **On the stage** › **Add a file…** (or click the **Gaussian Splat** sample).",
+        "Add a **.splat** or **.ply** file in **Scene** › **On the stage** › **Add a file…**.",
         "A .ply file is converted to .splat automatically.",
         "In **Scene** › **Light & mood**, open **3D scan colour** (Gaussian splat effects) and choose **Color Effect** (Normal, Grayscale, Single Color).",
         "Use **Visible area** to show only the part near the centre (smaller number = less visible).",
