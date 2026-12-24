@@ -2,9 +2,10 @@
 
 Make scroll-driven interactive articles in 2D and 3D without writing code. Start from a
 template or your own notes, add words, pictures, charts and 3D scenes, check the result, and
-publish it on your own website. Free and open source. It runs in your browser.
+publish it on your own website. Free and open source. Use it in your browser or as an app for Windows and Mac.
 
-**[Try the demo](https://akbartus.github.io/Interactive-Article-Studio/)** (nothing to install)
+**[Try the demo](https://akbartus.github.io/Interactive-Article-Studio/)** (nothing to install) ·
+**[Download for Windows or Mac](https://github.com/akbartus/Interactive-Article-Studio/releases/latest)**
 
 <table>
   <tr>
@@ -151,6 +152,11 @@ overrides it. A note can tell readers what AI did.
 The **Help** button explains each part with pictures.
 
 ## Install and run
+
+The easiest way is to [download the app](https://github.com/akbartus/Interactive-Article-Studio/releases/latest) for
+Windows or Mac. The download page says which file to choose and how to open it the first time.
+
+To run the studio in your browser from the source code instead:
 
 You need [Node.js](https://nodejs.org) 22.13 or newer and a recent Chrome, Edge, Firefox or Safari.
 
