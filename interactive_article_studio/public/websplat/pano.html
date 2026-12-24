@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WebSplat — 360 GS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="brand/websplat-favicon.svg?v=2.6.0">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="ias-theme.css">
+<script src="ias-embed.js"></script>
+<script src="js/version.js?v=2.6.0"></script>
+<script src="js/icons.js?v=2.6.0"></script>
+<script src="js/device.js?v=2.6.0"></script>
+<script src="js/columns.js?v=2.6.0"></script>
+<style>
+  html,body{height:auto;overflow:auto}
+  #topbar{position:sticky;top:0;z-index:5}
+  @media (max-width:1000px){}
+  .field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+  .field>label{font-size:12px;color:var(--ink-2);font-weight:500}
+  select,input[type=file]{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);
+    border:1px solid var(--line);border-radius:8px;padding:0 10px;height:40px;width:100%}
+  input[type=file]{padding-top:8px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .row input[type=range]{flex:1;accent-color:var(--blue)}
+  .val{font:500 12px/1 var(--mono);color:var(--blue);min-width:52px;text-align:right}
+  .spacer{flex:1}
+  #panoStrip{display:flex;gap:6px;overflow-x:auto;margin-top:12px}
+  #panoStrip:empty{display:none}
+  #panoStrip canvas{flex:none;border-radius:6px;border:1px solid var(--line-soft);height:44px}
+  #faceGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px}
+  #faceGrid figure{margin:0}
+  #faceGrid canvas{width:100%;display:block;border-radius:8px;border:1px solid var(--line-soft);background:#202124}
+  #faceGrid figcaption{font:500 11px/1.4 var(--mono);color:var(--ink-3);margin-top:5px;text-align:center}
+  .previewCard{padding:0;overflow:hidden}
+  .previewHead{padding:12px 14px;border-bottom:1px solid var(--line-soft);display:flex;
+    align-items:center;gap:10px;flex-wrap:wrap}
+  .hud{padding:12px 14px;border-top:1px solid var(--line-soft);display:flex;
+    align-items:center;gap:10px;flex-wrap:wrap}
+  #statusLine{font-size:13px;color:var(--ink-2);min-height:20px}
+  #bar{height:4px;background:var(--line-soft);border-radius:99px;overflow:hidden;margin-top:8px}
+  #bar>div{height:100%;width:0;background:var(--blue);transition:width .2s}
+  #log{font:11.5px/1.55 var(--mono);white-space:pre-wrap;height:220px;overflow:auto;
+    background:#202124;color:#c8ccd0;border-radius:8px;padding:10px;margin-top:10px;
+    border:1px solid var(--line-soft);resize:vertical;display:block}
+  #errBanner{margin:12px 16px 0;padding:10px 14px;border-radius:8px;font-size:13px;
+    background:#fce8e6;color:#a50e0e;border:1px solid #f5c2c0;max-width:1320px}
+  #errBanner[hidden]{display:none}
+  code{font:.85em var(--mono);background:var(--surface-3);padding:.1em .35em;border-radius:4px}
+  table.facts{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  table.facts td{padding:5px 0;border-bottom:1px solid var(--line-soft);color:var(--ink-2)}
+  table.facts td:last-child{text-align:right;font-family:var(--mono);color:var(--ink)}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <a class="backlink" href="index.html" title="Back to WebSplat" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  </a>
+  <a class="wordmark" href="index.html"><img class="mark" src="brand/websplat-mark.svg?v=2.6.0" alt="" width="40" height="22"><span class="wm"><b>Web</b>Splat</span></a>
+  <span class="verbadge" data-version>v—</span>
+  <div class="pagehead">
+    <span class="ico" data-icon="pano" data-icon-size="22"></span>
+    <span class="pagename">360 GS</span>
+  </div>
+  <span class="topspacer"></span>
+</header>
+
+<div id="errBanner" hidden></div>
+<main id="app" class="stage-layout">
+  <aside id="rail">
+    <section class="card">
+      <h2><span class="step">1</span>Panoramas</h2>
+      <p class="hint">Drop in 360 photos from an Insta360, a Ricoh Theta, or a phone's panorama
+      mode — anything that writes a <b>2:1 equirectangular</b> image. Aspect ratio is read from
+      the file header, so a folder of ordinary photos costs nothing to reject.</p>
+      <button class="btn primary" id="synthBtn" type="button" style="width:100%;margin-top:10px">Generate synthetic panoramas</button>
+      <p class="hint" style="margin:8px 0 0">Six 360 views of a small textured room, rendered here in a second or two — enough
+      to run the whole path (slice → camera poses → train) without owning a 360 camera. The walls, floor and boxes
+      carry checker and stripe patterns plus fine speckle, because the pose solver matches <em>features</em>: a smooth
+      wall is one it cannot register.</p>
+      <div class="field">
+        <label for="panoInput">…or your own equirectangular .jpg / .png</label>
+        <input type="file" id="panoInput" accept="image/*" multiple>
+      </div>
+      <div id="panoStrip"></div>
+      <table class="facts" id="factTable" hidden>
+        <tr><td>Panoramas</td><td id="fPanos">—</td></tr>
+        <tr><td>Source size</td><td id="fSrc">—</td></tr>
+        <tr><td>Face size</td><td id="fFace">—</td></tr>
+        <tr><td>Focal (exact)</td><td id="fFocal">—</td></tr>
+        <tr><td>Views out</td><td id="fViews">—</td></tr>
+      </table>
+    </section>
+    <section class="card">
+      <h2><span class="step">2</span>Slice</h2>
+
+      <details class="adv">
+        <summary>Advanced <span class="advnote">100° faces at a quarter of the pano width</span></summary>
+      <div class="field">
+        <label>Face field of view <span class="val" id="fovVal">100°</span></label>
+        <div class="row"><input type="range" id="fovRange" min="90" max="120" step="1" value="100"></div>
+        <p class="hint" style="margin:2px 0 0">At exactly 90° the six faces abut with no overlap, and a
+        feature sitting on a cube seam appears in only one view — nothing ties the faces of a pano
+        together. 100° gives about 10° of overlap at each seam, which is what makes them match.</p>
+      </div>
+      <div class="field">
+        <label for="sizeSel">Face resolution</label>
+        <select id="sizeSel">
+          <option value="auto" selected>Auto — a quarter of the pano width</option>
+          <option value="512">512 px — fastest</option>
+          <option value="768">768 px</option>
+          <option value="1024">1024 px</option>
+          <option value="1280">1280 px — most detail</option>
+        </select>
+        <p class="hint" style="margin:2px 0 0">A 90° face covers a quarter of the pano's width. Going
+        past that resamples pixels that were never captured — it costs time and adds nothing.</p>
+      </div>
+      </details>
+      <button class="btn primary" id="sliceBtn" style="width:100%;margin-top:14px" disabled>Slice into faces</button>
+    </section>
+    <section class="card">
+      <h2><span class="step">3</span>Send on</h2>
+      <button class="btn primary" id="toPosesBtn" style="width:100%" disabled>Send to Simple GS</button>
+      <button class="btn ghost" id="downloadBtn" style="width:100%;margin-top:10px" disabled>Download faces as .zip</button>
+    </section>
+  </aside>
+  <div id="stage">
+    <section class="card previewCard">
+      <div class="previewHead">
+        <span style="font-size:12px;color:var(--ink-2)">Faces of</span>
+        <select id="panoSel" style="height:30px;font-size:12px;width:auto;padding:0 8px" disabled>
+          <option>no panorama sliced yet</option>
+        </select>
+        <span class="spacer"></span>
+        <span style="font-size:12px;color:var(--ink-3)" id="faceInfo"></span>
+      </div>
+      <div id="faceGrid"></div>
+    </section>
+  </div>
+  <aside id="telemetry">
+    <section class="card">
+      <h2>Progress</h2>
+      <div id="statusLine">Pick some 360 photos to begin.</div>
+      <div id="bar"><div></div></div>
+      <pre id="log"></pre>
+    </section>
+  </aside>
+</main>
+
+<script src="js/pano360.js?v=2.6.0"></script>
+<script src="js/pano_synth.js?v=2.6.0"></script>
+<script src="js/pano.js?v=2.6.0"></script>
+</body>
+</html>

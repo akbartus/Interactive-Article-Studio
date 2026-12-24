@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter Tight, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D6452F"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#F4EFE6"/>
+
+  <!-- Panel 1: sweep round the house -->
+  <g transform="translate(20,20)">
+    <rect width="290" height="220" rx="10" fill="#fffdf8" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="26" cy="26" r="14" fill="#1B1A17"/>
+    <text x="26" y="31" fill="#F4EFE6" font-size="15" font-weight="700" text-anchor="middle">1</text>
+    <rect x="0" y="160" width="290" height="60" fill="#8fae5e"/>
+    <rect x="96" y="90" width="110" height="70" fill="#ffffff" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="96" y="62" width="62" height="28" fill="#ffffff" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="92" y="86" width="118" height="6" fill="#1B1A17"/>
+    <rect x="106" y="104" width="34" height="30" fill="#9cc7cf" stroke="#1B1A17"/>
+    <rect x="166" y="104" width="30" height="30" fill="#9cc7cf" stroke="#1B1A17"/>
+    <rect x="146" y="120" width="14" height="40" fill="#a98462"/>
+    <rect x="106" y="68" width="40" height="16" fill="#9cc7cf" stroke="#1B1A17"/>
+    <circle cx="50" cy="128" r="22" fill="#3f8a55"/><rect x="48" y="146" width="4" height="16" fill="#6b4a32"/>
+    <circle cx="248" cy="134" r="16" fill="#3f8a55"/><rect x="246" y="146" width="4" height="14" fill="#6b4a32"/>
+    <path d="M30 196 C 90 214, 200 214, 262 190" fill="none" stroke="#D6452F" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+  </g>
+  <text x="165" y="270" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">Sweep round the house</text>
+
+  <!-- Panel 2: through the rooms (plan) -->
+  <g transform="translate(335,20)">
+    <rect width="290" height="220" rx="10" fill="#fffdf8" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="26" cy="26" r="14" fill="#1B1A17"/>
+    <text x="26" y="31" fill="#F4EFE6" font-size="15" font-weight="700" text-anchor="middle">2</text>
+    <rect x="50" y="40" width="200" height="150" fill="#efe3cf" stroke="#1B1A17" stroke-width="4"/>
+    <g stroke="#1B1A17" stroke-width="3">
+      <line x1="130" y1="40" x2="130" y2="100"/><line x1="130" y1="122" x2="130" y2="190"/>
+      <line x1="130" y1="110" x2="200" y2="110"/><line x1="218" y1="110" x2="250" y2="110"/>
+    </g>
+    <rect x="160" y="150" width="56" height="20" rx="4" fill="#2E8C99"/>
+    <rect x="168" y="62" width="40" height="22" fill="#C99A2E"/>
+    <rect x="66" y="58" width="44" height="52" rx="4" fill="#ffffff" stroke="#1B1A17"/>
+    <path d="M240 200 C 236 170, 200 150, 180 130 S 140 110, 110 90" fill="none" stroke="#D6452F" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+    <g font-size="11" fill="#1B1A17"><text x="166" y="186">Living</text><text x="168" y="56">Kitchen</text><text x="62" y="128">Bedroom</text></g>
+    <text x="40" y="208" font-size="12" fill="#2E8C99">scroll ↓</text>
+  </g>
+  <text x="480" y="270" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">Walk through every room</text>
+
+  <!-- Panel 3: garden + key facts -->
+  <g transform="translate(650,20)">
+    <rect width="290" height="220" rx="10" fill="#fffdf8" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="26" cy="26" r="14" fill="#1B1A17"/>
+    <text x="26" y="31" fill="#F4EFE6" font-size="15" font-weight="700" text-anchor="middle">3</text>
+    <rect x="0" y="150" width="290" height="70" fill="#8fae5e"/>
+    <rect x="30" y="140" width="120" height="14" fill="#a98462"/>
+    <path d="M70 122 h50 l-25 -16 z" fill="#D6452F"/>
+    <line x1="95" y1="122" x2="95" y2="140" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="44" cy="112" r="20" fill="#3f8a55"/><rect x="42" y="128" width="4" height="22" fill="#6b4a32"/>
+    <rect x="168" y="52" width="104" height="100" rx="8" fill="#ffffff" stroke="#1B1A17" stroke-width="1.5"/>
+    <text x="180" y="74" font-size="12" font-weight="700" fill="#1B1A17">Key facts</text>
+    <g font-size="11" fill="#1B1A17"><text x="180" y="94">4 beds · 2 baths</text><text x="180" y="112">186 m²</text></g>
+    <rect x="176" y="122" width="90" height="20" rx="10" fill="#D6452F"/>
+    <text x="221" y="136" font-size="10" font-weight="700" fill="#fffdf8" text-anchor="middle">Book a viewing</text>
+  </g>
+  <text x="795" y="270" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">Garden, facts, viewing</text>
+</svg>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Splat cleanup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="ui/editor.css?v=9" />
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Splat cleanup</span>
+      <span class="file-name" id="fileName"></span>
+    </div>
+    <div class="top-actions">
+      <button class="tbtn collapse" id="btnUndo" disabled data-tip="Undo your last change" data-keys="Ctrl+Z"><span class="ico" data-icon="undo"></span><span class="lbl">Undo</span></button>
+      <button class="tbtn collapse" id="btnRedo" disabled data-tip="Redo the change you just undid" data-keys="Ctrl+Shift+Z"><span class="ico" data-icon="redo"></span><span class="lbl">Redo</span></button>
+      <span class="tsep"></span>
+      <button class="tbtn" id="btnOpen" data-tip="Open a .splat or .ply file from your computer"><span class="ico" data-icon="open"></span><span class="lbl">Open</span></button>
+      <div class="menu-wrap">
+        <button class="tbtn" id="btnDownload" aria-haspopup="menu" aria-expanded="false" disabled data-tip="Save the cleaned splat to your computer"><span class="ico" data-icon="download"></span><span class="lbl">Download</span><span class="ico" data-icon="chevron" style="width:14px;height:14px"></span></button>
+        <div class="menu" id="downloadMenu" role="menu" hidden>
+          <button role="menuitem" data-fmt="splat"><b>.splat file</b><small>Small and fast, best for the web</small></button>
+          <button role="menuitem" data-fmt="ply"><b>.ply file</b><small>For other 3D and splat apps</small></button>
+        </div>
+      </div>
+      <button class="tbtn primary" id="btnSave" hidden disabled data-tip="Put the cleaned splat back into your article" data-keys="Ctrl+S"><span class="ico" data-icon="save"></span><span class="lbl">Save to article</span></button>
+      <span class="tsep"></span>
+      <button class="tbtn ghost icon-only" id="btnHelp" aria-label="Keyboard shortcuts" data-tip="Keyboard shortcuts and tips" data-keys="?"><span class="ico" data-icon="help"></span></button>
+      <button class="tbtn ghost icon-only" id="btnClose" hidden aria-label="Close editor" data-tip="Close the editor and go back to the article"><span class="ico" data-icon="close"></span></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <nav class="toolbar" id="toolbar" aria-label="Tools">
+      <div class="tool-group-label">Tools</div>
+      <!-- tool buttons are added by ui/app.js -->
+      <div id="toolButtons" style="display:contents"></div>
+      <div class="tool-group-label">Selecting</div>
+      <div class="mode-group" role="radiogroup" aria-label="Selection mode">
+        <button class="mode" data-mode="set" aria-pressed="true" data-tip="New selection: replaces what is selected"><span class="ico" data-icon="set"></span>New</button>
+        <button class="mode" data-mode="add" aria-pressed="false" data-tip="Add to the selection. Or hold Shift while selecting."><span class="ico" data-icon="add"></span>Add</button>
+        <button class="mode" data-mode="subtract" aria-pressed="false" data-tip="Remove from the selection. Or hold Alt (Option) while selecting."><span class="ico" data-icon="subtract"></span>Subtract</button>
+      </div>
+      <div class="tool-group-label">Clean up</div>
+      <button class="tool action" id="btnFloaters" data-tip="Find floaters: selects lonely specks floating around the subject, so you can delete them"><span class="ico" data-icon="floaters"></span>Floaters</button>
+      <button class="tool action" id="btnCrop" data-tip="Crop: keep only what is inside a box you place, remove everything else"><span class="ico" data-icon="crop"></span>Crop</button>
+    </nav>
+
+    <section class="viewport" id="viewport" aria-label="3D view">
+      <canvas id="splatCanvas"></canvas>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+
+      <div class="guide float" id="guide" hidden>
+        <span class="step" data-step="look"><i>1</i>Look around</span>
+        <span class="step" data-step="select"><i>2</i>Select the junk</span>
+        <span class="step" data-step="del"><i>3</i>Delete</span>
+        <span class="step" data-step="save"><i>4</i>Save</span>
+        <button class="gx" id="guideHide" aria-label="Hide the guide" data-tip="Hide this guide"><span class="ico" data-icon="close"></span></button>
+      </div>
+      <div class="tool-options float" id="toolOptions"></div>
+      <div class="selbar float" id="selbar" hidden></div>
+
+      <div class="empty" id="empty">
+        <div class="empty-card" id="emptyCard">
+          <span class="big-ico" data-icon="drop"></span>
+          <h1>Open a splat file</h1>
+          <p>Tidy a Gaussian splat from WebSplat, a phone scan or another app. Works with <b>.splat</b> and <b>.ply</b> files.</p>
+          <button class="tbtn primary open-big" id="btnOpenBig"><span class="ico" data-icon="open"></span>Open a splat file</button>
+          <span class="or">or drag and drop the file anywhere here</span>
+          <div><button class="obtn demo" id="btnDemo" hidden>Try demo points (mock core)</button></div>
+          <div class="steps"><span><i>1</i>Look around</span>·<span><i>2</i>Select the junk</span>·<span><i>3</i>Delete</span>·<span><i>4</i>Save</span></div>
+        </div>
+      </div>
+      <div class="loading-veil" id="veil" hidden>Loading…</div>
+      <div class="drop-hint" id="dropHint" hidden>Drop the splat file to open it</div>
+    </section>
+
+    <aside class="panel" id="panel" aria-label="Settings">
+      <details open id="secTransform">
+        <summary>Straighten &amp; move <span class="ico" data-icon="chevron"></span></summary>
+        <div class="pbody">
+          <div class="plabel">Position</div>
+          <div class="xyz" data-vec="position">
+            <label class="field"><span class="x">X</span><input type="number" step="0.1" value="0" aria-label="Position X"></label>
+            <label class="field"><span class="y">Y</span><input type="number" step="0.1" value="0" aria-label="Position Y"></label>
+            <label class="field"><span class="z">Z</span><input type="number" step="0.1" value="0" aria-label="Position Z"></label>
+          </div>
+          <div class="plabel">Rotation (degrees)</div>
+          <div class="xyz" data-vec="rotation">
+            <label class="field"><span class="x">X</span><input type="number" step="5" value="0" aria-label="Rotation X"></label>
+            <label class="field"><span class="y">Y</span><input type="number" step="5" value="0" aria-label="Rotation Y"></label>
+            <label class="field"><span class="z">Z</span><input type="number" step="5" value="0" aria-label="Rotation Z"></label>
+          </div>
+          <div class="plabel">Size</div>
+          <label class="field wide"><span>×</span><input type="number" id="tScale" step="0.1" min="0.01" value="1" aria-label="Scale"></label>
+          <div class="btnrow">
+            <button class="pbtn" id="btnFlip" data-tip="Turn the whole splat upside down (many scans load upside down)"><span class="ico" data-icon="flip" style="transform:rotate(90deg)"></span>Upside down</button>
+            <button class="pbtn" id="btnTurn" data-tip="Turn the whole splat 90° to the left"><span class="ico" data-icon="turn"></span>Turn 90°</button>
+            <button class="pbtn" id="btnLevel" data-tip="Click three points on the floor and the splat is tilted so the floor is flat"><span class="ico" data-icon="level"></span>Level ground</button>
+            <button class="pbtn" id="btnResetT" data-tip="Undo all moving, turning and resizing"><span class="ico" data-icon="reset"></span>Reset</button>
+          </div>
+        </div>
+      </details>
+      <details open id="secView">
+        <summary>View <span class="ico" data-icon="chevron"></span></summary>
+        <div class="pbody">
+          <div class="btnrow three" id="viewPresets">
+            <button class="pbtn" data-view="front" data-tip="Look from the front">Front</button>
+            <button class="pbtn" data-view="back" data-tip="Look from the back">Back</button>
+            <button class="pbtn" data-view="top" data-tip="Look straight down">Top</button>
+            <button class="pbtn" data-view="left" data-tip="Look from the left">Left</button>
+            <button class="pbtn" data-view="right" data-tip="Look from the right">Right</button>
+            <button class="pbtn" data-view="bottom" data-tip="Look from below">Bottom</button>
+          </div>
+          <div class="btnrow">
+            <button class="pbtn" id="btnFrameAll" data-tip="Zoom so the whole splat fits" data-keys="F"><span class="ico" data-icon="frame"></span>Fit all</button>
+            <button class="pbtn" id="btnFrameSel" data-tip="Zoom to what is selected" data-keys="Shift+F"><span class="ico" data-icon="target"></span>Fit selected</button>
+          </div>
+          <div class="plabel">Show as</div>
+          <div class="seg" id="dispMode">
+            <button data-mode="splats" aria-pressed="true">Splats</button>
+            <button data-mode="points" aria-pressed="false">Points</button>
+            <button data-mode="rings" aria-pressed="false">Rings</button>
+          </div>
+          <div class="slider-row"><span>Splat size</span><input type="range" id="splatScale" min="0" max="2" step="0.05" value="1"><output id="splatScaleOut">1.00</output></div>
+          <label class="check"><input type="checkbox" id="chkSel" checked> Highlight selection</label>
+          <label class="check"><input type="checkbox" id="chkGrid" checked> Show floor grid</label>
+          <label class="check"><input type="checkbox" id="chkBounds"> Show outer box</label>
+        </div>
+      </details>
+      <details id="secColor" hidden>
+        <summary>Colour <span class="ico" data-icon="chevron"></span></summary>
+        <div class="pbody">
+          <div class="slider-row"><span>Brightness</span><input type="range" data-c="brightness" min="-0.5" max="0.5" step="0.01" value="0"><output>0</output></div>
+          <div class="slider-row"><span>Contrast</span><input type="range" data-c="contrast" min="-0.5" max="0.5" step="0.01" value="0"><output>0</output></div>
+          <div class="slider-row"><span>Saturation</span><input type="range" data-c="saturation" min="-1" max="1" step="0.01" value="0"><output>0</output></div>
+          <label class="check"><input type="checkbox" id="chkColorSel"> Only the selection</label>
+          <div class="btnrow">
+            <button class="pbtn" id="btnColorReset">Reset sliders</button>
+            <button class="pbtn on" id="btnColorApply">Apply</button>
+          </div>
+          <p class="pnote">Applied changes can be undone with Undo.</p>
+        </div>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <div class="stats" id="stats"></div>
+    <div class="hint" id="hint"></div>
+    <div class="progress" id="progress" hidden><div class="progress-bar"><i id="progressFill"></i></div><span class="progress-label" id="progressLabel"></span></div>
+  </footer>
+</div>
+
+<div class="popover" id="floatersPop" hidden role="dialog" aria-labelledby="floatersTitle">
+  <h3 id="floatersTitle">Find floaters</h3>
+  <p>Selects lonely specks floating away from the subject. Check the yellow result, then press Delete.</p>
+  <input type="range" id="floatStrength" min="1" max="5" step="1" value="3" aria-label="How much to find">
+  <div class="scale-labels"><span>Only obvious</span><span>More</span></div>
+  <div class="result" id="floatResult"></div>
+  <div class="row">
+    <button class="obtn" id="floatFaint" hidden data-tip="Select nearly see-through splats">Faint splats</button>
+    <button class="obtn teal" id="floatGo">Find them</button>
+  </div>
+</div>
+
+<div class="modal" id="keysModal" hidden role="dialog" aria-modal="true" aria-labelledby="keysTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="keysTitle">Shortcuts &amp; tips</h2><button class="tbtn ghost icon-only" data-close aria-label="Close"><span class="ico" data-icon="close"></span></button></div>
+    <div class="keys">
+      <h4>Moving around</h4>
+      <div>Turn the view<span>drag (Look tool) · right-drag</span></div>
+      <div>Slide the view<span>right-drag (Look) · middle-drag · <kbd>Shift</kbd>+drag</span></div>
+      <div>Zoom<span>scroll · pinch</span></div>
+      <div>Fit all / selected<span><kbd>F</kbd> · <kbd>Shift</kbd>+<kbd>F</kbd></span></div>
+      <h4>Tools</h4>
+      <div>Look<span><kbd>1</kbd> <kbd>V</kbd></span></div>
+      <div>Rectangle<span><kbd>2</kbd> <kbd>R</kbd></span></div>
+      <div>Brush<span><kbd>3</kbd> <kbd>B</kbd></span></div>
+      <div>Brush size<span><kbd>[</kbd> <kbd>]</kbd></span></div>
+      <div>Sphere<span><kbd>4</kbd> <kbd>O</kbd></span></div>
+      <div>Box<span><kbd>5</kbd> <kbd>X</kbd></span></div>
+      <div>Select inside sphere/box<span><kbd>Enter</kbd></span></div>
+      <h4>Selecting</h4>
+      <div>Add to selection<span>hold <kbd>Shift</kbd></span></div>
+      <div>Remove from selection<span>hold <kbd>Alt</kbd> / <kbd>⌘</kbd></span></div>
+      <div>Select all<span><kbd>Ctrl</kbd>+<kbd>A</kbd></span></div>
+      <div>Select none<span><kbd>Esc</kbd></span></div>
+      <div>Invert selection<span><kbd>Ctrl</kbd>+<kbd>I</kbd></span></div>
+      <h4>Editing</h4>
+      <div>Delete selected<span><kbd>Delete</kbd> <kbd>⌫</kbd></span></div>
+      <div>Hide selected<span><kbd>H</kbd></span></div>
+      <div>Show hidden<span><kbd>Alt</kbd>+<kbd>H</kbd></span></div>
+      <div>Undo<span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span></div>
+      <div>Redo<span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></span></div>
+      <div>Save / download<span><kbd>Ctrl</kbd>+<kbd>S</kbd></span></div>
+      <div>This sheet<span><kbd>?</kbd></span></div>
+    </div>
+    <p class="pnote" style="margin-top:12px">On a Mac, use <kbd>⌘</kbd> where it says Ctrl. Hidden splats are kept in the file; deleted ones are removed when you save.</p>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-card small">
+    <div class="modal-head"><h2 id="confirmTitle">Unsaved changes</h2></div>
+    <p id="confirmText"></p>
+    <div class="modal-actions"><button class="tbtn" id="confirmNo">Cancel</button><button class="tbtn primary" id="confirmYes">Continue</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" hidden></div>
+<input type="file" id="fileInput" accept=".splat,.ply,.ksplat,.spz" hidden />
+
+<script>
+/* Loader: real core by default, mock only with ?mock=1. Then the UI scripts in order. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var mock = q.get("mock") === "1";
+  function load(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = src; s.async = false;
+      s.onload = res; s.onerror = function () { rej(new Error("Could not load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  var V = "?v=8"; // bump when ui/* changes (static server caching)
+  var ui = ["ui/math.js" + V, "ui/icons.js" + V];
+  var core = mock ? "ui/mock-core.js" + V : "core/splat-core.js";
+  window.SEUI_BOOT = Promise.all(ui.map(load))
+    .then(function () { return load("ui/app.js" + V); })
+    .then(function () {
+      return load(core).then(function () {
+        if (mock) window.SplatCore = window.SplatCoreMock;
+        return { mock: mock };
+      }, function (e) { return { mock: mock, coreError: e }; });
+    })
+    .then(function (r) { window.SEUI.start(r); })
+    .catch(function (e) { document.body.insertAdjacentHTML("beforeend", '<p style="position:fixed;top:60px;left:20px;color:#B3261E">' + e.message + "</p>"); });
+})();
+</script>
+</body>
+</html>

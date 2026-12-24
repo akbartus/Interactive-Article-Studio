@@ -1,0 +1,39 @@
+# Publishes the studio's public/ folder as a demo on GitHub Pages:
+# https://akbartus.github.io/Interactive-Article-Studio/
+name: Demo on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "interactive_article_studio/public/**"
+      - "interactive_article_studio/scripts/get-ai-runtime.mjs"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the AI runtime (not in git)
+        run: node interactive_article_studio/scripts/get-ai-runtime.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: interactive_article_studio/public
+      - id: deployment
+        uses: actions/deploy-pages@v4

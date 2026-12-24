@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Article Studio</title>
+<rect x="0" y="0" width="64" height="64" rx="12" fill="#F4EFE6"/>
+<g transform="translate(5 5) scale(0.84375)">
+<rect x="2" y="2" width="20" height="20" fill="#C99A2E" opacity=".9"/>
+  <path d="M16 50 L34 6 L41 6 L59 50 M24.5 34 H50.5" fill="none" stroke="#D6452F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g stroke="#D6452F" stroke-width="2.5" stroke-linecap="round"><path d="M24 14 l10 -8"/><path d="M31 14 l10 -8"/><path d="M49 58 l10 -8"/></g>
+  <path d="M6 58 L24 14 L31 14 L49 58 M14.5 42 H40.5" fill="none" stroke="#1B1A17" stroke-width="5.5" stroke-linejoin="miter" stroke-linecap="square"/>
+</g></svg>

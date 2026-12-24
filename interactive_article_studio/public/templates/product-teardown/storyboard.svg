@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter Tight, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D6452F"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#F4EFE6"/>
+
+  <!-- Panel 1: the speaker in its room -->
+  <g>
+    <rect x="16" y="16" width="296" height="268" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <circle cx="40" cy="42" r="14" fill="#1B1A17"/>
+    <text x="40" y="47" font-size="14" font-weight="700" fill="#F4EFE6" text-anchor="middle">1</text>
+    <!-- sofa -->
+    <rect x="70" y="120" width="190" height="44" rx="10" fill="#C9C2B4"/>
+    <rect x="62" y="140" width="206" height="40" rx="10" fill="#D8D2C6"/>
+    <!-- coffee table -->
+    <rect x="96" y="196" width="140" height="10" fill="#C99A2E"/>
+    <rect x="104" y="206" width="8" height="30" fill="#A87F25"/>
+    <rect x="220" y="206" width="8" height="30" fill="#A87F25"/>
+    <!-- speaker -->
+    <rect x="118" y="146" width="40" height="50" rx="3" fill="#1B1A17"/>
+    <circle cx="138" cy="178" r="12" fill="#55585F"/>
+    <circle cx="138" cy="158" r="5" fill="#55585F"/>
+    <rect x="124" y="148" width="28" height="2" fill="#2E8C99"/>
+    <path d="M 290 90 C 240 70 190 90 170 140" fill="none" stroke="#D6452F" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+    <text x="164" y="264" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">The product at home</text>
+  </g>
+
+  <!-- Panel 2: walk along the exploded view -->
+  <g>
+    <rect x="332" y="16" width="296" height="268" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <circle cx="356" cy="42" r="14" fill="#1B1A17"/>
+    <text x="356" y="47" font-size="14" font-weight="700" fill="#F4EFE6" text-anchor="middle">2</text>
+    <line x1="350" y1="160" x2="612" y2="160" stroke="#D6452F" stroke-width="2"/>
+    <rect x="356" y="128" width="40" height="56" fill="#2A2B30"/>
+    <rect x="410" y="148" width="22" height="22" fill="#C99A2E"/>
+    <rect x="446" y="134" width="8" height="46" fill="#2F6B4F"/>
+    <circle cx="490" cy="160" r="22" fill="none" stroke="#1B1A17" stroke-width="6"/>
+    <circle cx="540" cy="150" r="11" fill="#2E8C99"/>
+    <rect x="574" y="124" width="30" height="64" fill="#1F2024"/>
+    <path d="M 380 104 Q 480 76 590 104" fill="none" stroke="#D6452F" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+    <g font-size="11" fill="#1B1A17" text-anchor="middle">
+      <text x="376" y="204">1</text><text x="421" y="204">2</text><text x="450" y="204">3</text>
+      <text x="490" y="204">4</text><text x="540" y="204">5</text><text x="589" y="204">6</text>
+    </g>
+    <text x="480" y="264" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">Scroll part by part</text>
+  </g>
+
+  <!-- Panel 3: back together + cost -->
+  <g>
+    <rect x="648" y="16" width="296" height="268" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <circle cx="672" cy="42" r="14" fill="#1B1A17"/>
+    <text x="672" y="47" font-size="14" font-weight="700" fill="#F4EFE6" text-anchor="middle">3</text>
+    <rect x="690" y="96" width="70" height="92" rx="4" fill="#1B1A17"/>
+    <circle cx="725" cy="152" r="22" fill="#55585F"/>
+    <circle cx="725" cy="114" r="8" fill="#55585F"/>
+    <rect x="696" y="99" width="58" height="3" fill="#2E8C99"/>
+    <g font-size="13" fill="#1B1A17">
+      <rect x="790" y="96" width="132" height="14" fill="#2E8C99"/>
+      <rect x="790" y="118" width="70" height="14" fill="#C99A2E"/>
+      <rect x="790" y="140" width="46" height="14" fill="#2F6B4F"/>
+      <rect x="790" y="162" width="30" height="14" fill="#1B1A17" opacity="0.5"/>
+      <text x="790" y="200" font-size="22" font-weight="800" fill="#D6452F">$67.50</text>
+    </g>
+    <text x="796" y="264" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">Specs and cost to make</text>
+  </g>
+</svg>

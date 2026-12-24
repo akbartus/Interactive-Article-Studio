@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter Tight, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D6452F"/>
+    </marker>
+    <g id="pine"><polygon points="0,-22 9,0 -9,0" fill="#2E6B4A"/><rect x="-1.5" y="0" width="3" height="5" fill="#6B4A2F"/></g>
+    <g id="hut"><rect x="-11" y="-12" width="22" height="12" fill="#C99A2E"/><polygon points="-14,-12 0,-24 14,-12" fill="#D6452F"/><rect x="-3" y="-7" width="6" height="7" fill="#1B1A17"/></g>
+    <g id="cam"><rect x="-11" y="-7" width="16" height="14" rx="2" fill="#1B1A17"/><polygon points="5,-4 12,-8 12,8 5,4" fill="#1B1A17"/></g>
+  </defs>
+  <rect width="960" height="300" fill="#F4EFE6"/>
+
+  <!-- Panel 1: aerial establishing shot -->
+  <g transform="translate(20,20)">
+    <rect width="290" height="210" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-width="2"/>
+    <polygon points="20,120 70,40 120,120" fill="#7D8D99"/>
+    <polygon points="58,60 70,40 82,60" fill="#FFFFFF"/>
+    <polygon points="90,120 150,26 210,120" fill="#8A99A4"/>
+    <polygon points="137,46 150,26 163,46" fill="#FFFFFF"/>
+    <polygon points="180,120 230,50 280,120" fill="#7D8D99"/>
+    <polygon points="219,66 230,50 241,66" fill="#FFFFFF"/>
+    <rect x="2" y="120" width="286" height="88" fill="#7A955C"/>
+    <use href="#pine" x="70" y="135"/><use href="#pine" x="88" y="132"/><use href="#pine" x="106" y="136"/>
+    <use href="#pine" x="182" y="134"/><use href="#pine" x="200" y="131"/><use href="#pine" x="218" y="136"/>
+    <g transform="translate(145,146) scale(0.6)"><use href="#hut"/></g>
+    <path d="M145 150 C 130 165, 175 175, 150 205" fill="none" stroke="#E8D9B5" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="55" cy="188" rx="30" ry="9" fill="#2E8C99"/>
+    <circle cx="26" cy="28" r="15" fill="#D6452F"/>
+    <text x="26" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#FBF8F2">1</text>
+  </g>
+  <text x="165" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#1B1A17">High aerial view</text>
+  <text x="165" y="284" text-anchor="middle" font-size="14" fill="#1B1A17" opacity="0.7">the whole valley, hut a dot</text>
+
+  <!-- Panel 2: descent along the trail -->
+  <g transform="translate(335,20)">
+    <rect width="290" height="210" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-width="2"/>
+    <rect x="2" y="110" width="286" height="98" fill="#7A955C"/>
+    <polygon points="150,110 196,40 242,110" fill="#8A99A4"/>
+    <use href="#pine" x="190" y="122"/><use href="#pine" x="210" y="118"/><use href="#pine" x="232" y="124"/><use href="#pine" x="254" y="120"/>
+    <g transform="translate(170,132)"><use href="#hut"/></g>
+    <path d="M165 138 C 140 150, 190 165, 150 205" fill="none" stroke="#E8D9B5" stroke-width="7" stroke-linecap="round"/>
+    <path d="M40 34 C 70 70, 105 98, 132 112" fill="none" stroke="#D6452F" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+    <g transform="translate(36,28) rotate(35)"><use href="#cam"/></g>
+    <rect x="18" y="150" width="110" height="44" rx="5" fill="#FBF8F2" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="28" y="160" width="80" height="6" fill="#1B1A17"/>
+    <rect x="28" y="172" width="90" height="4" fill="#1B1A17" opacity="0.45"/>
+    <rect x="28" y="181" width="70" height="4" fill="#1B1A17" opacity="0.45"/>
+    <circle cx="270" cy="26" r="15" fill="#D6452F"/>
+    <text x="270" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#FBF8F2">2</text>
+  </g>
+  <text x="480" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#1B1A17">Scroll: descend the trail</text>
+  <text x="480" y="284" text-anchor="middle" font-size="14" fill="#1B1A17" opacity="0.7">camera flies down, slides tell the climb</text>
+
+  <!-- Panel 3: four captioned stops + photo hotspots -->
+  <g transform="translate(650,20)">
+    <rect width="290" height="210" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-width="2"/>
+    <rect x="2" y="100" width="286" height="108" fill="#7A955C"/>
+    <use href="#pine" x="40" y="100"/><use href="#pine" x="60" y="96"/><use href="#pine" x="250" y="98"/>
+    <g transform="translate(145,112) scale(1.6)"><use href="#hut"/></g>
+    <ellipse cx="232" cy="140" rx="20" ry="7" fill="#2E8C99"/>
+    <rect x="198" y="152" width="3" height="26" fill="#6B4A2F"/><rect x="200" y="155" width="20" height="6" fill="#F1EAD9"/>
+    <g fill="#9B7149"><circle cx="70" cy="146" r="5"/><circle cx="81" cy="146" r="5"/><circle cx="92" cy="146" r="5"/><circle cx="75" cy="137" r="5"/><circle cx="86" cy="137" r="5"/></g>
+    <rect x="40" y="182" width="26" height="5" fill="#8A6A48"/>
+    <g font-size="12" font-weight="700" fill="#FBF8F2" text-anchor="middle">
+      <circle cx="232" cy="122" r="10" fill="#2E8C99"/><text x="232" y="126">1</text>
+      <circle cx="210" cy="140" r="10" fill="#2E8C99"/><text x="210" y="144">2</text>
+      <circle cx="81" cy="118" r="10" fill="#2E8C99"/><text x="81" y="122">3</text>
+      <circle cx="53" cy="168" r="10" fill="#2E8C99"/><text x="53" y="172">4</text>
+    </g>
+    <rect x="96" y="20" width="150" height="54" rx="5" fill="#FBF8F2" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="106" y="30" width="72" height="7" fill="#1B1A17"/>
+    <rect x="106" y="44" width="128" height="4" fill="#1B1A17" opacity="0.45"/>
+    <rect x="106" y="53" width="110" height="4" fill="#1B1A17" opacity="0.45"/>
+    <circle cx="26" cy="26" r="15" fill="#D6452F"/>
+    <text x="26" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#FBF8F2">3</text>
+  </g>
+  <text x="795" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#1B1A17">Four captioned stops</text>
+  <text x="795" y="284" text-anchor="middle" font-size="14" fill="#1B1A17" opacity="0.7">then photo hotspots and a quiet close</text>
+</svg>

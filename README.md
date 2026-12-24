@@ -1,179 +1,157 @@
-# **Interactive Article Studio v0.0.2**
+# Interactive Article Studio
+
+A free tool for making scroll-driven interactive articles in 2D and 3D, without
+writing code. Start from a template, replace the words and pictures, check it, and
+publish it as a web page. It runs in the browser or as a desktop app.
+
+**[Try the demo](https://akbartus.github.io/Interactive-Article-Studio/)** in your browser, with nothing to install.
 
 <table>
   <tr>
-    <td><img src="img/1.jpg" title="screen capture" alt="screen capture" height="400"></td>
-    <td><img src="img/2.jpg" title="screen capture" alt="screen capture" height="400"></td>
+    <td><img src="interactive_article_studio/public/help/img/shot-editor.webp" alt="The editor with a 3D story and its phone preview"></td>
+    <td><img src="interactive_article_studio/public/help/img/shot-templates.webp" alt="The template picker"></td>
   </tr>
   <tr>
-    <td><img src="img/3.jpg" title="screen capture" alt="screen capture" height="400"></td>
-    <td><img src="img/4.jpg" title="screen capture" alt="screen capture" height="400"></td>
+    <td><img src="interactive_article_studio/public/help/img/shot-camera.webp" alt="The Camera step with saved camera paths"></td>
+    <td><img src="interactive_article_studio/public/help/img/shot-block-editor.webp" alt="The editor for charts, maps and other 2D blocks"></td>
   </tr>
-  <tr>
-    <td><img src="img/5.jpg" title="screen capture" alt="screen capture" height="400"></td>
-    <td><img src="img/6.jpg" title="screen capture" alt="screen capture" height="400"></td>
-  </tr>
-  <tr>
-    <td><img src="img/7.jpg" title="screen capture" alt="screen capture" height="400"></td>
-     <td><img src="img/10.jpg" title="screen capture" alt="screen capture" height="400"></td>
-  </tr>
-    <tr>
-    <td><img src="img/9.jpg" title="screen capture" alt="screen capture" height="400"></td>
-     </tr>
 </table>
 
-A powerful web-based and application-based (Windows, macOS) tool for creating immersive, scroll-driven 3D storytelling experiences. Build interactive articles that combine rich text, 3D scenes, camera animations, hotspots, videos, and AI-generated audio.
+## What it does
 
+- **30 templates**: news features, data stories, timelines, civic explainers, 3D scenes.
+- **Words and pictures (2D)**: charts, maps, before/after sliders, pictures with notes, timelines and more.
+- **3D scenes**: GLB/GLTF models and Gaussian splats, a built-in model library, light and effects, and camera paths that follow the scroll.
+- **Splat tools**: a splat editor, and WebSplat to make a splat from photos.
+- **Story sheets**: write the story in Word, Google Docs or a text file, then load it into a template.
+- **AI writing (optional)**: drafts and edits text on your own computer.
+- **Voice-over (optional)**: makes speech from text on your own computer.
+- **Checks**: layout on phones, alt text, house style and other problems, before you publish.
+- **Publishing**: HTML or ZIP download, a link from your own server, embed code, and a WordPress plugin.
+- **Teamwork**: accounts, roles, shared projects and comments.
 
-## **Overview**
+The **Help** button in the studio explains each part with pictures.
 
-Interactive Article Studio enables creators to build engaging narrative experiences by seamlessly blending traditional article content with interactive 3D elements. The platform, available in both web and desktop application forms, supports real-time camera path recording, text overlays synchronized with 3D animations, and multimedia integration — all exportable as standalone HTML files.
+## Install and run
 
+You need [Node.js](https://nodejs.org) 22.13 or newer and a recent Chrome, Edge, Firefox or Safari.
 
-
-## **Key Features**
-
-### 3D Scene Management
-- **Asset Support**: Import and manage 3D models (GLTF, GLB), Gaussian Splats (.splat), and images  
-- **Visual Effects**: Built-in post-processing effects including bloom, glitch, halftone, and more  
-- **Scene Editor**: Intuitive transform controls (translate, rotate, scale) with visual grid system  
-- **Background Customization**: Dynamic sky color and environment settings  
-
-
-### Camera Animation System
-- **Live Recording** mode: Record camera movements in real-time with frame-perfect capture  
-- **Keyframe Editor**: Manually place camera positions and create interpolated paths
-- **Path designer** mode: Draw camera path on canvas, define when to start and finish    
-- **Path Management**: Save, load, and organize multiple camera animations  
-- **Smooth Playback**: 60fps interpolation for cinematic camera movements  
-
-
-### Scrollytelling Engine
-- **Text Overlays**: Rich text editor (Quill.js) with formatting, colors, and image support  
-- **Synchronized Animations**: Link text slides to specific camera path frames  
-- **Multiple Directions**: Configurable text entrance animations (bottom-to-top, left-to-right, etc.)  
-- **Customizable Styling**: Adjustable background colors, opacity, and overlay width  
-
-
-### Image Hotspots
-- **Image Integration**: Upload images and add hotspots  
-- **Hotspot Types**:  
-  - **Info**: Display text information on click  
-  - **Eye**: Show detailed images with descriptions  
-- **Visual Editor**: Drag-and-drop hotspot placement on uploaded images  
-
-
-### Scroll-Driven Video
-- **Scroll-Based Video**: Videos play frame-by-frame based on scroll  
-- **Multiple Formats**: Support for MP4, WebM, and OGG  
-
-
-### AI-Powered Audio
-- **Text-to-Speech**: Integrated Kokoro TTS engine for natural voice synthesis  
-- **Multiple Voices**: 10+ English voices (US and UK accents)  
-- **Quality Options**: Multiple precision levels (FP32, FP16, Q8, Q4) for speed and accuracy  
-- **Audio Management**: Save and reuse generated audio clips  
-
-
-### Article Builder
-- **Section Types**:  
-  - **Text Sections**: Rich formatted content with customizable backgrounds  
-  - **3D Sections**: Embedded camera animations with optional text overlays  
-  - **Hotspot Sections**: Interactive image experiences  
-  - **Video Sections**: Scroll-controlled video playback  
-  - **Audio Sections**: Embedded audio players with transcripts  
-- **Drag-to-Reorder**: Flexible section organization  
-- **HTML Export**: Complete standalone interactive article generator with embedded assets  
-
-### Article Export
-The export system creates standalone HTML files with:
-- Embedded 3D scenes with all assets  
-- Scroll-driven camera animations  
-- Text overlay system with transitions  
-- Interactive hotspot functionality  
-- Frame-accurate video scrubbing  
-- All custom A-Frame components inlined  
-- Self-contained output with no external dependencies  
-
-## **Technology Stack**
-Frontend: **A-Frame**: Framework for 3D scene rendering. **Three.js**: Underlying 3D graphics library. **Quill.js**: WYSIWYG rich text editor. **Custom Components**: Specialized A-Frame components for camera recording, scroll animation, video control, gaussian splat rendering.  
-Backend: **Node.js + Express**: Server logic. **SQLite3**: Lightweight project database for saving projects. **Kokoro.js**: Text-to-speech AI model.
-
-
-## **Requirements**
-- Modern web browser with WebGL 2.0 support (web version)
-- Minimum 4GB RAM (for TTS model loading)  
-- Chrome / Edge 90+  
-- Firefox 88+  
-- Safari 14.1+  
-
-
-## How to Use
-
-### Web Version
-
-1. Clone the repository:
 ```sh
-git clone <repository-url>
-```
-2. Navigate to the project directory:
-```sh
-cd interactive_article_studio
-```
-3. Install dependencies:
-```sh
+git clone https://github.com/akbartus/Interactive-Article-Studio.git
+cd Interactive-Article-Studio/interactive_article_studio
 npm install
+npm start
 ```
-4. Start the server:
+
+Open http://localhost:3000. The first visit asks you to create the admin account.
+
+To reset a forgotten password, run `node tools/reset-password.mjs`.
+
+An internet connection is needed: A-Frame add-ons, the text editor and fonts load from public CDNs.
+
+## The demo
+
+The [demo](https://akbartus.github.io/Interactive-Article-Studio/) is the studio without its
+server. Templates, editing, 3D scenes, Help and downloading the finished article work. Your
+article is kept only in your own browser, so download a copy to keep it. These parts need the
+installed version: accounts and shared projects, voice-over, web search and publishing to a link.
+A computer with a recent Chrome or Edge works best.
+
+## AI models: where they come from
+
+The AI features are optional. The models are not in this repository. They are downloaded from
+[Hugging Face](https://huggingface.co), and no account is needed.
+
+| Model | Used for | Size | Downloaded from | When |
+|---|---|---|---|---|
+| Gemma 4 E2B ("Faster, good quality") | AI writing | 2.9 GB | [onnx-community/gemma-4-E2B-it-ONNX](https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX) | When you set up the AI in the studio and choose it |
+| Gemma 4 E4B ("Best quality, slower") | AI writing | 4.9 GB | [onnx-community/gemma-4-E4B-it-ONNX](https://huggingface.co/onnx-community/gemma-4-E4B-it-ONNX) | The same |
+| Kokoro 82M | Voice-over | about 120 MB | [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) | When you run `npm run get-voice` |
+
+The models run on your own computer: your text is not sent to Hugging Face.
+
+`npm install` also gets one 0.5 MB library file, the official Transformers.js browser build, from
+the jsDelivr CDN and checks its fingerprint. If that failed, run `npm run get-ai-runtime`.
+
+### AI writing
+
+The AI writes and edits **text only**. It does not make or suggest pictures: add your
+own with **Replace picture** or **Pick from library**.
+
+- **Draft from my text** turns notes, a press release or a file into an article.
+- **Ask** (top bar, or Ctrl/⌘+K) answers questions about the studio and changes the article when you ask.
+
+Both run in the browser and need WebGPU (recent Chrome or Edge, or the desktop app). The
+browser downloads the model once and keeps it in its own storage; clearing the browser's data
+removes it. If you already have the files, put the folder `gemma-4-e2b-it-onnx` or
+`gemma-4-e4b-it-onnx` in a folder of your choice and start the studio with `IAS_MODELS_DIR`
+set to that folder.
+
+### Voice-over
+
+Download the voice model once. It is saved in `models/kokoro/`:
+
 ```sh
-node server.js
-```
-5. Open your browser and go to:
-```
-http://localhost:3000/
-```
-### Windows
-1. Go to the Releases section of this repository.
-2. Download all .zip files.
-3. Extract the downloaded files.
-4. Open the extracted folder.
-5. Run:
-```
-Interactive Article Studio.exe
+npm run get-voice
 ```
 
-## **Changes in ver 0.0.2**
-- Fixed Gaussian Splatting rendering bug.  
-- Resolved transparency issues.  
-- Updated `gaussian-splat-viewer` so performance-critical parts are executed in Web Workers.  
-- Added performance configuration options.  
-- Updated **Camera Paths** section design.  
-- Updated audio generation button.  
-- Added a new camera path option: **Path Designer**.  
-  - Draw camera paths manually on the canvas  
-  - Supports elevation/height drawing  
-  - Enables more precise and interactive camera path control  
+## WebSplat
 
+WebSplat makes Gaussian splats from photos in the browser. Open it from
+**Scene → Capture**, or at http://localhost:3000/websplat/index.html. Training needs WebGPU.
 
-## **Future Changes**  
-- AI-powered short video generation  
-- Project autosave options  
-- Import spreadsheet containing text, frame number, and duration  
-- Slide changes triggered by click events (jump between camera points)  
-- Help menu with tutorials (Gaussian Splats, GLTF files, compression methods, usage guides, YouTube videos)  
-- UI improvements  
-- Improved mobile version  
-- CMS-friendly exported HTML versions (WordPress, Joomla, others)  
-- Multilanguage support  
-- Release macOS version of the Studio  
-- New HotSpot types  
-- AI-powered text summarization (local + OpenAI API) — *In Progress*  
-- Infographics section type in Article Builder  
+Some optional model files are not included. They go in `interactive_article_studio/public/websplat/`:
 
+- `opencv.js` (camera poses)
+- `small.onnx`, `medium.onnx`, `large.onnx` (FlipBook depth). Only `small.onnx` may be used
+  commercially; the other two are CC-BY-NC-4.0.
 
-## **License**
-MIT  
+See [NOTICE-STUDIO.md](interactive_article_studio/public/websplat/NOTICE-STUDIO.md).
 
+## Settings
 
-## **Documentation**
-Full documentation coming soon.
+All optional, set as environment variables:
+
+| Variable | What it does |
+|---|---|
+| `PORT` | Port to use (3000) |
+| `IAS_MODELS_DIR` | Folder with the Gemma model folders |
+| `IAS_AUTH=off` | No accounts. Only for a computer nobody else can reach |
+| `IAS_BRAVE_KEY`, `IAS_GOOGLE_KEY` + `IAS_GOOGLE_CX`, `IAS_SEARXNG_URL` | Web search for the web lookups |
+| `IAS_CENSUS_KEY` | US Census data lookups |
+
+Projects, uploads and accounts are saved in the app folder (`database.db`, `public/uploads/`,
+`public/audio/`). Git ignores them. Back them up yourself.
+
+## Desktop app
+
+macOS and Windows builds use Electron. See [DESKTOP.md](interactive_article_studio/docs/DESKTOP.md).
+
+## Developing
+
+Plain JavaScript, no build step. The server is `server.js` and `server-*.js`; the studio is in `public/`.
+
+```sh
+npm test
+```
+
+- [Story file format](interactive_article_studio/docs/STORY-FORMAT.md)
+- [Story sheet examples](interactive_article_studio/docs/STORY-SHEET-EXAMPLES.md)
+- [How templates work](interactive_article_studio/public/templates/README.md)
+
+## Changes in 0.0.3
+
+- New interface: Title, Write, Visuals, Check and Publish steps, with a live preview.
+- 2D articles, 30 templates and a 3D model library.
+- Story sheets, a splat editor, WebSplat and a Help center.
+- AI writing on your own computer.
+- Publishing to a link, embeds and a WordPress plugin.
+- Accounts, roles and shared projects.
+- The database is no longer stored in the repository.
+
+## Licence
+
+The studio's own code is MIT ([LICENSE](LICENSE)). Models, textures and libraries made by
+others keep their own licences: see
+[THIRD_PARTY_NOTICES.md](interactive_article_studio/THIRD_PARTY_NOTICES.md) and the
+[model library credits](interactive_article_studio/public/assets/library/CREDITS.md).

@@ -1,0 +1,56 @@
+/* Simplify pass 2026-12: area 2. Loaded after ias-studio.css. */
+
+/* ── 1. One next-step strip at the top of the left panel (ias-first-article.js #ias-fa) ── */
+#ias-fa.is-collapsed.ias-next-strip { position: relative; padding: 8px 8px 8px 12px; }
+#ias-fa.is-collapsed.ias-next-strip .fa-line { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+#ias-fa .fa-say { margin: 0; font: 600 13.5px/1.35 var(--font-ui, system-ui, sans-serif); color: var(--ink, #1b1a17); overflow-wrap: anywhere; }
+#ias-fa .fa-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#ias-fa .fa-go {
+  flex: none; width: auto; margin: 0; padding: 6px 12px; min-height: 32px; border-radius: 7px; cursor: pointer;
+  background: var(--accent, #D6452F); border: 1px solid var(--accent, #D6452F); color: #fff;
+  font: 600 13px/1.2 var(--font-ui, system-ui); text-transform: none; letter-spacing: 0; box-shadow: none;
+}
+#ias-fa .fa-go:hover { background: var(--accent-hover, #b8361f); border-color: var(--accent-hover, #b8361f); }
+#ias-fa .fa-go:focus-visible, #ias-fa .fa-open:focus-visible, #ias-fa .fa-x:focus-visible, #ias-fa .fa-fold:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 2px; }
+#ias-fa.ias-next-strip .fa-open { flex: 1 1 auto; justify-content: flex-end; gap: 6px; min-height: 32px; min-width: 0; overflow: hidden; }
+/* a narrow panel: the little bar goes, the words stay */
+@media (max-width: 1180px) { #ias-fa.ias-next-strip .fa-open .fa-mini { display: none; } }
+#ias-fa.ias-next-strip .fa-open .fa-mini { flex: 0 0 40px; }
+#ias-fa.ias-next-strip .fa-open span.fa-l { font: 600 12px/1.2 var(--font-ui, system-ui); color: var(--accent-2-ink, #1f6e79); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+#ias-fa .fa-car { flex: none; font-size: 12px; color: var(--accent-2-ink, #1f6e79); transition: transform .15s; }
+#ias-fa.is-pop .fa-car { transform: rotate(180deg); }
+/* Write step: one steady height (ias-studio.css kept 89 px for the old card + its extra button) */
+body.ias-step-write #ias-subnav #ias-fa.is-collapsed.ias-next-strip:not([hidden]) { min-height: 74px; }
+/* progress only: one short line */
+body #ias-subnav #ias-fa.is-collapsed.ias-next-strip.is-quiet:not([hidden]) { min-height: 0; padding-top: 4px; padding-bottom: 4px; }
+#ias-fa.ias-next-strip.is-quiet .fa-open { justify-content: flex-start; }
+/* the full checklist: a popover under the strip */
+#ias-fa .fa-pop { display: none; }
+#ias-fa.is-collapsed.is-pop .fa-pop {
+  display: block; position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0;
+  max-height: max(220px, min(520px, calc(100vh - 390px))); overflow: auto; padding: 10px 12px 8px; /* above the 3D timeline */
+  background: var(--surface, #fbf8f2); border: 1px solid var(--rule, #d9d1c3); border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(27, 26, 23, .18);
+}
+#ias-fa.is-collapsed .fa-pop .fa-top { display: flex; }
+#ias-fa.is-collapsed .fa-pop .fa-bar { display: block; }
+#ias-fa.is-collapsed .fa-pop ol { display: block; }
+#ias-fa.is-collapsed .fa-pop .fa-next { display: block; }
+/* the section list panel (z-index 1000, later in the page) must not cover the open popover */
+#ias-subnav:has(#ias-fa.is-pop) { z-index: 1001; }
+/* Publish step: its own "Publish…" is the one primary button there; the strip's button steps back */
+#ias-subnav:has(.ias-step-publish-main:not([hidden])) #ias-fa .fa-go { background: transparent; color: var(--ink, #1b1a17); border-color: var(--rule, #d9d1c3); }
+/* say it once: the Story › Article hint and its buttons repeat the strip */
+#ias-subnav.ias-next-on .ias-guide-hint[data-kind="article"] { display: none; }
+#ias-subnav.ias-next-on .ias-guide-hint .ias-guide-next:not(.ias-step-publish-main) { display: none; }
+
+/* ── 2. Start screen: "More ▾" kinds chip, and a 2D / 3D badge on each template card (ias-start.js) ── */
+.ias-onb .ias-tpl-filter.ias-tpl-more { border-style: dashed !important; }
+.ias-onb .ias-tpl-card { position: relative; }
+.ias-tpl-kind {
+  position: absolute; top: 8px; right: 8px; z-index: 1;
+  padding: 2px 8px; border-radius: var(--radius-pill, 999px);
+  background: var(--surface, #fbf8f2); border: 1px solid var(--rule, #d9d1c3); color: var(--ink, #1b1a17);
+  font: 700 10.5px/1.5 var(--font-ui, system-ui, sans-serif); letter-spacing: .04em; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(27, 26, 23, .12);
+}

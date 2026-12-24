@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WebSplat — gaussian splats in the browser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="brand/websplat-favicon.svg?v=2.6.0">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="ias-theme.css">
+<script src="ias-embed.js"></script>
+<script src="js/version.js?v=2.6.0"></script>
+<script src="js/icons.js?v=2.6.0"></script>
+<style>
+  /* A landing page: no nav bar, one screen, everything centred. The background
+     is the same scene as a photograph and as gaussian splats — what the app
+     does, said once, behind the content. */
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--bg) url("brand/hero-geometric.svg?v=2.1.2") center/cover no-repeat;
+    text-align:center}
+  body::after{content:"";position:fixed;inset:0;background:rgba(244,247,251,.72);z-index:0}
+
+  .rule{position:fixed;top:0;left:0;right:0;height:4px;z-index:2;
+    background:linear-gradient(90deg,var(--navy) 0%,var(--blue) 55%,var(--sky) 100%)}
+
+  .wrap{position:relative;z-index:1;width:100%;max-width:1000px;padding:0 24px}
+
+  .brand{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:34px}
+  .brand img{width:150px;height:82px}
+  .brand h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.9px;line-height:1}
+  .brand h1 b{color:var(--navy)} .brand h1 i{color:var(--blue);font-style:normal}
+  .brand .v{font:500 10.5px/1 var(--mono);letter-spacing:.3px;color:var(--ink-3);
+    background:rgba(255,255,255,.85);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+
+  .menu{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .item{width:158px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+    background:rgba(255,255,255,.88);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:14px;padding:18px 12px;
+    text-decoration:none;transition:transform .16s,box-shadow .16s,border-color .16s}
+  .item:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(18,36,91,.15);
+    border-color:var(--blue-tint-2);text-decoration:none}
+  .item .ico{display:block;margin-bottom:12px}
+  .item .ico svg{display:block}
+  .item h2{margin:0;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.1px}
+  .item p{margin:5px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+
+  @media (max-width:820px){ html,body{overflow:auto} body{padding:40px 0} .item{width:132px} }
+  @media (max-height:660px){ .brand{margin-bottom:22px} .brand img{width:112px;height:62px} .brand h1{font-size:28px} }
+</style>
+</head>
+<body>
+<div class="rule"></div>
+
+<div class="wrap">
+
+  <div class="brand">
+    <img src="brand/websplat-mark.svg?v=2.6.0" alt="">
+    <h1><b>Web</b><i>Splat</i></h1>
+    <span class="v" data-version>v—</span>
+  </div>
+
+  <nav class="menu">
+
+    <!-- Simple GS: two frames feeding a solved camera -->
+    <a class="item" href="camera-poses.html">
+      <span class="ico" data-icon="simple" data-icon-size="34"></span>
+      <h2>Simple GS</h2>
+      <p>Poses, then train</p>
+    </a>
+
+    <!-- FreeSplatter: two frames straight to a splat cluster -->
+    <a class="item" href="splatter.html">
+      <span class="ico" data-icon="free" data-icon-size="34"></span>
+      <h2>FreeSplatter</h2>
+      <p>2–4 photos, one pass</p>
+    </a>
+
+    <!-- 360 GS: two frames sliced from a sphere -->
+    <a class="item" href="pano.html">
+      <span class="ico" data-icon="pano" data-icon-size="34"></span>
+      <h2>360 GS</h2>
+      <p>Panoramas to faces</p>
+    </a>
+
+    <!-- FlipBook GS: two frames on a timeline -->
+    <a class="item" href="sequence.html">
+      <span class="ico" data-icon="flip" data-icon-size="34"></span>
+      <h2>FlipBook GS</h2>
+      <p>Video to a flipbook</p>
+    </a>
+
+    <!-- Viewer: two frames behind a lens -->
+    <a class="item" href="splatv.html">
+      <span class="ico" data-icon="viewer" data-icon-size="34"></span>
+      <h2>Viewer</h2>
+      <p>Open any splat</p>
+    </a>
+
+  </nav>
+
+</div>
+</body>
+</html>

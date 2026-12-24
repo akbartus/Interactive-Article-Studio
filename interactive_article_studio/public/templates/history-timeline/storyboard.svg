@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter Tight, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D6452F"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#F4EFE6"/>
+
+  <!-- Panel 1: start at 1825 -->
+  <g transform="translate(20,20)">
+    <rect width="290" height="220" rx="10" fill="#FFFFFF" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="24" cy="24" r="14" fill="#1B1A17"/>
+    <text x="24" y="29" text-anchor="middle" font-size="15" font-weight="700" fill="#F4EFE6">1</text>
+    <!-- sea -->
+    <rect x="2" y="150" width="286" height="40" fill="#2E8C99" opacity="0.85"/>
+    <!-- year flag -->
+    <rect x="105" y="40" width="80" height="34" rx="4" fill="#F4EFE6" stroke="#1B1A17" stroke-width="2"/>
+    <text x="145" y="64" text-anchor="middle" font-size="20" font-weight="700" fill="#1B1A17">1825</text>
+    <!-- cottages -->
+    <rect x="80" y="118" width="34" height="32" fill="#EFE9DC" stroke="#1B1A17" stroke-width="1.5"/>
+    <path d="M76,118 L97,98 L118,118 z" fill="#D6452F"/>
+    <rect x="130" y="112" width="40" height="38" fill="#EFE9DC" stroke="#1B1A17" stroke-width="1.5"/>
+    <path d="M126,112 L150,90 L174,112 z" fill="#1B1A17"/>
+    <rect x="186" y="122" width="30" height="28" fill="#EFE9DC" stroke="#1B1A17" stroke-width="1.5"/>
+    <path d="M182,122 L201,104 L220,122 z" fill="#D6452F"/>
+    <!-- jetty and boat -->
+    <rect x="140" y="150" width="10" height="30" fill="#7D5C3C"/>
+    <path d="M190,168 L222,168 L216,178 L196,178 z" fill="#D6452F"/>
+    <!-- timeline -->
+    <line x1="10" y1="200" x2="280" y2="200" stroke="#1B1A17" stroke-width="4"/>
+    <circle cx="145" cy="200" r="7" fill="#D6452F"/>
+  </g>
+  <text x="165" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#1B1A17">Start in 1825</text>
+
+  <!-- Panel 2: scroll along the timeline -->
+  <g transform="translate(335,20)">
+    <rect width="290" height="220" rx="10" fill="#FFFFFF" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="24" cy="24" r="14" fill="#1B1A17"/>
+    <text x="24" y="29" text-anchor="middle" font-size="15" font-weight="700" fill="#F4EFE6">2</text>
+    <rect x="2" y="150" width="286" height="40" fill="#2E8C99" opacity="0.85"/>
+    <!-- era 1: houses -->
+    <rect x="22" y="126" width="22" height="24" fill="#EFE9DC" stroke="#1B1A17" stroke-width="1.5"/>
+    <path d="M19,126 L33,112 L47,126 z" fill="#D6452F"/>
+    <!-- era 2: chimneys + warehouse -->
+    <rect x="96" y="70" width="10" height="80" fill="#9A4632"/>
+    <rect x="114" y="84" width="10" height="66" fill="#9A4632"/>
+    <circle cx="104" cy="60" r="10" fill="#C9C4BB"/>
+    <circle cx="118" cy="50" r="12" fill="#C9C4BB"/>
+    <rect x="80" y="112" width="62" height="38" fill="#9A4632" stroke="#1B1A17" stroke-width="1.5"/>
+    <!-- era 3: towers + turbine -->
+    <rect x="196" y="76" width="24" height="74" fill="#8FBCC2" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="226" y="56" width="20" height="94" fill="#2E8C99" stroke="#1B1A17" stroke-width="1.5"/>
+    <line x1="268" y1="150" x2="268" y2="90" stroke="#1B1A17" stroke-width="3"/>
+    <line x1="268" y1="90" x2="268" y2="66" stroke="#1B1A17" stroke-width="2"/>
+    <line x1="268" y1="90" x2="248" y2="102" stroke="#1B1A17" stroke-width="2"/>
+    <line x1="268" y1="90" x2="288" y2="102" stroke="#1B1A17" stroke-width="2"/>
+    <!-- timeline with ticks -->
+    <line x1="10" y1="200" x2="280" y2="200" stroke="#1B1A17" stroke-width="4"/>
+    <circle cx="33" cy="200" r="6" fill="#D6452F"/>
+    <circle cx="111" cy="200" r="6" fill="#D6452F"/>
+    <circle cx="232" cy="200" r="6" fill="#D6452F"/>
+    <!-- camera move -->
+    <path d="M30,40 C90,30 180,30 262,40" fill="none" stroke="#D6452F" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+    <rect x="16" y="30" width="18" height="13" rx="2" fill="#1B1A17"/>
+    <path d="M34,33 L42,29 L42,45 L34,41 z" fill="#1B1A17"/>
+  </g>
+  <text x="480" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#1B1A17">Glide through the eras</text>
+
+  <!-- Panel 3: then and now + what remains -->
+  <g transform="translate(650,20)">
+    <rect width="290" height="220" rx="10" fill="#FFFFFF" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="24" cy="24" r="14" fill="#1B1A17"/>
+    <text x="24" y="29" text-anchor="middle" font-size="15" font-weight="700" fill="#F4EFE6">3</text>
+    <!-- photo -->
+    <rect x="50" y="20" width="200" height="120" fill="#C99A2E" opacity="0.35" stroke="#1B1A17" stroke-width="2"/>
+    <rect x="50" y="20" width="100" height="120" fill="#C99A2E" opacity="0.45"/>
+    <line x1="150" y1="20" x2="150" y2="140" stroke="#1B1A17" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="80" y="86" width="40" height="40" fill="#EFE9DC" stroke="#1B1A17" stroke-width="1.5"/>
+    <path d="M76,86 L100,64 L124,86 z" fill="#1B1A17"/>
+    <rect x="180" y="86" width="40" height="40" fill="#EFE9DC" stroke="#1B1A17" stroke-width="1.5"/>
+    <path d="M176,86 L200,64 L224,86 z" fill="#D6452F"/>
+    <!-- hotspots -->
+    <circle cx="100" cy="56" r="11" fill="#D6452F" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="100" cy="56" r="3.5" fill="#FFFFFF"/>
+    <circle cx="200" cy="56" r="11" fill="#2E8C99" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="200" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">i</text>
+    <!-- caption card -->
+    <rect x="40" y="154" width="220" height="50" rx="6" fill="#F4EFE6" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="54" y="166" width="120" height="8" rx="3" fill="#1B1A17"/>
+    <rect x="54" y="182" width="180" height="6" rx="3" fill="#1B1A17" opacity="0.4"/>
+    <rect x="54" y="193" width="140" height="6" rx="3" fill="#1B1A17" opacity="0.4"/>
+  </g>
+  <text x="795" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#1B1A17">Then, now, what remains</text>
+</svg>

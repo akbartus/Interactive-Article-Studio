@@ -1,0 +1,3534 @@
+/* ias-studio.css — IAS design system: editor chrome + tokens, safety-net UI, UX pass
+   One file instead of 3 (no build step). Each block below was a separate stylesheet,
+   kept verbatim and in the original order, so the cascade is unchanged:
+   ias-ui.css, ias-safety.css, ias-ux.css */
+
+/* ===== was ias-ui.css ===== */
+/* ═══════════════════════════════════════════════════════════════════════
+   Interactive Article Studio — design system "Editorial Darkroom"
+   ias-ui.css  (plain CSS, no build). Loaded from index.html <head>.
+
+   PUBLIC CSS CUSTOM PROPERTIES (on :root) — use these, never raw hex:
+     Colour
+       --ink            #1B1A17  primary dark (text on paper, primary buttons)
+       --stage          #121214  dark stage around the 3D canvas
+       --stage-2        #1C1C20  raised surface on the stage (rail, dock)
+       --stage-rule     #2C2C31  hairlines on the stage
+       --stage-text     #E9E4DA  text on the stage
+       --stage-muted    #A39C90  muted text on the stage (6.8:1 on --stage)
+       --paper          #faf9f7  chrome background (top bar, side panel)
+       --paper-2        #f2f0ed  recessed paper (blocks, segmented tracks)
+       --paper-3        #E1D8C8  hover on recessed paper
+       --surface        #fefdfc  inputs, cards, dialogs
+       --rule           #D9D1C3  hairlines on paper
+       --rule-strong    #C3B9A7  stronger borders / scrollbar
+       --text           #1B1A17  body text (15:1 on paper)
+       --text-2         #3D3830  secondary text
+       --text-muted     #6B6358  muted text (5.2:1 on paper, 4.6:1 on paper-2)
+       --text-faint     #8A8172  decorative/placeholder only (not for body text)
+       --accent         #D6452F  vermilion — key accent, active states, sliders
+       --accent-hover   #B8371F  accent hover / accent text on paper (5.1:1)
+       --accent-soft    #F7DDD5  tinted accent background
+       --accent-glow    rgba(214,69,47,.35)
+       --accent-2       #2E8C99  teal — focus, selection, secondary accent
+       --accent-2-ink   #1F6E79  teal text on paper (5.1:1)
+       --focus          #2E8C99  focus outline colour
+       --focus-ring     rgba(46,140,153,.28) soft focus halo (box-shadow)
+       --ochre          #C99A2E  warnings, "in progress" status
+       --ok #3E7D4F  --ok-ink #23472D  --ok-soft #DCEBDD
+       --danger #B3261E  --danger-ink #7A1A14  --danger-soft #F6DAD6
+     Type
+       --font-ui    "Inter Tight", system-ui, sans-serif
+       --font-serif "Fraunces", Georgia, serif      (panel & dialog titles)
+       --font-mono  "JetBrains Mono", ui-monospace   (numbers, values)
+     Shape / depth
+       --radius-sm 4px  --radius 8px  --radius-lg 14px  --radius-pill 999px
+       --shadow-1 (subtle)  --shadow-2 (floating)  --shadow-3 (dialogs)
+     Motion
+       --dur 180ms  --ease ease-out  --motion 180ms ease-out
+       (all three collapse to 0ms under prefers-reduced-motion)
+     Layout
+       --topbar-h 56px  --panel-w 360px  --rail-w 48px
+
+   PUBLIC SLOTS (markup in index.html, styled here):
+     #ias-topbar-status   empty slot in the top bar (autosave/status)
+     #ias-topbar-actions  empty slot in the top bar (undo/preview buttons)
+     #ias-timeline-dock   bottom dock below the stage; collapses when empty
+   Utility classes: .ias-btn-danger, .ias-btn-ghost, .ias-num (mono numbers),
+     .ias-stat (label + value row), .ias-visually-hidden
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ink: #1b1a17;
+  --stage: #121214;
+  --stage-2: #1c1c20;
+  --stage-rule: #2c2c31;
+  --stage-text: #e9e4da;
+  --stage-muted: #a39c90;
+  --paper: #faf9f7;
+  --paper-2: #f2f0ed;
+  --paper-3: #e4e2db;
+  --surface: #fefdfc;
+  --rule: #dddbd4;
+  --rule-strong: #c4c1b8;
+  --text: #1b1a17;
+  --text-2: #3d3830;
+  --text-muted: #6b6358;
+  --text-faint: #8a8172;
+  --accent: #d6452f;
+  --accent-hover: #b8371f;
+  --accent-soft: #f7ddd5;
+  --accent-glow: rgba(214, 69, 47, 0.35);
+  --accent-2: #2e8c99;
+  --accent-2-ink: #1f6e79;
+  --focus: #2e8c99;
+  --focus-ring: rgba(46, 140, 153, 0.28);
+  --ochre: #c99a2e;
+  --ok: #3e7d4f;
+  --ok-ink: #23472d;
+  --ok-soft: #dcebdd;
+  --danger: #b3261e;
+  --danger-ink: #7a1a14;
+  --danger-soft: #f6dad6;
+
+  --font-ui: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(27, 26, 23, 0.08);
+  --shadow-2: 0 6px 20px rgba(27, 26, 23, 0.18);
+  --shadow-3: 0 24px 80px rgba(0, 0, 0, 0.45);
+
+  --dur: 180ms;
+  --ease: ease-out;
+  --motion: 180ms ease-out;
+
+  --topbar-h: 56px;
+  --panel-w: 360px;
+  --rail-w: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+    --motion: 0ms linear;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   LEGACY COMPONENT STYLES (moved from index.html, colours tokenised)
+   ───────────────────────────────────────────────────────────────────── */
+/* CENTERED NOTIFICATIONS
+   ═══════════════════════════════════════════════════════════════ */
+.notification-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10001;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(2px);
+}
+
+.notification-overlay.active {
+  display: flex;
+}
+
+.notification-box {
+  background: var(--surface);
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+  min-width: 300px;
+  text-align: center;
+  animation: notificationSlideIn 0.3s ease-out;
+}
+
+@keyframes notificationSlideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.notification-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.notification-message {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.notification-box.success .notification-icon {
+  color: var(--ok);
+}
+
+.notification-box.error .notification-icon {
+  color: var(--danger);
+}
+
+.notification-box.warning .notification-icon {
+  color: var(--ochre);
+}
+
+.notification-box.info .notification-icon {
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     HOTSPOT STYLES
+     ═══════════════════════════════════════════════════════════════ */
+.hotspot-marker {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: all var(--motion);
+  z-index: 10;
+}
+
+.hotspot-marker.info {
+  background: var(--accent-glow);
+  border: 3px solid var(--accent-hover);
+  color: white;
+}
+
+.hotspot-marker.eye {
+  background: rgba(72, 187, 120, 0.9);
+  border: 3px solid var(--ok-ink);
+  color: white;
+}
+
+.hotspot-marker:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hotspot-tooltip {
+  position: absolute;
+  background: var(--surface);
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-width: 300px;
+  display: none;
+  pointer-events: none;
+}
+
+.hotspot-tooltip.active {
+  display: block;
+}
+
+.hotspot-tooltip img {
+  max-width: 100%;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+  RICH TEXT EDITOR
+  ═══════════════════════════════════════════════════════════════ */
+.quill-editor-container {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.ql-container {
+  min-height: 80px;
+  font-size: 14px;
+}
+
+.ql-editor {
+  min-height: 80px;
+}
+
+.text-input-row .ql-toolbar {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background: var(--paper-2);
+}
+
+.text-input-row .ql-container {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     RESET & BASE STYLES
+     ═══════════════════════════════════════════════════════════════ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--paper);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     CUSTOM SCROLLBAR
+     ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--rule);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     SIDE PANELS
+     ═══════════════════════════════════════════════════════════════ */
+.panel {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 340px;
+  height: calc(100vh - 60px);
+  background: var(--surface);
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+  border-right: 1px solid var(--rule);
+}
+
+.panel h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.panel h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 20px 0 12px 0;
+}
+
+.panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.panel p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 8px 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     INPUT FIELDS
+     ═══════════════════════════════════════════════════════════════ */
+.panel input[type="text"],
+.panel input[type="number"],
+.panel input[type="file"],
+.panel textarea,
+.panel select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  margin-bottom: 16px;
+  transition: all var(--motion);
+}
+
+.panel input[type="text"]:focus,
+.panel input[type="number"]:focus,
+.panel textarea:focus,
+.panel select:focus {
+  outline: none; /* focus ring supplied by :focus-visible below */
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.panel textarea {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     SLIDERS
+     ═══════════════════════════════════════════════════════════════ */
+.slider-container {
+  margin-bottom: 20px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.slider-header label {
+  margin-bottom: 0;
+}
+
+.slider-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 4px;
+  min-width: 50px;
+  text-align: center;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+  outline: none; /* focus ring supplied by :focus-visible below */
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all var(--motion);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--accent-hover);
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all var(--motion);
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  background: var(--accent-hover);
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     TAB SYSTEM
+     ═══════════════════════════════════════════════════════════════ */
+.tabs-wrapper {
+  margin-bottom: 20px;
+}
+
+.tabs-container {
+  display: flex;
+  background: var(--paper-3);
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.panel .tab-header {
+  flex: 1;
+  width: auto;
+  margin-bottom: 0;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all var(--motion);
+  text-align: center;
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  line-height: 1.2;
+}
+
+.panel .tab-header:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.panel .tab-header.active {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.tab-content {
+  display: block;
+  padding-top: 10px;
+}
+
+.tab-content.hidden {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     BUTTONS - GOOGLE MATERIAL DESIGN STYLE (2 COLORS)
+     ═══════════════════════════════════════════════════════════════ */
+#add-article-section-btn,
+#add-3d-section-btn,
+#add-hotspot-section-btn,
+#add-video-section-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#add-article-section-btn svg,
+#add-3d-section-btn svg,
+#add-hotspot-section-btn svg,
+#add-video-section-btn svg {
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+
+#add-article-section-btn span,
+#add-3d-section-btn span,
+#add-hotspot-section-btn span,
+#add-video-section-btn span {
+  text-align: left;
+  line-height: 1.3;
+}
+
+.panel button {
+  width: 100%;
+  padding: 10px 16px;
+  background: var(--accent);
+  /* Blue - Primary */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--motion);
+  margin-bottom: 8px;
+  letter-spacing: 0.25px;
+}
+
+.panel button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.panel button:active {
+  transform: translateY(0);
+}
+
+.button-container {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.button-container button {
+  flex: 1;
+  margin: 0;
+  padding: 9px 14px;
+}
+
+/* Button Variants - Destructive/Cancel (Gray) */
+#deleteButton,
+.delete-slide-button,
+#delete-annotation-btn,
+#delete-hotspot-btn,
+#delete-video-btn,
+#delete-project-btn,
+#clear-keyframes-btn,
+#endButton {
+  background: var(--rule) !important;
+  /* Light Gray */
+  color: var(--text-2) !important;
+}
+
+#deleteButton:hover,
+.delete-slide-button:hover,
+#delete-annotation-btn:hover,
+#delete-hotspot-btn:hover,
+#delete-video-btn:hover,
+#delete-project-btn:hover,
+#clear-keyframes-btn:hover,
+#endButton:hover {
+  background: var(--rule-strong) !important;
+}
+
+/* Button Variants - Success/Confirm (Blue) */
+#startButton,
+#add-keyframe-btn,
+#create-annotation-btn,
+#add-hotspot-btn,
+#add-video-btn,
+#add-article-section-btn {
+  background: var(--accent) !important;
+  /* Blue */
+}
+
+#startButton:hover,
+#add-keyframe-btn:hover,
+#create-annotation-btn:hover,
+#add-hotspot-btn:hover,
+#add-video-btn:hover,
+#add-article-section-btn:hover {
+  background: var(--accent-hover) !important;
+}
+
+/* Remove inline style overrides */
+button[style*="background: #6f42c1"],
+button[style*="background: #17a2b8"],
+button[style*="background: #28a745"] {
+  margin: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     CONTENT BLOCKS
+     ═══════════════════════════════════════════════════════════════ */
+.content-block {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.content-block h4 {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.content-block p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     INPUT GROUPS
+     ═══════════════════════════════════════════════════════════════ */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.input-row input {
+  flex: 1;
+  width: auto !important;
+  margin-bottom: 0;
+}
+
+.input-group {
+  flex: 1;
+}
+
+.input-group label {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+#font-other,
+#font-other2 {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     ALIGNMENT ICONS
+     ═══════════════════════════════════════════════════════════════ */
+.align-icons {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.align-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  transition: all var(--motion);
+}
+
+.align-icon:hover {
+  background: var(--paper-3);
+  border-color: var(--rule-strong);
+  transform: translateY(-2px);
+}
+
+.align-icon img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.7;
+}
+
+.align-icon:hover img {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     FILE INPUT CUSTOM STYLING
+     ═══════════════════════════════════════════════════════════════ */
+input[type="file"] {
+  position: relative;
+  cursor: pointer;
+  padding: 12px;
+  border: 2px dashed var(--rule-strong) !important;
+  background: var(--paper-2) !important;
+}
+
+input[type="file"]:hover {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+input[type="file"]::file-selector-button {
+  padding: 8px 16px;
+  margin-right: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all var(--motion);
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--accent-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     PROJECT LIST
+     ═══════════════════════════════════════════════════════════════ */
+.project-list-item {
+  padding: 14px;
+  margin: 8px 0;
+  background: var(--surface);
+  border: 2px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--motion);
+}
+
+.project-list-item:hover {
+  background: var(--paper-2);
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.project-list-item.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px var(--focus-ring);
+}
+
+.project-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.project-date {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     STATUS MESSAGES
+     ═══════════════════════════════════════════════════════════════ */
+.status-message {
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 6px;
+  display: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-message.success {
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok);
+}
+
+.status-message.error {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  border: 1px solid var(--danger);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     TEXT OVERLAY
+     ═══════════════════════════════════════════════════════════════ */
+.text-overlay {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  /* Changed to white/light */
+  color: var(--text);
+  /* Changed text to dark */
+  padding: 16px 32px;
+  border-radius: 8px;
+  transition:
+    bottom 0.5s ease,
+    opacity 0.5s ease;
+  opacity: 0;
+  z-index: 10000;
+  font-size: 18px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.text-overlay.visible {
+  bottom: 50%;
+  opacity: 1;
+}
+
+.text-overlay.hidden {
+  bottom: -100px;
+  opacity: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     TEXT INPUTS CONTAINER (Scrollytelling)
+     ═══════════════════════════════════════════════════════════════ */
+.text-inputs-container {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.text-input-row {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.text-input-row .slideTitle {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.text-input-row input {
+  margin-bottom: 8px;
+}
+
+.text-input-row .frameNumber,
+.text-input-row .durationFrames {
+  width: calc(50% - 5px) !important;
+  display: inline-block !important;
+}
+
+.text-input-row .frameNumber {
+  margin-right: 10px;
+}
+
+.delete-slide-button {
+  width: 100% !important;
+  padding: 8px !important;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     MODAL DIALOG
+     ═══════════════════════════════════════════════════════════════ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-dialog {
+  background: var(--surface);
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 420px;
+  width: 90%;
+}
+
+.modal-dialog h3 {
+  margin: 0 0 20px 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.modal-dialog label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+
+.modal-dialog input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.modal-dialog input:focus {
+  outline: none; /* focus ring supplied by :focus-visible below */
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.modal-buttons button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--motion);
+}
+
+.modal-buttons .btn-cancel {
+  background: var(--rule);
+  color: var(--text-2);
+}
+
+.modal-buttons .btn-cancel:hover {
+  background: var(--rule-strong);
+}
+
+.modal-buttons .btn-save {
+  background: var(--accent);
+  color: white;
+}
+
+.modal-buttons .btn-save:hover {
+  background: var(--accent-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     PERFORMANCE TOGGLE
+     ═══════════════════════════════════════════════════════════════ */
+.performance-toggle {
+  display: flex;
+  background: var(--paper-3);
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+  margin: 16px 0;
+}
+
+.perf-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all var(--motion);
+}
+
+.perf-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.perf-btn.active {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.perf-description {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 8px 0 20px 0;
+  min-height: 20px;
+}
+/* Performance dialog: the "Optimize reader preview" checkbox reads like the other
+   checkboxes (left-aligned, normal case), not like a modal field label */
+#performance-modal label.ias-opt-label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 8px 0 16px;
+  cursor: pointer;
+}
+#performance-modal label.ias-opt-label input {
+  width: auto;
+  flex: none;
+  padding: 0;
+  margin: 2px 0 0;
+}
+#performance-modal label.ias-opt-label small {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+#performance-modal .ias-perf-tech {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+#performance-modal .ias-perf-tech summary {
+  cursor: pointer;
+}
+#performance-modal .ias-perf-tech .perf-description {
+  text-align: left;
+  margin: 6px 0 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     KEYFRAMES LIST
+     ═══════════════════════════════════════════════════════════════ */
+#keyframes-list {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px;
+  background: var(--surface);
+  margin-bottom: 16px;
+}
+
+#keyframes-list > div {
+  padding: 12px;
+  margin: 8px 0;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#keyframes-list strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+#keyframes-list small {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     SEPARATOR LINES
+     ═══════════════════════════════════════════════════════════════ */
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 24px 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     HIDDEN ELEMENTS
+     ═══════════════════════════════════════════════════════════════ */
+#fly,
+#wasd,
+#downloadButton,
+#testAnimation {
+  display: none;
+}
+
+#gltf-loader {
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+     SPECIFIC ADJUSTMENTS
+     ═══════════════════════════════════════════════════════════════ */
+#preloadGS,
+#preloadGLTF {
+  margin-top: 0;
+}
+
+.save-load-buttons {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.save-load-buttons button {
+  flex: 1;
+  margin: 0;
+}
+
+#project-list {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-top: 12px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   EDITORIAL DARKROOM LAYER (new)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Base type ─────────────────────────────────────────────────────── */
+html,
+body {
+  height: 100%;
+}
+body {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--stage);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+.ias-num,
+.slider-value,
+.ias-stat-value,
+#keyframes-list small,
+.project-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.ias-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Focus: always visible for keyboard users ─────────────────────── */
+:focus-visible,
+input[type="range"]:focus-visible,
+.panel button:focus-visible,
+.modal-dialog input:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+#ias-stage-nav button:focus-visible,
+.controls-container .transform-icon:focus-visible {
+  outline-color: var(--accent-2) !important;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+a-scene:focus-visible,
+canvas:focus-visible {
+  outline-offset: -3px !important;
+}
+
+/* ── App shell: topbar / [side panel | dark stage] / dock ───────────── */
+body {
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top  top"
+    "sub  stage"
+    "side stage"
+    "dock dock";
+}
+#main-scene {
+  display: contents;
+}
+
+/* Top bar */
+#ias-topbar {
+  grid-area: top;
+  position: relative;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--topbar-h);
+  padding: 0 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+#ias-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  padding: 4px 2px;
+}
+#ias-brand img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+#ias-brand svg {
+  display: block;
+}
+.ias-wordmark {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ias-wordmark em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-hover);
+}
+
+/* Stage (workflow) navigation */
+#ias-stage-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  margin: 0 auto 0 8px;
+  padding: 3px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+}
+#ias-stage-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--motion),
+    color var(--motion);
+}
+#ias-stage-nav button:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+#ias-stage-nav button[aria-current="step"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ias-stage-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.ias-stage-status {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0.45;
+  font-size: 10px;
+  line-height: 1;
+}
+.ias-stage-status[data-state="partial"] {
+  opacity: 1;
+  border-color: var(--ochre);
+}
+.ias-stage-status[data-state="partial"]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ochre);
+}
+.ias-stage-status[data-state="done"] {
+  opacity: 1;
+  border-color: var(--ok);
+  background: var(--ok);
+  color: #fff;
+}
+.ias-stage-status[data-state="done"]::after {
+  content: "";
+  width: 7px;
+  height: 4px;
+  margin-top: -2px;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: rotate(-45deg);
+}
+#ias-topbar-status,
+#ias-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+#ias-topbar-status:empty,
+#ias-topbar-actions:empty {
+  display: none;
+}
+#ias-topbar-actions button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+#ias-topbar-actions button:hover {
+  border-color: var(--rule-strong);
+  background: var(--paper-2);
+}
+
+/* Sub-panel segmented row (sits on top of the side panel) */
+#ias-subnav {
+  grid-area: sub;
+  width: var(--panel-w);
+  position: relative;
+  z-index: 1000;
+  padding: 12px 16px 10px;
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+}
+#ias-subnav[hidden],
+body.ias-no-panel #ias-subnav {
+  display: none;
+}
+.ias-subnav-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+.ias-segmented {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.ias-segmented button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background var(--motion), color var(--motion);
+}
+.ias-segmented button:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+.ias-segmented button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1), inset 0 -2px 0 var(--accent);
+}
+.ias-segmented button.ias-seg-action {
+  color: var(--accent-hover);
+}
+
+/* Side panel */
+.panel {
+  grid-area: side;
+  position: relative;
+  top: auto;
+  left: auto;
+  width: var(--panel-w);
+  height: auto;
+  min-height: 0;
+  padding: 8px 20px 32px;
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+  box-shadow: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 1000;
+}
+.panel h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+  margin: 8px 0 16px;
+}
+.panel h4,
+.content-block h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink);
+}
+.panel label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+.panel p,
+.content-block p {
+  color: var(--text-muted);
+}
+.content-block {
+  background: var(--surface);
+  border-color: var(--rule);
+  border-radius: var(--radius);
+}
+.panel input[type="text"],
+.panel input[type="number"],
+.panel textarea,
+.panel select,
+.modal-dialog input,
+.modal-dialog select,
+.modal-dialog textarea {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+.panel input[type="text"]:focus,
+.panel input[type="number"]:focus,
+.panel textarea:focus,
+.panel select:focus,
+.modal-dialog input:focus,
+.modal-dialog select:focus,
+.modal-dialog textarea:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Buttons: primary = ink on paper; accent kept for "add/start" */
+.panel button {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition:
+    background var(--motion),
+    box-shadow var(--motion),
+    transform var(--motion);
+}
+.panel button:hover {
+  background: #33302a;
+  box-shadow: var(--shadow-1);
+}
+#startButton,
+#add-keyframe-btn,
+#create-annotation-btn,
+#add-hotspot-btn,
+#add-video-btn,
+#add-article-section-btn {
+  background: var(--accent-hover) !important;
+  color: #fff !important;
+}
+#startButton:hover,
+#add-keyframe-btn:hover,
+#create-annotation-btn:hover,
+#add-hotspot-btn:hover,
+#add-video-btn:hover,
+#add-article-section-btn:hover {
+  background: #9e2e19 !important;
+}
+.panel .tab-header.active,
+.perf-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1), inset 0 -2px 0 var(--accent);
+}
+.tabs-container,
+.performance-toggle {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+}
+.slider-value {
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Danger / ghost button variants (added by ias-nav.js; handlers untouched) */
+.ias-btn-danger,
+.panel .ias-btn-danger,
+.modal-dialog .ias-btn-danger,
+#deleteButton,
+.delete-slide-button,
+#delete-annotation-btn,
+#delete-hotspot-btn,
+#delete-video-btn,
+#delete-project-btn {
+  background: transparent !important;
+  color: var(--danger) !important;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent) !important;
+  box-shadow: none !important;
+}
+.ias-btn-danger:hover,
+#deleteButton:hover,
+.delete-slide-button:hover,
+#delete-annotation-btn:hover,
+#delete-hotspot-btn:hover,
+#delete-video-btn:hover,
+#delete-project-btn:hover {
+  background: var(--danger-soft) !important;
+  color: var(--danger-ink) !important;
+  border-color: var(--danger) !important;
+}
+.ias-btn-ghost,
+#clear-keyframes-btn,
+#endButton,
+.modal-buttons .btn-cancel {
+  background: transparent !important;
+  color: var(--text-2) !important;
+  border: 1px solid var(--rule-strong) !important;
+  box-shadow: none !important;
+}
+.ias-btn-ghost:hover,
+#clear-keyframes-btn:hover,
+#endButton:hover,
+.modal-buttons .btn-cancel:hover {
+  background: var(--paper-2) !important;
+  color: var(--ink) !important;
+}
+
+/* Label + value rows (replaces "Frames: 4" inline text) */
+.ias-stat-group {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 12px;
+}
+.ias-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--rule);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.ias-stat-label {
+  font-weight: 500;
+}
+.ias-stat-value {
+  color: var(--ink);
+  font-size: 12.5px;
+}
+.ias-stat-unit {
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+/* ── Dark stage + 3D canvas ────────────────────────────────────────── */
+a-scene {
+  grid-area: stage;
+  position: relative !important;
+  display: block;
+  top: auto;
+  left: auto;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  min-height: 0;
+  margin: 12px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--stage-rule),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+  background: #000;
+}
+a-scene .a-canvas {
+  border-radius: inherit;
+}
+
+/* Viewport toolbar: vertical rail, top-left inside the stage, so it
+   never sits over the centred / bottom text overlay */
+.controls-container {
+  grid-area: stage;
+  align-self: start;
+  justify-self: start;
+  position: relative;
+  z-index: 20;
+  margin: 24px 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(28, 28, 32, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--stage-rule);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.transform-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+.controls-separator {
+  width: 24px;
+  height: 1px;
+  margin: 2px 0;
+  background: var(--stage-rule);
+}
+.transform-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--stage-text);
+  cursor: pointer;
+  position: relative;
+  transition:
+    background var(--motion),
+    color var(--motion),
+    border-color var(--motion);
+}
+.transform-icon[style*="display: block"] {
+  display: grid !important;
+}
+.transform-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.transform-icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.transform-icon.active,
+.transform-icon[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.transform-icon[data-tip]:hover::after,
+.transform-icon[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-2);
+}
+#fly,
+#wasd {
+  display: none;
+}
+
+/* Bottom dock (timeline etc. mount here) */
+#ias-timeline-dock {
+  grid-area: dock;
+  position: relative;
+  z-index: 1001;
+  min-width: 0;
+  max-height: 40vh;
+  overflow: auto;
+  background: var(--paper-2);
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+}
+/* 2D articles have no camera paths: no timeline (templates/article2d.js sets the class) */
+body.ias-article-2d #ias-timeline-dock { display: none !important; }
+#ias-timeline-dock:empty {
+  display: none;
+}
+
+/* No panel open: side column collapses */
+body.ias-no-panel {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+/* ── Modals: dark scrim, paper dialogs, large full-stage editors ───── */
+.modal-overlay,
+.notification-overlay {
+  background: rgba(18, 18, 20, 0.78);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.modal-overlay.active {
+  padding: 24px;
+}
+.modal-dialog,
+.notification-box {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+}
+.modal-dialog {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 28px 32px;
+}
+.modal-dialog h3 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.modal-dialog label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.modal-buttons {
+  position: sticky;
+  bottom: -28px;
+  z-index: 20; /* above positioned content scrolling under it (hotspot dots have z-index 2) */
+  margin: 24px -32px -28px;
+  padding: 14px 32px;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.modal-buttons .btn-save {
+  background: var(--ink);
+  color: var(--paper);
+}
+.modal-buttons .btn-save:hover {
+  background: #33302a;
+}
+.modal-buttons button {
+  border-radius: var(--radius-sm);
+}
+
+/* Large editors: hotspot editor, camera path designer, rich-text dialogs */
+#hotspot-modal .modal-dialog,
+#camera-draw-modal .modal-dialog,
+#annotation-modal .modal-dialog,
+#article-section-modal .modal-dialog,
+#add-slide-modal .modal-dialog,
+#hotspot-info-modal .modal-dialog {
+  width: min(1200px, 100%) !important;
+  max-width: none !important;
+  height: calc(100vh - 48px);
+  height: calc(100dvh - 48px);
+  max-height: none !important;
+  padding: 32px 40px;
+}
+#hotspot-modal .modal-dialog .modal-buttons,
+#camera-draw-modal .modal-dialog .modal-buttons,
+#annotation-modal .modal-dialog .modal-buttons,
+#article-section-modal .modal-dialog .modal-buttons,
+#add-slide-modal .modal-dialog .modal-buttons,
+#hotspot-info-modal .modal-dialog .modal-buttons {
+  bottom: -32px;
+  margin: 28px -40px -32px;
+  padding: 16px 40px;
+}
+/* Medium dialogs with forms keep their own width but get the new look */
+[id="3d-section-modal"] .modal-dialog,
+#hotspot-section-modal .modal-dialog,
+#add-video-modal .modal-dialog,
+#video-section-modal .modal-dialog,
+#audio-section-modal .modal-dialog {
+  width: min(640px, 100%) !important;
+  max-width: none !important;
+}
+
+/* ── Small-screen notice ───────────────────────────────────────────── */
+#ias-small-screen-notice {
+  display: none;
+}
+
+/* ── Tablet: side panel becomes a bottom sheet ─────────────────────── */
+/* Portrait tablets and narrow windows only: a 1024×700 landscape laptop keeps
+   the side panel (a bottom sheet left ~130px for the panel there). */
+@media (max-width: 1024px) and (orientation: portrait), (max-width: 860px) {
+  :root {
+    --panel-w: 100%;
+  }
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto minmax(0, auto) auto;
+    grid-template-areas:
+      "top"
+      "stage"
+      "sub"
+      "side"
+      "dock";
+  }
+  body.ias-no-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ias-subnav {
+    width: auto;
+    border-right: 0;
+    border-top: 1px solid var(--rule);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+    padding-top: 18px;
+  }
+  #ias-subnav::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: var(--rule-strong);
+  }
+  .panel {
+    width: auto;
+    max-height: 48vh;
+    max-height: 48dvh;
+    /* leave the 3D stage at least about a third of the screen above the
+       sheet + timeline (it shrank to ~150px on a 768x1024 tablet) */
+    max-height: max(
+      120px,
+      min(48dvh, calc(100dvh - var(--ias-tl-h, 0px) - 34dvh - 150px))
+    );
+    border-right: 0;
+  }
+  a-scene {
+    margin: 8px;
+  }
+  #ias-stage-nav {
+    margin-left: 0;
+  }
+  .ias-wordmark {
+    display: none;
+  }
+}
+
+/* ── Phone: compact nav + "best on a larger screen" notice ─────────── */
+@media (max-width: 600px) {
+  #ias-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  #ias-stage-nav {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  #ias-stage-nav button {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0 6px;
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  .ias-stage-num {
+    display: none;
+  }
+  .controls-container {
+    margin: 12px 0 0 12px;
+  }
+  .transform-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .modal-overlay.active {
+    padding: 8px;
+  }
+  .modal-dialog,
+  #hotspot-modal .modal-dialog,
+  #camera-draw-modal .modal-dialog,
+  #annotation-modal .modal-dialog,
+  #article-section-modal .modal-dialog,
+  #add-slide-modal .modal-dialog,
+  #hotspot-info-modal .modal-dialog {
+    padding: 20px 18px;
+    height: auto;
+    max-height: calc(100dvh - 16px) !important;
+  }
+  .modal-buttons,
+  #hotspot-modal .modal-dialog .modal-buttons,
+  #camera-draw-modal .modal-dialog .modal-buttons,
+  #annotation-modal .modal-dialog .modal-buttons,
+  #article-section-modal .modal-dialog .modal-buttons,
+  #add-slide-modal .modal-dialog .modal-buttons,
+  #hotspot-info-modal .modal-dialog .modal-buttons {
+    bottom: -20px;
+    margin: 20px -18px -20px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+  }
+  #ias-small-screen-notice:not([hidden]) {
+    display: flex;
+    order: 4;
+    flex: 1 1 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--danger-ink);
+    font-size: 12.5px;
+  }
+  #ias-small-screen-notice p {
+    flex: 1;
+    margin: 0;
+  }
+  #ias-small-screen-notice button {
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+/* Live preview pane (ias-preview.js) docks on the right: shrink the stage */
+body.ias-preview-open a-scene {
+  margin-right: calc(var(--ias-preview-w, 0px) + 12px);
+}
+body.ias-preview-open .controls-container {
+  margin-right: calc(var(--ias-preview-w, 0px) + 12px);
+}
+
+/* Safety net: any in-flow element appended to <body> by other code lands
+   on the stage instead of an invisible implicit grid row */
+body > :not(#main-scene):not(a-scene):not(#ias-timeline-dock):not(script):not(style):not(link) {
+  grid-area: stage;
+}
+
+/* ===== was ias-safety.css ===== */
+/* Safety net UI: toasts, undo/redo + save status, shortcut cheat sheet. */
+.ias-toast-region {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.ias-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  background: var(--ink, #1B1A17);
+  color: var(--paper, #F4EFE6);
+  border-left: 3px solid var(--accent-2, #2E8C99);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  font: 500 13px/1.4 var(--font-ui, "Inter Tight"), system-ui, sans-serif;
+  animation: ias-toast-in 160ms ease-out;
+}
+.ias-toast--success { border-left-color: var(--accent-2, #2E8C99); }
+.ias-toast--warning { border-left-color: var(--ochre, #C99A2E); }
+.ias-toast--error { border-left-color: var(--danger, var(--accent, #D6452F)); }
+.ias-toast--leaving { opacity: 0; transform: translateY(4px); transition: opacity 160ms, transform 160ms; }
+.ias-toast__msg { flex: 1; }
+.ias-toast__action,
+.ias-toast__close {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+}
+.ias-toast__action {
+  padding: 4px 10px;
+  font-weight: 600;
+  color: var(--ochre, #C99A2E);
+  border-color: currentColor;
+}
+.ias-toast__close { padding: 2px 6px; font-size: 16px; line-height: 1; opacity: 0.75; }
+.ias-toast__action:hover, .ias-toast__close:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+.ias-toast__action:focus-visible,
+.ias-toast__close:focus-visible,
+.ias-sbtn:focus-visible,
+.ias-cheatsheet__close:focus-visible {
+  outline: 2px solid var(--accent-2, #2E8C99);
+  outline-offset: 2px;
+}
+@keyframes ias-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.ias-safety-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 500 12px/1 var(--font-ui, "Inter Tight"), system-ui, sans-serif;
+  color: var(--ink, #1B1A17);
+}
+.ias-safety-bar--floating {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 19999;
+  padding: 4px 8px;
+  background: var(--paper, #F4EFE6);
+  border: 1px solid var(--rule, #D9D1C3);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+.ias-sbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 600 13px/1 var(--font-ui, "Inter Tight"), system-ui, sans-serif;
+  cursor: pointer;
+}
+.ias-sbtn:hover:not(:disabled) { border-color: var(--rule, #D9D1C3); }
+.ias-sbtn:disabled { opacity: 0.35; cursor: default; }
+.ias-sbtn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ias-save-status {
+  margin-left: 6px;
+  font-family: var(--font-mono, "JetBrains Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--text-muted, #6b665c);
+  white-space: nowrap;
+}
+.ias-save-status--dirty { color: var(--ochre, #C99A2E); }
+.ias-save-status--error { color: var(--danger, var(--accent, #D6452F)); }
+.ias-save-status--recovered { color: var(--accent-2, #2E8C99); font-weight: 600; }
+
+.ias-cheatsheet[hidden] { display: none; }
+.ias-cheatsheet { position: fixed; inset: 0; z-index: 20001; display: grid; place-items: center; }
+.ias-cheatsheet__backdrop { position: absolute; inset: 0; background: rgba(27, 26, 23, 0.45); }
+.ias-cheatsheet__dialog {
+  position: relative;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 18px 20px;
+  background: var(--paper, #F4EFE6);
+  color: var(--ink, #1B1A17);
+  border: 1px solid var(--rule, #D9D1C3);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  font: 400 13px/1.5 var(--font-ui, "Inter Tight"), system-ui, sans-serif;
+}
+.ias-cheatsheet__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.ias-cheatsheet__head h2 { margin: 0; font-size: 16px; }
+.ias-cheatsheet__close {
+  border: 1px solid var(--rule, #D9D1C3);
+  background: transparent;
+  color: inherit;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.ias-cheatsheet__table { width: 100%; border-collapse: collapse; }
+.ias-cheatsheet__table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted, #6b665c); padding: 4px 0; }
+.ias-cheatsheet__table td { padding: 6px 0; border-top: 1px solid var(--rule, #D9D1C3); }
+.ias-cheatsheet__table td:first-child { width: 44%; }
+.ias-cheatsheet kbd {
+  font-family: var(--font-mono, "JetBrains Mono"), ui-monospace, monospace;
+  font-size: 12px;
+  padding: 2px 6px;
+  border: 1px solid var(--rule, #D9D1C3);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.ias-cheatsheet__note { margin: 10px 0 0; color: var(--text-muted, #6b665c); font-size: 12px; }
+.ias-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .ias-toast { animation: none; }
+  .ias-toast--leaving { transition: none; }
+}
+
+/* ===== was ias-ux.css ===== */
+/* ═══════════════════════════════════════════════════════════════════════
+   ias-ux.css — UX simplicity pass (loaded after ias-ui.css / ias-safety.css)
+   Layout fixes for fields/buttons that were cut off or overlapping, plus the
+   styles for progressive disclosure added by ias-ux.js. Editor only: nothing
+   here reaches exported articles.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Top bar: nothing may overflow the window ─────────────────────────
+   Before: at 1280 px the project button overlapped "01 Scene", the save
+   status hid under Share and "Tour" sat off-screen (page scrolled sideways). */
+#ias-topbar { gap: 12px; min-width: 0; }
+#ias-topbar > #ias-project { flex: 0 1 auto; min-width: 72px; }
+#ias-topbar #ias-project-btn { flex: 0 1 auto; max-width: 100%; min-width: 0; }
+#ias-topbar .ias-proj-text { overflow: hidden; }
+#ias-topbar #ias-stage-nav { flex: 0 0 auto; }
+#ias-topbar #ias-topbar-status { flex: 1 1 0; min-width: 0; overflow: hidden; justify-content: flex-end; }
+#ias-topbar #ias-topbar-actions { flex: 0 0 auto; }
+#ias-topbar #ias-topbar-actions > * { flex: 0 0 auto; }
+#ias-topbar .ias-save-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#ias-topbar .ias-safety-bar { min-width: 0; flex: 0 1 auto; }
+#ias-topbar #ias-perf-indicator { flex: 0 0 auto; }
+/* Hide the "Saved · 12s ago" text when the slot is too narrow to read it
+   (it showed as "Sav…"); the dot on the project name still marks unsaved. */
+#ias-topbar #ias-topbar-status { container-type: inline-size; }
+@container (max-width: 300px) {
+  /* quality chip: dot only (details in its tooltip / Publish › Performance) */
+  #ias-topbar #ias-perf-indicator > span { display: none; }
+  #ias-topbar #ias-perf-indicator { width: 26px; padding: 0; justify-content: center; }
+}
+/* The save status is one short word ("Saved", "Backed up", "Unsaved changes");
+   times are in its tooltip, so it is never cut to "Unsaved chang…" */
+#ias-topbar .ias-save-status { flex: 0 0 auto; overflow: visible; }
+@container (max-width: 216px) {
+  /* QA 2026-11-28: 216 px = undo + redo + "Kept in this browser" (it was cut to "Kept in this b" at 160–215 px)
+     narrow bar: the status becomes one symbol (the words stay for screen
+     readers and in the tooltip) instead of disappearing */
+  #ias-topbar .ias-save-status { font-size: 0; line-height: 1; }
+  #ias-topbar .ias-save-status::before { font-size: 14px; font-weight: 700; }
+  #ias-topbar .ias-save-status--saved::before { content: "✓"; }
+  #ias-topbar .ias-save-status--dirty::before { content: "●"; font-size: 11px; }
+  #ias-topbar .ias-save-status--saving::before { content: "…"; }
+  #ias-topbar .ias-save-status--error::before { content: "!"; }
+  #ias-topbar .ias-save-status--recovered::before { content: "↺"; }
+}
+/* Performance lives in Project › Performance settings…; the top-bar chip only
+   appears as a warning when the studio had to drop to low quality */
+#ias-topbar #ias-perf-indicator:not([data-tier="low"]) { display: none; }
+/* 1280 px and below: a little less air so the project name is readable */
+@media (max-width: 1366px) {
+  #ias-topbar { gap: 8px; }
+  #ias-stage-nav button { padding: 0 8px 0 10px; }
+}
+/* names without icons between 1181 and 1366 px (below 1181 the switch shows icons only) */
+@media (min-width: 1181px) and (max-width: 1366px) {
+  #ias-topbar #ias-view-switch .ias-view-btn svg { display: none; }
+  #ias-topbar #ias-view-switch .ias-view-btn { padding: 0 10px; }
+}
+
+@media (max-width: 1500px) {
+  #ias-stage-nav .ias-stage-num { display: none; }
+  #ias-stage-nav button { padding: 0 12px 0 14px; }
+}
+@media (max-width: 1180px) {
+  .ias-wordmark { display: none; }
+  #ias-topbar { gap: 8px; padding: 0 10px; }
+  #ias-topbar #ias-topbar-actions { gap: 6px; }
+  #ias-topbar #ias-topbar-actions button { padding: 0 10px; }
+  #ias-topbar .ias-proj-name { max-width: 150px; }
+}
+@media (max-width: 1060px) {
+  #ias-topbar #ias-perf-indicator { display: none; }
+  #ias-stage-nav button { padding: 0 10px; gap: 6px; }
+  #ias-topbar .ias-proj-name { max-width: 120px; }
+}
+
+/* ── Sub-panel tabs: wrap instead of truncating ("Publis…", "Layou…") ── */
+#ias-subnav .ias-segmented { flex-wrap: wrap; }
+#ias-subnav .ias-segmented[hidden] { display: none; }
+#ias-subnav .ias-segmented button {
+  flex: 1 1 auto;
+  overflow: visible;
+  text-overflow: clip;
+  padding: 0 10px;
+}
+
+/* ── Side panel a little narrower on small laptops (landscape 861–1180) ── */
+@media (min-width: 861px) and (max-width: 1180px) {
+  :root { --panel-w: 320px; }
+  .panel { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ── Template gallery: footer always visible ─────────────────────────── */
+.ias-onb-gallery .ias-onb-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: var(--paper, #f4efe6);
+  border-top: 1px solid var(--rule, #d9d1c3);
+  padding: 12px 28px 14px;
+}
+.ias-onb-foot-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.ias-onb-foot .ias-tpl-status { margin-left: auto !important; }
+
+/* ── Form controls: no squashed selects / colour pickers ──────────────
+   Selects inside dialogs rendered 20 px tall with no padding and the
+   colour inputs collapsed to a 1 px line (12 px padding on a 27 px box). */
+.modal-dialog select,
+.panel select,
+.iap-dlg select {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1.3;
+  border-radius: var(--radius-sm, 4px);
+  max-width: 100%;
+}
+.modal-dialog > select,
+.modal-dialog > .ias-more > .ias-more-body > select { width: 100%; margin-bottom: 18px; }
+.modal-dialog .ias-an-row select,
+.modal-dialog .ias-an-tools select,
+.modal-dialog .ias-an-row input {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 13px;
+  margin: 0;
+}
+.modal-dialog input[type="color"],
+.panel input[type="color"] {
+  width: 64px !important;
+  min-width: 64px;
+  height: 36px !important;
+  padding: 3px !important;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm, 4px);
+  cursor: pointer;
+  background: var(--surface, #fbf8f2);
+}
+.panel .input-group input[type="color"] { margin-bottom: 0; }
+
+/* ── Readable empty-state text (inline #a0aec0 was 2.1:1) ──────────── */
+.panel p[style*="#a0aec0"],
+.modal-dialog p[style*="#a0aec0"],
+#sections-list p,
+#hotspots-list p,
+#videos-list p,
+#audio-files-list p {
+  color: var(--text-muted, #6b6358) !important;
+}
+
+/* ── Effects stack: real tap targets for the row buttons ────────────── */
+.iasfx button.iasfx-caret,
+.iasfx button.iasfx-onoff,
+.iasfx button.iasfx-solo,
+.iasfx button.iasfx-up,
+.iasfx button.iasfx-down,
+.iasfx button.iasfx-del,
+.iasfx [class*="iasfx-"] > button {
+  min-width: 28px;
+  min-height: 28px;
+}
+
+/* ── Section list rows (Story › Article) ───────────────────────────── */
+.ias-sec-type {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--paper-2, #eae3d6);
+  color: var(--text-2, #3d3830);
+  font: 600 10.5px/1.6 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+/* title on its own line, compact action buttons underneath (the generic
+   full-width .panel button rule squeezed the title into a 1-word column) */
+#sections-list .project-list-item > div { flex-wrap: wrap; gap: 8px; }
+#sections-list .project-list-item > div > div:first-child { flex: 1 1 100%; min-width: 0; }
+#sections-list .project-name { overflow-wrap: anywhere; line-height: 1.3; }
+#sections-list .project-date { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+#sections-list .project-list-item > div > div:last-child { flex: 1 1 100%; flex-wrap: wrap; gap: 6px !important; }
+#sections-list .project-list-item > div > div:last-child > button {
+  width: auto !important;
+  flex: 0 0 auto;
+  min-width: 36px;
+  min-height: 30px;
+  padding: 4px 12px !important;
+  font-size: 12.5px;
+}
+#sections-list .project-list-item > div > div:last-child > button[onclick^="moveSection"] {
+  background: transparent !important;
+  color: var(--text-2, #3d3830) !important;
+  border: 1px solid var(--rule-strong, #c3b9a7) !important;
+}
+
+/* ── Publish › File: one obvious action ────────────────────────────── */
+#save-load-panel #refresh-projects-btn,
+#save-load-panel #performance-btn {
+  background: transparent !important;
+  color: var(--text-2, #3d3830) !important;
+  border: 1px solid var(--rule-strong, #c3b9a7) !important;
+  box-shadow: none !important;
+}
+
+/* ── Story › Article: Export lives in Publish; keep it quiet here ───── */
+#article-structure-panel #export-article-btn.ias-ux-quiet {
+  background: transparent !important;
+  color: var(--text-2, #3d3830) !important;
+  border: 1px solid var(--rule-strong, #c3b9a7) !important;
+  box-shadow: none !important;
+  margin-top: 16px !important;
+}
+
+/* ── Progressive disclosure (<details class="ias-more">) ───────────── */
+details.ias-more {
+  margin: 12px 0;
+  border: 1px solid var(--rule, #d9d1c3);
+  border-radius: var(--radius, 8px);
+  background: var(--surface, #fbf8f2);
+}
+details.ias-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  cursor: pointer;
+  list-style: none;
+  font: 600 13.5px/1.3 var(--font-ui, system-ui, sans-serif);
+  color: var(--ink, #1b1a17);
+  border-radius: var(--radius, 8px);
+}
+details.ias-more > summary::-webkit-details-marker { display: none; }
+details.ias-more > summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--dur, 180ms) var(--ease, ease-out);
+}
+details.ias-more[open] > summary::before { transform: rotate(45deg); }
+details.ias-more > summary:hover { background: var(--paper-2, #eae3d6); }
+details.ias-more > summary:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 2px; }
+details.ias-more > summary .ias-more-note {
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--text-muted, #6b6358);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+details.ias-more > .ias-more-body { padding: 4px 14px 14px; }
+details.ias-more > .ias-more-body > .content-block { border: 0; padding: 0; margin: 0; background: transparent; box-shadow: none; }
+details.ias-more > .ias-more-body > .content-block > h4:first-child { display: none; }
+details.ias-more .ias-an-group { border: 0; padding: 0; margin: 0; }
+details.ias-more .ias-an-group > legend { display: none; }
+
+/* "≈ 1 screen" hint next to vh sliders */
+.ias-ux-screens {
+  margin-left: 8px;
+  font: 500 12px/1 var(--font-ui, system-ui, sans-serif);
+  color: var(--text-muted, #6b6358);
+  white-space: nowrap;
+}
+.slider-header { gap: 6px; }
+
+/* ── Article section editor: a comfortable width, not 1200 px ───────── */
+#article-section-modal .modal-dialog { width: min(900px, 100%) !important; }
+#article-section-modal #ias-an-layout-select { width: 100%; }
+
+/* ── Captions in the editor stage scale with the stage ────────────────
+   In a narrow stage (preview pane open, small laptop) a docked caption
+   became a tall narrow column of big text over the 3D view. Exports are
+   unchanged; the overlay stays click-through (pointer-events set in
+   ias-nav.js). */
+#ias-stage-overlay .text-overlay {
+  font-size: calc(18px * var(--ias-cap-s, 1)) !important;
+  padding: calc(16px * var(--ias-cap-s, 1)) calc(28px * var(--ias-cap-s, 1)) !important;
+  pointer-events: none !important;
+}
+#ias-stage-overlay .text-overlay h2 { font-size: 1.35em; margin: 0 0 0.35em; line-height: 1.15; }
+#ias-stage-overlay .text-overlay p { margin: 0; }
+#ias-stage-overlay.ias-cap-narrow .text-overlay {
+  max-width: 88% !important;
+  width: max-content;
+  max-height: 42% !important;
+  overflow: hidden;
+}
+
+/* ── Toasts never cover a dialog's buttons ───────────────────────────
+   The "Restore unsaved work" toast sat on top of the gallery's Close /
+   Blank scene buttons; lift the toast stack while a dialog is open. */
+body:has(.ias-onb-backdrop) .ias-toast-region,
+body:has(.modal-overlay.active) .ias-toast-region {
+  bottom: 88px;
+}
+
+/* Slide rows: captions over the two frame inputs, side by side */
+.text-input-row > .ias-ux-frames {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 2px;
+  font: 600 11px/1.3 var(--font-ui, system-ui, sans-serif);
+  color: var(--text-muted, #6b6358);
+}
+.text-input-row > .ias-ux-frames > span { flex: 1 1 0; }
+.text-input-row > input.ias-ux-half {
+  display: inline-block;
+  width: calc(50% - 6px) !important;
+  margin-right: 4px;
+  vertical-align: top;
+}
+
+/* No scroll-inside-scroll: the slide list used its own 400 px scroller
+   inside the scrolling panel (wheel got trapped). */
+#scroll-panel .text-inputs-container { max-height: none; overflow: visible; }
+.ias-ux-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border-radius: 3px;
+  border: 1px solid var(--rule-strong, #c3b9a7);
+}
+/* Section editors size to their content (the big editors were forced to
+   full window height even with two short fields). */
+#article-section-modal .modal-dialog,
+#hotspot-section-modal .modal-dialog { height: auto !important; max-height: calc(100dvh - 48px) !important; }
+/* range sliders in dialogs picked up the text-field box (border + 12px pad) */
+.modal-dialog input[type="range"] {
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  margin: 6px 0 18px;
+}
+.slider-header .slider-value { margin-left: auto; }
+
+/* Inline-coloured buttons with weak contrast / misleading colour:
+   "Save Path" was white on light green (2.4:1); "Open path designer" was
+   danger-red although it is a normal action. */
+#save-draw-path { background: var(--ok, #3e7d4f) !important; color: #fff !important; font-weight: 600; }
+#open-draw-modal-btn { background: var(--ink, #1b1a17) !important; color: var(--paper, #f4efe6) !important; }
+#add-slide-modal .modal-dialog,
+#annotation-modal .modal-dialog { height: auto !important; max-height: calc(100dvh - 48px) !important; }
+/* Publish dialog "Recommended" badge: white text needs a darker red (2.6:1) */
+.iap-dlg .iap-badge { background: var(--accent-strong, #c73e29) !important; color: #fff !important; }
+
+/* Layout-section rows (ias-animate): "Alt text" sat in a 110px cell next to
+   full-width fields; give text fields a full row, keep short stat fields
+   (value / prefix / suffix) side by side. */
+#article-section-modal .ias-an-rowed .ias-an-col-alt,
+#article-section-modal .ias-an-rowed .ias-an-col-label { grid-column: 1 / -1; }
+#article-section-modal .ias-an-rowed { padding: 10px 40px 10px 10px; }
+#article-section-modal .ias-an-del { min-width: 28px; min-height: 28px; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   UX pass 2 (ias-guide.js + start screen): "where am I / what next",
+   one primary action, three start choices, fit-to-screen fixes.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Stage hint + Next button under the stage tabs */
+.ias-guide-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.ias-guide-hint[hidden] { display: none; }
+.ias-guide-hint-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font: 500 12.5px/1.4 var(--font-ui, system-ui, sans-serif);
+  color: var(--text-2, #3d3830);
+}
+.ias-guide-next {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius, 8px);
+  border: 1px solid var(--rule-strong, #c3b9a7);
+  background: var(--surface, #fbf8f2);
+  color: var(--ink, #1b1a17);
+  font: 600 12.5px/1 var(--font-ui, system-ui, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ias-guide-next:hover { background: var(--paper-2, #eae3d6); }
+.ias-guide-next.is-primary,
+#ias-topbar-actions button.ias-guide-publish {
+  background: var(--accent-hover, #b8371f);
+  border-color: var(--accent-hover, #b8371f);
+  color: #fff;
+}
+.ias-guide-next.is-primary:hover,
+#ias-topbar-actions button.ias-guide-publish:hover { background: #9c2e19; border-color: #9c2e19; }
+.ias-guide-next:focus-visible,
+.ias-guide-btn:focus-visible,
+.ias-guide-card-x:focus-visible,
+.ias-onb-choice:focus-visible,
+#ias-topbar-actions button:focus-visible {
+  outline: 2px solid var(--focus, #2e8c99);
+  outline-offset: 2px;
+}
+
+/* Persistent primary action: last in the bar, before Help */
+#ias-topbar-actions .ias-guide-publish { order: 50; padding: 0 16px; }
+#ias-topbar-actions .ias-hc-launch { order: 60; }
+/* One help entry point is enough in a tight bar: the keyboard list is in
+   Help › Shortcuts (and the ? key); Tour is in Help › Take the guided tour. */
+#ias-topbar-actions .ias-sbtn.ias-help-btn { display: none !important; }
+/* The top bar is the same at every width: the logo without the wordmark, and
+   no Tour button (Help › Take the guided tour starts it). */
+#ias-topbar-actions #ias-help-btn { display: none; }
+.ias-wordmark { display: none; }
+/* Undo / redo must never be squeezed out of the bar (they were at 1280 px
+   and on tablets once the bar got a Publish button). */
+/* undo, redo and the save-status symbol (the slot is a size container, so it
+   cannot grow to its content by itself) */
+#ias-topbar #ias-topbar-status { min-width: 86px; }
+#ias-topbar .ias-safety-bar .ias-sbtn { flex: 0 0 auto; }
+@media (max-width: 900px) {
+  #ias-topbar { gap: 6px; padding: 0 8px; }
+  #ias-stage-nav button { padding: 0 8px; gap: 4px; }
+  #ias-topbar #ias-topbar-actions button { padding: 0 9px; }
+  #ias-topbar .ias-proj-name { max-width: 90px; }
+}
+
+/* Next-step card on the stage (no panel open) */
+.ias-guide-card {
+  position: fixed;
+  z-index: 900;
+  box-sizing: border-box;
+  padding: 16px 18px 14px;
+  border-radius: var(--radius-lg, 14px);
+  background: var(--surface, #fbf8f2);
+  color: var(--text, #1b1a17);
+  border: 1px solid var(--rule, #d9d1c3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.ias-guide-card[hidden] { display: none; }
+.ias-guide-card-title {
+  margin: 0 28px 4px 0;
+  font: 600 18px/1.25 var(--font-serif, Georgia, serif);
+}
+.ias-guide-card-text { margin: 0 0 12px; font: 400 13.5px/1.45 var(--font-ui, system-ui, sans-serif); color: var(--text-2, #3d3830); }
+.ias-guide-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ias-guide-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius, 8px);
+  border: 1px solid var(--rule-strong, #c3b9a7);
+  background: var(--surface, #fbf8f2);
+  color: var(--ink, #1b1a17);
+  font: 600 13.5px/1 var(--font-ui, system-ui, sans-serif);
+  cursor: pointer;
+}
+.ias-guide-btn:hover { background: var(--paper-2, #eae3d6); }
+.ias-guide-btn.is-primary { background: var(--ink, #1b1a17); border-color: var(--ink, #1b1a17); color: var(--paper, #f4efe6); }
+.ias-guide-btn.is-primary:hover { background: #33312c; }
+.ias-guide-card-x {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted, #6b6358);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ias-guide-card-x:hover { background: var(--paper-2, #eae3d6); color: var(--ink, #1b1a17); }
+
+/* Section list: the title opens the editor */
+#sections-list .ias-guide-editable { cursor: pointer; }
+#sections-list .ias-guide-editable:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Start screen: three big choices */
+.ias-onb-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 18px 28px 18px; /* room below the header rule so the cards' top border (and hover lift / focus ring) shows */
+}
+.ias-onb-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 96px;
+  padding: 16px 18px;
+  text-align: left;
+  border-radius: var(--radius-lg, 14px);
+  border: 1.5px solid var(--rule-strong, #c3b9a7);
+  background: var(--surface, #fbf8f2);
+  color: var(--text, #1b1a17);
+  cursor: pointer;
+  transition: border-color var(--dur, 180ms), box-shadow var(--dur, 180ms), transform var(--dur, 180ms);
+}
+.ias-onb-choice:hover { border-color: var(--ink, #1b1a17); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); transform: translateY(-1px); }
+.ias-onb-choice-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--paper-2, #eae3d6);
+  font: 600 22px/1 var(--font-ui, system-ui, sans-serif);
+}
+.ias-onb-choice[data-choice="draft"] .ias-onb-choice-icon { background: var(--accent-soft, #f7ddd5); }
+.ias-onb-choice-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ias-onb-choice-text strong { font: 600 17px/1.25 var(--font-serif, Georgia, serif); }
+.ias-onb-choice-text span { font: 400 13.5px/1.4 var(--font-ui, system-ui, sans-serif); color: var(--text-2, #3d3830); }
+.ias-onb.ias-onb-backdrop .ias-onb-gallery h3.ias-onb-tpl-heading {
+  margin: 0 0 10px;
+  font: 600 12px/1.2 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted, #6b6358);
+}
+.ias-onb-templates { scroll-margin-top: 8px; }
+
+/* Picture fields in section editors: show the picture + "Replace picture" */
+.ias-an-img { flex-wrap: wrap; }
+.ias-an-img .ias-an-img-prev {
+  width: 72px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: var(--radius-sm, 4px);
+  border: 1px solid var(--rule, #d9d1c3);
+  background: var(--paper-2, #eae3d6);
+}
+.ias-an-img .ias-an-img-prev[hidden] { display: none; }
+.ias-an-img .ias-an-replace { min-height: 32px; padding: 0 12px; font-weight: 600; }
+.ias-an-img input[type="text"] { flex: 1 1 100%; min-width: 0; font-size: 12px; }
+
+/* Project list note when no server is reachable */
+.ias-empty-note { margin: 8px 0; font-size: 13px; line-height: 1.45; color: var(--text-muted, #6b6358); }
+
+/* Timeline head: the primary "+ Slide" button was cut off on tablets */
+@media (max-width: 900px) {
+  .ias-tl-head input[type="range"],
+  .ias-tl-head .ias-tl-mono.ias-tl-muted { display: none; }
+}
+
+/* Preview pane toolbar on narrow panes: no orphan "×" row */
+#ias-preview-pane .ias-pv-bar { flex-wrap: wrap; row-gap: 6px; }
+
+/* "Edit this section" chip over the reader preview (ias-guide.js) */
+.ias-guide-pvchip {
+  position: fixed;
+  z-index: 1200;
+  transform: translateX(-50%);
+  max-width: 320px;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink, #1b1a17);
+  color: var(--paper, #f4efe6);
+  font: 600 13px/1 var(--font-ui, system-ui, sans-serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+.ias-guide-pvchip[hidden] { display: none; }
+.ias-guide-pvchip:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 2px; }
+
+/* Toast close: at least 28 px target (was 24x22) */
+.ias-toast__close { min-width: 28px; min-height: 28px; }
+
+/* Range sliders in dialogs showed only the thumb (no visible track) */
+.modal-dialog input[type="range"] { width: 100% !important; height: 6px !important; background: var(--rule-strong, #c3b9a7) !important; }
+
+/* ── Columns: View switch (Panel · 3D stage · Preview) + close buttons ──
+   (ias-columns in ias-core.js). Pressed = the column is showing. */
+#ias-view-switch {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+}
+#ias-view-switch .ias-view-label {
+  padding: 0 6px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+#ias-view-switch .ias-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  margin: 0;
+  padding: 0 11px 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+  font: 600 12.5px/1 var(--font-ui, system-ui, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--motion), color var(--motion), border-color var(--motion);
+}
+#ias-view-switch .ias-view-btn svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#ias-view-switch .ias-view-btn:hover {
+  background: var(--paper-3, #e3dccd);
+  color: var(--ink);
+}
+#ias-view-switch .ias-view-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+#ias-view-switch .ias-view-btn[aria-pressed="true"]:hover {
+  background: #33312c;
+  color: var(--paper);
+}
+#ias-view-switch .ias-view-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+#ias-view-switch .ias-view-btn:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+/* tight bars: icons only (the tooltip and aria-label keep the names) */
+@media (max-width: 1599px) {
+  #ias-view-switch .ias-view-label { display: none; }
+  #ias-view-switch .ias-view-btn { gap: 5px; padding: 0 9px 0 7px; }
+}
+@media (max-width: 1180px) {
+  #ias-view-switch .ias-view-name { display: none; }
+  #ias-view-switch .ias-view-btn { padding: 0 8px; }
+}
+
+/* Close buttons on each column */
+.ias-col-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  margin: 0;
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-2);
+  font: 600 12px/1 var(--font-ui, system-ui, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ias-col-close > span[aria-hidden] { font-size: 16px; line-height: 1; margin-top: -1px; }
+.ias-col-close:hover { border-color: var(--ink); color: var(--ink); }
+.ias-col-close:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.ias-col-close[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+#ias-preview-pane button.ias-pv-close.ias-col-close {
+  font-size: 12px !important;
+  padding: 0 10px 0 8px !important;
+  height: 28px;
+  border-radius: var(--radius-pill);
+}
+#ias-preview-pane .ias-pv-bar .ias-pv-title { margin-right: 0; }
+#ias-preview-pane .ias-pv-bar .ias-pv-close.ias-col-close { margin-right: auto; }
+#ias-subnav .ias-col-close--panel {
+  position: absolute;
+  top: 5px;
+  right: 48px;
+  height: 26px;
+}
+/* 3D stage name tag, top-right inside the stage */
+#ias-stage-head {
+  grid-area: stage;
+  align-self: start;
+  justify-self: end;
+  position: relative;
+  z-index: 20;
+  margin: 22px 22px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  background: rgba(28, 28, 32, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--stage-rule);
+  border-radius: var(--radius-pill);
+  color: #e9e4da;
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+#ias-stage-head .ias-col-close {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e9e4da;
+  letter-spacing: 0;
+  text-transform: none;
+  height: 26px;
+}
+#ias-stage-head .ias-col-close:hover { border-color: #fff; color: #fff; }
+body.ias-preview-open #ias-stage-head { margin-right: calc(var(--ias-preview-w, 0px) + 22px); }
+
+/* 3D stage hidden: park the scene off screen at its last size (no 0 px
+   canvas), drawing is paused by IAS.perf; the other columns take the room */
+body.ias-col-stage-off a-scene {
+  position: fixed !important;
+  left: -20000px !important;
+  top: 0 !important;
+  width: var(--ias-stage-park-w, 800px) !important;
+  height: var(--ias-stage-park-h, 600px) !important;
+  margin: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+body.ias-col-stage-off .controls-container,
+body.ias-col-stage-off #ias-stage-head,
+body.ias-col-stage-off #ias-stage-overlay,
+body.ias-col-stage-off .ias-guide-card {
+  display: none !important;
+}
+/* preview fills everything right of the panel */
+body.ias-col-stage-off #ias-preview-pane:not(.is-reader) {
+  left: var(--ias-col-left, 0px) !important;
+  width: auto !important;
+  max-width: none !important;
+  box-shadow: none;
+}
+body.ias-col-stage-off #ias-preview-pane:not(.is-reader) .ias-pv-handle { display: none; }
+/* only the panel: it takes the full width */
+body.ias-col-panel-only {
+  grid-template-columns: minmax(0, 1fr) 0;
+}
+body.ias-col-panel-only .panel,
+body.ias-col-panel-only #ias-subnav {
+  width: auto;
+  border-right: 0;
+}
+body.ias-col-panel-only .panel { padding-left: max(20px, calc((100% - 760px) / 2)); padding-right: max(20px, calc((100% - 760px) / 2)); }
+body.ias-col-panel-only #ias-subnav { padding-left: max(16px, calc((100% - 760px) / 2)); padding-right: max(16px, calc((100% - 760px) / 2)); }
+body.ias-col-panel-only #ias-subnav .ias-col-close--panel { right: max(48px, calc((100% - 760px) / 2 + 38px)); }
+body.ias-col-panel-only #ias-subnav .ias-hc-ctx--subnav { right: max(10px, calc((100% - 760px) / 2)); }
+/* columns appear with a short fade */
+@keyframes ias-col-in { from { opacity: 0; } to { opacity: 1; } }
+#ias-preview-pane:not([hidden]),
+body:not(.ias-col-stage-off) a-scene { animation: ias-col-in 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  #ias-preview-pane:not([hidden]),
+  body:not(.ias-col-stage-off) a-scene { animation: none; }
+}
+/* bottom-sheet layout (tablets portrait / narrow windows): no stage row */
+@media (max-width: 1024px) and (orientation: portrait), (max-width: 860px) {
+  body.ias-col-stage-off {
+    grid-template-rows: auto 0 auto minmax(0, 1fr) auto;
+  }
+  body.ias-col-stage-off .panel { max-height: none; }
+  body.ias-col-stage-off #ias-preview-pane:not(.is-reader) { left: 0 !important; }
+  body.ias-col-stage-off.ias-preview-open #ias-subnav,
+  body.ias-col-stage-off.ias-preview-open .panel { margin-right: var(--ias-preview-w, 0px); }
+  body.ias-col-stage-off.ias-preview-open #ias-preview-pane:not(.is-reader) {
+    left: auto !important;
+    width: var(--ias-preview-w, 45vw) !important;
+  }
+  body.ias-col-stage-off.ias-no-panel #ias-preview-pane:not(.is-reader) {
+    left: 0 !important;
+    width: auto !important;
+  }
+  #ias-subnav .ias-col-close--panel { top: 14px; }
+}
+/* narrow windows: room for the View switch without pushing Help off the bar
+   (the stage progress dots are also in each stage button's label) */
+@media (max-width: 900px) {
+  #ias-view-switch { padding: 2px; gap: 0; }
+  #ias-view-switch .ias-view-btn { padding: 0 6px; }
+  #ias-stage-nav .ias-stage-status { display: none; }
+}
+
+/* ── Lists (labels, hotspots, videos, audio, camera paths, captions, Open…):
+   "+ Add …" on top, one "No … yet" line beside it when empty, and each row
+   with its own small Edit / Delete buttons (index.html iasListRow). ───────── */
+#save-load-panel { display: none !important; } /* legacy: lives in the Project menu now */
+.ias-list-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 4px 0 8px; }
+.panel .ias-list-head > .ias-list-add,
+.panel .ias-list-add { width: auto; flex: 0 0 auto; margin: 0; padding: 8px 14px; }
+.panel .ias-list-add { background: var(--accent-hover) !important; color: #fff !important; }
+.panel .ias-list-add:hover { background: #9e2e19 !important; }
+.ias-list-empty { font-size: 13px; color: var(--text-muted); }
+.ias-list-empty[hidden] { display: none; }
+.ias-list:empty { display: none; }
+.project-list-item.ias-li { display: flex; align-items: center; gap: 2px; padding: 0 6px 0 0; margin: 6px 0; border-width: 1px; }
+.project-list-item.ias-li:hover { transform: none; }
+.panel .ias-li-main,
+.ias-li-main {
+  flex: 1 1 auto; min-width: 0; width: auto; margin: 0; padding: 9px 12px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  background: transparent; color: var(--text); border: 0; border-radius: 7px 0 0 7px;
+  font: inherit; text-align: left; cursor: pointer; box-shadow: none; transform: none;
+}
+.panel .ias-li-main:hover { background: transparent; box-shadow: none; transform: none; }
+.ias-li-main .project-name { margin: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ias-li-acts { display: inline-flex; flex: 0 0 auto; gap: 2px; }
+.panel .ias-row-act,
+.ias-row-act {
+  width: 32px; height: 32px; min-width: 32px; padding: 0; margin: 0;
+  display: inline-grid; place-items: center;
+  background: transparent; color: var(--text-muted); border: 0; border-radius: var(--radius-sm, 4px);
+  box-shadow: none; transform: none; cursor: pointer;
+}
+.panel .ias-row-act:hover,
+.ias-row-act:hover { background: var(--paper-2); color: var(--ink); box-shadow: none; transform: none; }
+.panel .ias-row-act.ias-row-del:hover,
+.ias-row-act.ias-row-del:hover { background: var(--danger-soft); color: var(--danger); }
+.ias-li-rename {
+  flex: 1 1 auto; min-width: 0; height: 32px; margin: 5px 4px 5px 8px; padding: 0 8px;
+  border: 1px solid var(--accent-2, #2e8c99); border-radius: var(--radius-sm, 4px);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 14px;
+}
+/* 3D captions: the per-slide Delete is the same small icon button */
+.panel .text-input-row .delete-slide-button.ias-row-act {
+  position: absolute; top: 8px; right: 8px; left: auto !important;
+  width: 32px !important; min-width: 0 !important; height: 32px !important; padding: 0 !important; margin: 0 !important;
+  background: transparent !important; color: var(--text-muted) !important; border: 0 !important;
+}
+.panel .text-input-row .delete-slide-button.ias-row-act:hover {
+  background: var(--danger-soft) !important; color: var(--danger) !important;
+}
+.text-input-row:has(> .delete-slide-button.ias-row-act) { position: relative; }
+/* Camera › Saved paths: the old dropdown stays for code, the list is what people use */
+.ias-paths-select-legacy { display: none !important; }
+
+/* Section list: a text section without a heading shows its first words */
+.ias-sec-firstwords { font-style: italic; font-weight: 400; color: var(--text-2); }
+
+/* Scene › 3D & pictures › On stage (ias-onstage in ias-scene-editor.js) */
+.ias-onstage-count { font-weight: 400; color: var(--text-muted); font-size: 0.8em; }
+.ias-onstage-list { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow: auto; }
+#scene-elements-panel .ias-onstage-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; margin: 0; padding: 7px 10px; text-align: left;
+  border: 1px solid transparent; border-radius: var(--radius-sm, 4px);
+  background: transparent; color: var(--ink); font: 500 13px/1.3 var(--font-ui, system-ui, sans-serif); cursor: pointer;
+}
+#scene-elements-panel .ias-onstage-row:hover { background: var(--paper-2); border-color: var(--rule); }
+#scene-elements-panel .ias-onstage-row:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+.ias-onstage-n { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+/* Edit 3D section › Narration: the select and the "Generate" button were browser
+   defaults (grey bevelled button, narrow select); match the other dialog fields */
+#ias-narration-select { width: 100%; }
+#\33 d-section-modal .ias-narr-gen {
+  width: auto;
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--rule-strong, #c3b9a7);
+  border-radius: var(--radius-sm, 4px);
+  background: transparent;
+  color: var(--text-2, #3d3830);
+  font: 600 13px/1.2 var(--font-ui, system-ui, sans-serif);
+  cursor: pointer;
+}
+#\33 d-section-modal .ias-narr-gen:hover { background: var(--paper-2); color: var(--ink); }
+#\33 d-section-modal .ias-narr-gen:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+#\33 d-section-modal .ias-narr-gen:disabled { opacity: 0.6; cursor: default; }
+
+/* Blank › Version (3D scene / 2D), the same picker as a template (ias-start.js showBlankKind) */
+.ias-onb-choices.ias-onb-blank { display: block; }
+.ias-onb-blank-box { max-width: 560px; }
+.ias-onb-blank-box .ias-tpl-detail-title { margin: 8px 0 4px; }
+.ias-onb-blank-box .ias-tpl-desc { margin: 0; }
+.ias-onb-blank-box .ias-tpl-use { margin-top: 14px; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   NEW DESIGN 2026-11 · Package A
+   1 Dark tokens + Appearance (Auto / Light / Dark)   2 Shared buttons .ias-btn*
+   3 "More options" (details.ias-more)                4 One panel per step
+   5 Words & pictures (2D) article: no 3D stage       6 One set of view toggles
+   7 Step pills: one current                          8 Saving off (static copy)
+   9 Phone: one top-bar row                           10 Dark fixes for older rules
+   Package B uses only: .ias-btn .ias-btn--primary|secondary|quiet|danger
+   .ias-btn--small, details.ias-more > summary + .ias-more-body, the tokens.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Dark tokens. Auto follows the computer; [data-theme] on <html> forces one.
+   The article preview keeps the article's own colours (it is what readers see). ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #ece6da;
+    --paper: #17161a;
+    --paper-2: #222126;
+    --paper-3: #2c2a30;
+    --surface: #1e1d22;
+    --rule: #37353c;
+    --rule-strong: #4b4851;
+    --text: #ece6da;
+    --text-2: #d2cabd;
+    --text-muted: #aaa295;
+    --text-faint: #8f887c;
+    --accent: #d6452f;
+    --accent-hover: #e45f46;
+    --accent-soft: #46231d;
+    --accent-glow: rgba(228, 95, 70, 0.35);
+    --accent-2: #4fb0bd;
+    --accent-2-ink: #79c9d3;
+    --focus: #5cc0cc;
+    --focus-ring: rgba(92, 192, 204, 0.32);
+    --ochre: #d9ad48;
+    --ok: #4f9963;
+    --ok-ink: #a9d8b5;
+    --ok-soft: #1f3326;
+    --danger: #ef6b5e;
+    --danger-ink: #f5bcb4;
+    --danger-soft: #45201c;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-2: 0 6px 20px rgba(0, 0, 0, 0.55);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ece6da;
+  --paper: #17161a;
+  --paper-2: #222126;
+  --paper-3: #2c2a30;
+  --surface: #1e1d22;
+  --rule: #37353c;
+  --rule-strong: #4b4851;
+  --text: #ece6da;
+  --text-2: #d2cabd;
+  --text-muted: #aaa295;
+  --text-faint: #8f887c;
+  --accent: #d6452f;
+  --accent-hover: #e45f46;
+  --accent-soft: #46231d;
+  --accent-glow: rgba(228, 95, 70, 0.35);
+  --accent-2: #4fb0bd;
+  --accent-2-ink: #79c9d3;
+  --focus: #5cc0cc;
+  --focus-ring: rgba(92, 192, 204, 0.32);
+  --ochre: #d9ad48;
+  --ok: #4f9963;
+  --ok-ink: #a9d8b5;
+  --ok-soft: #1f3326;
+  --danger: #ef6b5e;
+  --danger-ink: #f5bcb4;
+  --danger-soft: #45201c;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+:root[data-theme="light"] { color-scheme: light; }
+/* text that was too faint on paper (#8a8172 ≈ 3.3:1): small text uses --text-muted */
+.ias-pv-auto, .ias-subnav-title, .ias-tpl-status { color: var(--text-muted); }
+
+/* ── 2. Shared buttons (one look for every panel and dialog).
+   Primary = filled accent, one per view · Secondary = outline · Quiet = text only ·
+   Danger = red outline. 36 px, 44 px on touch screens. ── */
+.ias-btn,
+.panel .ias-btn,
+.modal-dialog .ias-btn,
+#ias-subnav .ias-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: 600 13.5px/1.2 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transform: none;
+  transition: background var(--motion), border-color var(--motion), color var(--motion);
+}
+.ias-btn:hover,
+.panel .ias-btn:hover,
+.modal-dialog .ias-btn:hover { background: var(--paper-2); border-color: var(--ink); color: var(--ink); box-shadow: none; transform: none; }
+.ias-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ias-btn--primary,
+.panel .ias-btn--primary,
+.modal-dialog .ias-btn--primary,
+#ias-subnav .ias-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ias-btn--primary:hover,
+.panel .ias-btn--primary:hover,
+.modal-dialog .ias-btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.ias-btn--quiet,
+.panel .ias-btn--quiet,
+.modal-dialog .ias-btn--quiet { border-color: transparent; color: var(--text-2); }
+.ias-btn--quiet:hover,
+.panel .ias-btn--quiet:hover,
+.modal-dialog .ias-btn--quiet:hover { border-color: transparent; background: var(--paper-2); }
+.ias-btn--danger,
+.panel .ias-btn--danger,
+.modal-dialog .ias-btn--danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, transparent); }
+.ias-btn--danger:hover,
+.panel .ias-btn--danger:hover,
+.modal-dialog .ias-btn--danger:hover { background: var(--danger-soft); border-color: var(--danger); color: var(--danger-ink); }
+.ias-btn--danger.ias-btn--primary { background: var(--danger); border-color: var(--danger); color: #fff; }
+.ias-btn--small,
+.panel .ias-btn--small { min-height: 30px; padding: 0 10px; font-size: 12.5px; }
+.ias-btn--block,
+.panel .ias-btn--block { display: flex; width: 100%; }
+.ias-btn[disabled],
+.ias-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+@media (pointer: coarse) {
+  .ias-btn, .panel .ias-btn, .modal-dialog .ias-btn { min-height: 44px; }
+  .ias-btn--small, .panel .ias-btn--small { min-height: 40px; }
+}
+
+/* ── 3. "More options": one pattern everywhere, 44 px tall summary ── */
+details.ias-more > summary { min-height: 44px; }
+details.ias-more .ias-more-link { margin: 4px 6px 4px 0; }
+
+/* ── 4. One panel per step. The Story stage serves Title, Write and Visuals; the
+   body.ias-step-* class (ias-core.js) shows only the step's part. Nothing is removed. ── */
+body.ias-step-title #article-structure-panel > .content-block,
+body.ias-step-title #article-structure-panel > details.ias-more,
+body.ias-step-title #article-structure-panel > h3,
+body.ias-step-write #article-structure-panel > #ias-fa-tc,
+body.ias-step-visuals #article-structure-panel > #ias-fa-tc,
+body.ias-step-visuals #article-structure-panel > details.ias-more:not(.ias-visuals-more),
+body.ias-step-write #article-structure-panel > h3,
+body.ias-step-visuals #article-structure-panel > h3 { display: none !important; }
+#ias-visuals-step { display: none; }
+/* the Story hint (Package B) speaks about the whole article; Title and Visuals have their own lead */
+body.ias-step-title #ias-subnav .ias-guide-hint,
+body.ias-step-visuals #ias-subnav .ias-guide-hint { display: none !important; }
+/* View switch: pressed = a light tint, so it never looks like the current step */
+#ias-view-switch .ias-view-btn[aria-pressed="true"],
+#ias-view-switch .ias-view-btn[aria-pressed="true"]:hover { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+body.ias-step-visuals #ias-visuals-step { display: block; margin: 0 0 14px; }
+#ias-visuals-step h4 { margin: 2px 0 4px; font: 600 15px/1.3 var(--font-serif); color: var(--ink); text-transform: none; letter-spacing: 0; }
+.ias-step-lead { margin: 0 0 10px; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+.ias-visuals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.panel .ias-visual-card,
+.ias-visual-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 100%; min-height: 64px; margin: 0; padding: 9px 10px;
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); text-align: left;
+  font: 500 12px/1.35 var(--font-ui); letter-spacing: 0; text-transform: none;
+  box-shadow: none; transform: none; cursor: pointer;
+}
+.panel .ias-visual-card:hover,
+.ias-visual-card:hover { background: var(--paper-2); border-color: var(--ink); box-shadow: none; transform: none; }
+.ias-visual-card b { font: 650 13.5px/1.25 var(--font-ui); }
+.ias-visual-card span { color: var(--text-muted); }
+.ias-step-foot { display: flex; justify-content: flex-end; gap: 8px; margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid var(--rule); }
+body:not(.ias-step-title):not(.ias-step-write):not(.ias-step-visuals) #article-structure-panel > .ias-step-foot { display: none; }
+.ias-check-panel .ias-check-host { margin-top: 4px; }
+/* Check panel lives in the side panel now (not a modal) */
+.ias-check-panel > h3 { margin-top: 0; }
+
+/* ── 5. Words & pictures (2D) article: no 3D stage, Scene tab or timeline while editing.
+   The 3D article keeps all of them. ── */
+body.ias-article-2d #ias-timeline-dock,
+body.ias-article-2d #ias-stage-head,
+body.ias-article-2d .controls-container,
+body.ias-article-2d #ias-view-stage,
+body.ias-article-2d #ias-stage-overlay,
+body.ias-article-2d #ias-tab-scroll-panel,
+body.ias-article-2d #ias-stage-nav button.ias-step-sub { display: none !important; }
+/* empty preview in a 2D article: paper, not the dark 3D stage */
+body.ias-article-2d #ias-preview-pane .ias-pv-viewport { background: var(--paper-2); }
+
+/* ── 6. One set of view toggles: the top bar's Panel / Preview switch.
+   The per-column close buttons stay in the page (Alt+1 / Alt+3 still work) but are not shown twice. ── */
+#ias-subnav .ias-col-close--panel,
+#ias-preview-pane button.ias-pv-close.ias-col-close { display: none !important; }
+/* the mono "No sections yet" line over the preview: read by screen readers only */
+#ias-preview-pane .ias-pv-status {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important;
+  margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* ── 7. Step pills: only the current step is filled; hover is a light tint; keyboard focus a ring ── */
+#ias-stage-nav button:not([aria-current="step"]) { background: transparent; color: var(--text-2); }
+#ias-stage-nav button:not([aria-current="step"]):hover { background: var(--paper-3); color: var(--ink); }
+#ias-stage-nav button[aria-current="step"],
+#ias-stage-nav button[aria-current="step"]:hover { background: var(--ink); color: var(--paper); }
+#ias-stage-nav button:focus:not(:focus-visible) { box-shadow: none; }
+
+/* ── 8. Saving off (a static copy without the studio server): Save is grey and explains why ── */
+html.ias-server-off #save-scene-btn,
+html.ias-server-off #load-scene-btn { opacity: 0.55; }
+
+/* ── 9. Phone (< 700 px): ONE top-bar row: name, view switch, undo/redo, ⋯ More.
+   Ask, Help and Invite sit in the More menu with their labels; the steps scroll below.
+   Publish: in the More menu (J2-6) and the Publish step's own "Publish…" button. ── */
+.ias-topbar-more { display: none; }
+@media (max-width: 699px) {
+  #ias-topbar { flex-wrap: wrap; gap: 6px; padding: 6px 8px; row-gap: 6px; }
+  #ias-topbar > #ias-brand { display: none; }
+  #ias-topbar > #ias-project { order: 1; flex: 1 1 0; min-width: 0; }
+  #ias-topbar #ias-project-btn { max-width: 100%; }
+  #ias-topbar > #ias-view-switch { order: 2; flex: none; }
+  #ias-topbar #ias-topbar-status { order: 3; flex: none; gap: 0; min-width: 0; overflow: visible; container-type: normal; }
+  #ias-topbar #ias-topbar-status .ias-sbtn { width: 36px; padding: 0; }
+  #ias-topbar #ias-topbar-status .ias-perf-chip { display: none; }
+  /* save status as one symbol (the words stay for screen readers and in the tooltip) */
+  #ias-topbar #ias-topbar-status .ias-save-status { font-size: 0; line-height: 1; min-width: 16px; text-align: center; }
+  #ias-topbar #ias-topbar-status .ias-save-status::before { font-size: 14px; font-weight: 700; }
+  #ias-topbar #ias-topbar-status .ias-save-status--saved::before { content: "✓"; }
+  #ias-topbar #ias-topbar-status .ias-save-status--dirty::before { content: "●"; font-size: 11px; }
+  #ias-topbar #ias-topbar-status .ias-save-status--saving::before { content: "…"; }
+  #ias-topbar #ias-topbar-status .ias-save-status--error::before { content: "!"; }
+  #ias-topbar #ias-topbar-status .ias-save-status--recovered::before { content: "↺"; }
+  #ias-topbar > .ias-topbar-more {
+    order: 4; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    width: 44px; height: 40px; padding: 0; border: 1px solid var(--rule); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+  }
+  .ias-topbar-more svg { fill: currentColor; }
+  .ias-topbar-more-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ias-topbar-more[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+  #ias-topbar #ias-topbar-actions { display: none; }
+  #ias-topbar.ias-topbar-more-open #ias-topbar-actions {
+    display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+    position: absolute; top: calc(100% - 4px); right: 8px; z-index: 1200; min-width: 220px;
+    padding: 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
+    box-shadow: var(--shadow-2);
+  }
+  #ias-topbar.ias-topbar-more-open #ias-topbar-actions > * { width: 100%; }
+  #ias-topbar.ias-topbar-more-open #ias-topbar-actions .iasc-bar { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+  #ias-topbar.ias-topbar-more-open #ias-topbar-actions button { width: 100%; height: 44px; justify-content: flex-start; padding: 0 12px; }
+  #ias-topbar.ias-topbar-more-open #ias-topbar-actions .ias-hc-launch-label { display: inline !important; }
+  /* J2-6: Publish is in the More menu too (last, red), besides the Publish step's own Publish… */
+  #ias-topbar.ias-topbar-more-open #ias-topbar-actions button.ias-guide-publish { justify-content: center; }
+  /* steps: one scrollable row under the bar */
+  #ias-topbar > #ias-stage-nav { order: 5; flex: 1 1 100%; margin: 0; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  #ias-topbar > #ias-stage-nav::-webkit-scrollbar { display: none; }
+  #ias-topbar > #ias-stage-nav button { flex: 1 0 auto; min-height: 40px; }
+  #ias-small-screen-notice:not([hidden]) { order: 6; }
+}
+
+/* ── 10. Dark: older rules with fixed colours ── */
+#ias-brand svg path[stroke="#1B1A17"] { stroke: var(--ink); }
+.panel button:hover { background: color-mix(in srgb, var(--ink) 85%, var(--paper)); }
+.panel button.ias-btn:hover { background: var(--paper-2); }
+.panel button.ias-btn--primary:hover { background: var(--accent-hover); }
+.panel button.ias-visual-card:hover { background: var(--paper-2); }
+
+/* section list: the kind chip in sentence case ("Chart", not "INTERACTIVE: CHART STEPS") */
+.ias-sec-type { text-transform: none; letter-spacing: 0; font-family: var(--font-ui); font-size: 11.5px; }
+#sections-list .project-date:empty { display: none; }
+/* Check step: its three tabs fit one row at 1280 px (they wrapped to two) */
+body.ias-step-check #ias-subnav .ias-segmented { flex-wrap: nowrap; }
+body.ias-step-check #ias-subnav .ias-segmented button { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: 12px; white-space: nowrap; }
+
+/* 3D steps: the panel's own "Next: Camera / Check →" leads forward; the Story hint's "Next: Write" (Package B) would go back */
+body.ias-step-scene #ias-subnav .ias-guide-next,
+body.ias-step-camera #ias-subnav .ias-guide-next { display: none !important; }
+/* toasts wait while the start dialog is open (ias-toast.js holds them, their time starts when shown) */
+.ias-toast-region.ias-toast-region--held { visibility: hidden; }
+
+/* Final QA: the 7 steps of a 3D article fit a 375 px phone without the last one ("Publish") cut off */
+@media (max-width: 400px) {
+  #ias-topbar > #ias-stage-nav button { padding: 0 6px; }
+}
+
+/* Final fix round: on the Write step the boxes above the section list keep one height while the
+   reporter works (the hint's text, its buttons and "Fix placeholders one by one" come and go), so
+   "+ Add section" and the section buttons never move under the mouse */
+body.ias-step-write #ias-subnav .ias-guide-hint:not([hidden]) { min-height: 77px; align-content: flex-start; }
+body.ias-step-write #ias-subnav #ias-fa.is-collapsed:not([hidden]) { min-height: 89px; }
+@media (max-width: 720px) {
+  body.ias-step-write #ias-subnav .ias-guide-hint:not([hidden]) { min-height: 95px; }
+}
+/* 3D: a new camera stop's empty card on the stage says what goes there (it was an empty white square) */
+.text-overlay:has(> p:only-child > br:only-child)::before {
+  content: "Text for this camera stop: click here or type in the Camera stops list";
+  display: block;
+  font-style: italic;
+  opacity: 0.6;
+}
+.text-overlay.ias-sl-editing:has(> p:only-child > br:only-child)::before { content: "Type the text for this camera stop"; }
+
+/* J1-10: multi-line boxes in dialogs (the pull quote's "Quote" box) get the same inner space as the one-line fields */
+.modal-dialog textarea { padding: 10px 12px; box-sizing: border-box; }
+/* J1-10 / J2-11: a long Check tab label ("Layout on phones (6)") wraps inside its own tab instead of running into the next */
+body.ias-step-check #ias-subnav .ias-segmented button { white-space: normal; line-height: 1.15; height: auto; min-height: 36px; overflow-wrap: anywhere; text-align: center; }
+
+/* ── D1 (journalist panel): Text size Normal / Large / Extra large for the STUDIO (Project menu,
+   ias-start.js sets html[data-ias-text]). The panel, its tabs, the top bar, the preview's tool bar
+   and the edit windows scale as a whole (CSS zoom: every px size in them grows, nothing reflows
+   into a different design). The article in the preview and the 3D stage keep their own size.
+   Pop-ups that the scripts place by pixel (Ask, Help, picture pop-ups) are not zoomed; their text
+   is set bigger instead. ── */
+html[data-ias-text="large"] { --ias-ui-zoom: 1.15; --ias-bar-zoom: 1.08; --ias-ui-font: 15px; }
+html[data-ias-text="xl"] { --ias-ui-zoom: 1.3; --ias-bar-zoom: 1.15; --ias-ui-font: 16.5px; }
+html[data-ias-text] #ias-subnav,
+html[data-ias-text] #main-scene > .panel,
+html[data-ias-text] .ias-pv-bar,
+html[data-ias-text] .ias-pv-status,
+html[data-ias-text] .modal-overlay > .modal-dialog,
+html[data-ias-text] .iap-ov > .iap-dlg,
+html[data-ias-text] .ias-onb-backdrop > .ias-onb-start { zoom: var(--ias-ui-zoom); }
+html[data-ias-text] #ias-topbar { zoom: var(--ias-bar-zoom); }
+/* QA 2026-11-28: a 3D article's bar (7 steps + Panel / 3D stage / Preview) has no room to grow below
+   1400 px: zoomed, it pushed Help past the right edge at 1280 px. The panel and dialogs still grow. */
+@media (max-width: 1399px) { html[data-ias-text] #ias-topbar { zoom: 1; } }
+/* a zoomed window's own size limits are in its zoomed pixels: keep it inside the screen */
+/* (":is(…, #ias-x)" lifts the rule over the dialogs' own "#id .modal-dialog" sizes; viewport units are
+   zoomed too, so they are divided by the zoom) */
+html[data-ias-text] :is(.modal-overlay, #ias-x) > .modal-dialog,
+html[data-ias-text] :is(.iap-ov, #ias-x) > .iap-dlg,
+html[data-ias-text] :is(.ias-onb-backdrop, #ias-x) > .ias-onb-start { max-height: calc((100dvh - 24px) / var(--ias-ui-zoom)) !important; }
+html[data-ias-text] .ias-toast { font-size: var(--ias-ui-font); }
+html[data-ias-text] .ias-as { font-size: var(--ias-ui-font); }
+/* a phone: the top bar stays one row (the panel and dialogs still grow) */
+@media (max-width: 699px) {
+  html[data-ias-text] #ias-topbar,
+  html[data-ias-text] .ias-pv-bar,
+  html[data-ias-text] .ias-pv-status { zoom: 1; }
+}
+
+/* ── E1 (journalist panel): on a phone the View switch says "Edit" / "Preview" in words (the icons alone
+   hid the preview). ias-core.js adds the short word; the long name and the icon stay for wider screens. ── */
+#ias-view-switch .ias-view-short { display: none; }
+@media (max-width: 699px) {
+  #ias-topbar #ias-view-switch .ias-view-btn svg,
+  #ias-topbar #ias-view-switch .ias-view-name { display: none; }
+  #ias-topbar #ias-view-switch .ias-view-short { display: inline; }
+  #ias-topbar #ias-view-switch .ias-view-btn { padding: 0 9px; height: 34px; font-size: 13.5px; }
+  #ias-topbar #ias-view-switch .ias-view-btn.is-behind[aria-pressed="true"] { background: transparent; color: var(--text-2); box-shadow: none; }
+}
+
+/* ── E3 (journalist panel): on a phone, pop-overs that the scripts place next to what was clicked
+   (the picture pop-up, the picture library, + Add section, the 3D timeline menu, the speed note)
+   become full-width sheets at the bottom of the screen, so nothing spills past the edge. ── */
+@media (max-width: 600px) {
+  .ias-pt:not([hidden]),
+  .ias-addm,
+  .ias-tl-menu,
+  .ias-perf-pop {
+    position: fixed !important;
+    left: 8px !important;
+    right: 8px !important;
+    top: auto !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: min(72dvh, calc(100dvh - 72px)) !important;
+    overflow: auto !important;
+    transform: none !important;
+    border-radius: 14px !important;
+  }
+  /* the Project menu: as wide as the screen allows */
+  #ias-project-menu { min-width: 0; width: min(320px, calc(100vw - 16px)); max-height: calc(100dvh - 80px); overflow: auto; }
+}
+
+/* Dark mode: the "No sections yet" box (ias-start.js) had a light wash with light text */
+html[data-theme="dark"] .panel .ias-empty { background: var(--surface, #1e1d22); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .panel .ias-empty { background: var(--surface, #1e1d22); }
+}

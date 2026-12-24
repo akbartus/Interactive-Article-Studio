@@ -1,0 +1,31 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# AI models (see README: "Voice-over" and "AI writing")
+models/
+public/ai/models
+
+# fetched by scripts/get-ai-runtime.mjs (npm install)
+public/ai/vendor/transformers.web.min.js
+public/ai/vendor/*.part
+
+# data written while the studio runs
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+public/uploads/
+public/audio/
+public/published/
+public/published-analytics/
+published/
+published-analytics/
+
+# secrets: never commit
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hardened-runtime entitlements for Interactive Article Studio (Developer ID,
+  outside the Mac App Store). Used for the main app and, via
+  entitlementsInherit, for the Electron helper processes.
+-->
+<plist version="1.0">
+<dict>
+  <!-- V8 / WebAssembly JIT (Electron, kokoro phonemizer WASM, WebGPU shaders) -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+  <!-- Native addons (onnxruntime-node, sharp/libvips) load their own dylibs -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+  <!-- WebSplat camera-capture pages (getUserMedia, video only) -->
+  <key>com.apple.security.device.camera</key>
+  <true/>
+  <!-- Only enforced under App Sandbox (Mac App Store); harmless otherwise.
+       The app runs a local HTTP server on 127.0.0.1 and loads CDN scripts. -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <key>com.apple.security.network.server</key>
+  <true/>
+</dict>
+</plist>

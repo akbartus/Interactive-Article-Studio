@@ -1,0 +1,145 @@
+/* Simplify pass 2026-12: area 1. Loaded after ias-studio.css. */
+
+/* ── A1. One "View" button; Panel / 3D stage / Preview are its checkable menu (ias-core.js
+   ias-columns buildViewMenu). A phone (< 700 px) keeps the old in-bar Edit / Preview switch. ── */
+.ias-view-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 34px;
+  padding: 0 10px 0 9px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+  color: var(--ink);
+  font: 600 13px/1 var(--font-ui, system-ui, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ias-view-menu-btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ias-view-menu-btn .ias-view-caret { width: 12px; height: 12px; stroke: none; opacity: 0.7; }
+.ias-view-menu-btn:hover,
+.ias-view-menu-btn[aria-expanded="true"] { background: var(--paper-3); border-color: var(--rule-strong); }
+.ias-view-menu-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.ias-view-key { display: none; }
+
+@media (min-width: 700px) {
+  #ias-topbar > #ias-view-switch {
+    position: absolute;
+    top: calc(100% - 4px);
+    z-index: 1005;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    min-width: 210px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-2);
+  }
+  #ias-topbar.ias-view-open > #ias-view-switch { display: flex; }
+  #ias-topbar > #ias-view-switch .ias-view-label { display: none; }
+  #ias-topbar #ias-view-switch .ias-view-btn,
+  #ias-topbar #ias-view-switch .ias-view-btn:hover,
+  #ias-topbar #ias-view-switch .ias-view-btn[aria-checked] {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    height: 36px;
+    padding: 0 10px 0 32px;
+    position: relative;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    box-shadow: none;
+    font: 500 13.5px/1 var(--font-ui, system-ui, sans-serif);
+    text-align: left;
+  }
+  #ias-topbar #ias-view-switch .ias-view-btn:hover,
+  #ias-topbar #ias-view-switch .ias-view-btn:focus-visible { background: var(--paper-2); outline: none; box-shadow: inset 0 0 0 2px var(--accent-2); }
+  #ias-topbar #ias-view-switch .ias-view-btn:hover { box-shadow: none; }
+  #ias-topbar #ias-view-switch .ias-view-btn svg { display: block; width: 17px; height: 17px; }
+  #ias-topbar #ias-view-switch .ias-view-name { display: inline; flex: 1 1 auto; }
+  #ias-topbar #ias-view-switch .ias-view-short { display: none; }
+  #ias-topbar #ias-view-switch .ias-view-key { display: inline; font: 500 11px/1 var(--font-mono); color: var(--text-muted); }
+  /* the check mark of a showing column */
+  #ias-topbar #ias-view-switch .ias-view-btn[aria-checked="true"]::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    width: 9px;
+    height: 5px;
+    margin-top: -4px;
+    border-left: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: rotate(-45deg);
+  }
+  #ias-topbar #ias-view-switch .ias-view-btn[aria-disabled="true"] { opacity: 0.6; }
+}
+@media (max-width: 699px) {
+  .ias-view-menu-btn { display: none !important; }
+}
+
+/* ── A2. The camera timeline belongs to the 3D stage: hidden with it ── */
+body.ias-simple-tl-off #ias-timeline-dock { display: none !important; }
+body.ias-simple-tl-off { --ias-tl-h: 0px; }
+
+/* ── A3. 3D steps: Scene and Camera are small sub-pills joined to Visuals ── */
+#ias-stage-nav button.ias-step-sub {
+  align-self: center;
+  height: 28px;
+  gap: 5px;
+  padding: 0 9px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 0;
+}
+#ias-stage-nav button.ias-step-sub:not([aria-current="step"]) { background: var(--paper-3); }
+#ias-stage-nav button.ias-step-sub:not([aria-current="step"]):hover { background: color-mix(in srgb, var(--paper-3) 70%, var(--ink) 12%); }
+#ias-stage-nav button[data-step="visuals"] + button.ias-step-sub { margin-left: -2px; border-radius: var(--radius-pill) 0 0 var(--radius-pill); padding-left: 10px; }
+#ias-stage-nav button.ias-step-sub + button.ias-step-sub { margin-left: -2px; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; padding-right: 11px; }
+#ias-stage-nav button.ias-step-sub[aria-current="step"] { border-radius: var(--radius-pill); }
+#ias-stage-nav button.ias-step-sub .ias-stage-num { display: none; }
+#ias-stage-nav button.ias-step-sub .ias-stage-status { width: 12px; height: 12px; font-size: 8px; }
+#ias-stage-nav button.ias-step-sub .ias-stage-status[data-state="done"]::after { width: 5px; height: 3px; }
+#ias-stage-nav button.ias-step-sub .ias-stage-status[data-state="partial"]::after { width: 4px; height: 4px; }
+
+/* ── A4. The project name stays readable (about 16 characters) ── */
+@media (min-width: 700px) {
+  #ias-topbar > #ias-project { flex: 0 0 auto; min-width: 0; }
+  #ias-topbar .ias-proj-name { max-width: 156px; }
+  #ias-topbar.ias-topbar-tight .ias-proj-name { max-width: 136px; }
+  #ias-topbar.ias-topbar-tight #ias-project-btn { padding: 0 8px 0 10px; gap: 6px; }
+}
+
+/* ── A5. A narrow bar (ias-core.js adds .ias-topbar-tight when it would overflow):
+   Invite, Ask and Help show their icon only (names in the tooltip and aria-label) ── */
+#ias-topbar.ias-topbar-tight { gap: 6px; padding: 0 10px; }
+#ias-topbar.ias-topbar-tight #ias-topbar-actions { gap: 4px; }
+#ias-topbar.ias-topbar-tight #ias-topbar-actions .ias-hc-launch-label { display: none; }
+#ias-topbar.ias-topbar-tight #ias-topbar-actions .ias-hc-launch { width: 34px; padding: 0; justify-content: center; }
+#ias-topbar.ias-topbar-tight #ias-topbar-actions .iasc-btn--share {
+  width: 34px;
+  padding: 0;
+  font-size: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#ias-topbar.ias-topbar-tight #ias-topbar-actions .iasc-btn--share::after {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.6'/%3E%3Cpath d='M2.8 19.5c.8-3.4 3.3-5.3 6.2-5.3s5.4 1.9 6.2 5.3M18.5 8v6M15.5 11h6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.6'/%3E%3Cpath d='M2.8 19.5c.8-3.4 3.3-5.3 6.2-5.3s5.4 1.9 6.2 5.3M18.5 8v6M15.5 11h6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#ias-topbar.ias-topbar-tight #ias-stage-nav button:not(.ias-step-sub) { padding: 0 8px; gap: 5px; }
+#ias-topbar.ias-topbar-tight #ias-stage-nav { margin-left: 0; }
+#ias-topbar.ias-topbar-tight .ias-view-menu-btn { padding: 0 8px; gap: 4px; }
+#ias-topbar.ias-topbar-tight #ias-topbar-actions .ias-guide-publish { padding: 0 12px; }

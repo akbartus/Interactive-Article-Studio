@@ -1,0 +1,2916 @@
+[
+ {
+  "id": "shop-corner",
+  "file": "assets/library/city/shop-corner.glb",
+  "category": "city",
+  "title": "Corner shop building",
+  "source": "Kenney — City Kit (Commercial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-commercial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 120084,
+  "sizeMeters": [
+   5.302,
+   7.758,
+   5.64
+  ],
+  "up": "y",
+  "notes": "City Kit scale: 1 road tile = 6 m. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "shop-row",
+  "file": "assets/library/city/shop-row.glb",
+  "category": "city",
+  "title": "Shop building with awning",
+  "source": "Kenney — City Kit (Commercial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-commercial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 113936,
+  "sizeMeters": [
+   5.302,
+   5.358,
+   6.54
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "office-block",
+  "file": "assets/library/city/office-block.glb",
+  "category": "city",
+  "title": "Office block",
+  "source": "Kenney — City Kit (Commercial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-commercial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 138532,
+  "sizeMeters": [
+   5.302,
+   7.758,
+   6.047
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "skyscraper-a",
+  "file": "assets/library/city/skyscraper-a.glb",
+  "category": "city",
+  "title": "Skyscraper A",
+  "source": "Kenney — City Kit (Commercial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-commercial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 122480,
+  "sizeMeters": [
+   8.16,
+   17.28,
+   8.16
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "skyscraper-b",
+  "file": "assets/library/city/skyscraper-b.glb",
+  "category": "city",
+  "title": "Skyscraper B",
+  "source": "Kenney — City Kit (Commercial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-commercial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 160668,
+  "sizeMeters": [
+   7.68,
+   24.48,
+   8.327
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "cafe-parasol",
+  "file": "assets/library/city/cafe-parasol.glb",
+  "category": "city",
+  "title": "Café parasol",
+  "source": "Kenney — City Kit (Commercial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-commercial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 21468,
+  "sizeMeters": [
+   2.078,
+   2.7,
+   2.4
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "house-suburban-a",
+  "file": "assets/library/buildings/house-suburban-a.glb",
+  "category": "buildings",
+  "title": "Suburban house A",
+  "source": "Kenney — City Kit (Suburban)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-suburban",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 110528,
+  "sizeMeters": [
+   7.8,
+   5.001,
+   6.169
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "house-suburban-b",
+  "file": "assets/library/buildings/house-suburban-b.glb",
+  "category": "buildings",
+  "title": "Suburban house B",
+  "source": "Kenney — City Kit (Suburban)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-suburban",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 105520,
+  "sizeMeters": [
+   8.7,
+   4.609,
+   7.068
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "street-tree",
+  "file": "assets/library/nature/street-tree.glb",
+  "category": "nature",
+  "title": "Street tree (large)",
+  "source": "Kenney — City Kit (Suburban)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-suburban",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 17732,
+  "sizeMeters": [
+   1.263,
+   4.602,
+   1.458
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "road-straight",
+  "file": "assets/library/city/road-straight.glb",
+  "category": "city",
+  "title": "Road tile, straight",
+  "source": "Kenney — City Kit (Roads)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-roads",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 16820,
+  "sizeMeters": [
+   6.0,
+   0.12,
+   6.0
+  ],
+  "up": "y",
+  "notes": "6 x 6 m tile; tile them edge to edge. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "road-crossroad",
+  "file": "assets/library/city/road-crossroad.glb",
+  "category": "city",
+  "title": "Road tile, crossroads",
+  "source": "Kenney — City Kit (Roads)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-roads",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 21656,
+  "sizeMeters": [
+   6.0,
+   0.12,
+   6.0
+  ],
+  "up": "y",
+  "notes": "6 x 6 m tile. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "road-crossing",
+  "file": "assets/library/city/road-crossing.glb",
+  "category": "city",
+  "title": "Road tile, zebra crossing",
+  "source": "Kenney — City Kit (Roads)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-roads",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 20276,
+  "sizeMeters": [
+   6.0,
+   0.12,
+   6.0
+  ],
+  "up": "y",
+  "notes": "6 x 6 m tile. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "traffic-light",
+  "file": "assets/library/city/traffic-light.glb",
+  "category": "city",
+  "title": "Traffic light",
+  "source": "Kenney — City Kit (Roads)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-roads",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 31976,
+  "sizeMeters": [
+   0.959,
+   4.2,
+   0.734
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "street-light",
+  "file": "assets/library/city/street-light.glb",
+  "category": "city",
+  "title": "Street light",
+  "source": "Kenney — City Kit (Roads)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-roads",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 18580,
+  "sizeMeters": [
+   0.5,
+   6.0,
+   2.375
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "road-sign-stop",
+  "file": "assets/library/city/road-sign-stop.glb",
+  "category": "city",
+  "title": "Stop sign",
+  "source": "Kenney — City Kit (Roads)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-roads",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 22356,
+  "sizeMeters": [
+   0.408,
+   2.6,
+   0.727
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "construction-cone",
+  "file": "assets/library/props/construction-cone.glb",
+  "category": "props",
+  "title": "Traffic cone",
+  "source": "Kenney — City Kit (Roads)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-roads",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 18668,
+  "sizeMeters": [
+   0.56,
+   0.7,
+   0.56
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "factory-hall",
+  "file": "assets/library/buildings/factory-hall.glb",
+  "category": "buildings",
+  "title": "Factory hall",
+  "source": "Kenney — City Kit (Industrial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-industrial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 189464,
+  "sizeMeters": [
+   12.502,
+   8.82,
+   7.452
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "factory-works",
+  "file": "assets/library/buildings/factory-works.glb",
+  "category": "buildings",
+  "title": "Factory works with chimney",
+  "source": "Kenney — City Kit (Industrial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-industrial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 147064,
+  "sizeMeters": [
+   10.74,
+   11.55,
+   7.68
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "chimney-tall",
+  "file": "assets/library/buildings/chimney-tall.glb",
+  "category": "buildings",
+  "title": "Industrial chimney",
+  "source": "Kenney — City Kit (Industrial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-industrial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 33112,
+  "sizeMeters": [
+   19.059,
+   30.0,
+   19.059
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "water-tower",
+  "file": "assets/library/buildings/water-tower.glb",
+  "category": "buildings",
+  "title": "Water tower",
+  "source": "Kenney — City Kit (Industrial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-industrial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 106012,
+  "sizeMeters": [
+   7.162,
+   18.0,
+   6.991
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "shipping-container",
+  "file": "assets/library/props/shipping-container.glb",
+  "category": "props",
+  "title": "Shipping container (20 ft)",
+  "source": "Kenney — City Kit (Industrial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-industrial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 48800,
+  "sizeMeters": [
+   2.763,
+   2.581,
+   6.1
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "solar-panels",
+  "file": "assets/library/props/solar-panels.glb",
+  "category": "props",
+  "title": "Solar panel group",
+  "source": "Kenney — City Kit (Industrial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-industrial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 94036,
+  "sizeMeters": [
+   6.0,
+   1.04,
+   3.549
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "wind-turbine-kenney",
+  "file": "assets/library/props/wind-turbine-kenney.glb",
+  "category": "props",
+  "title": "Wind turbine",
+  "source": "Kenney — City Kit (Industrial)",
+  "sourceUrl": "https://kenney.nl/assets/city-kit-industrial",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 58484,
+  "sizeMeters": [
+   23.52,
+   89.998,
+   43.83
+  ],
+  "up": "y",
+  "notes": "Modern 3-blade turbine. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "modular-tower",
+  "file": "assets/library/buildings/modular-tower.glb",
+  "category": "buildings",
+  "title": "Modular apartment tower",
+  "source": "Kenney — Modular Buildings",
+  "sourceUrl": "https://kenney.nl/assets/modular-buildings",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 42952,
+  "sizeMeters": [
+   6.16,
+   14.0,
+   7.0
+  ],
+  "up": "y",
+  "notes": "Built from the Kenney Modular Buildings kit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "modular-house",
+  "file": "assets/library/buildings/modular-house.glb",
+  "category": "buildings",
+  "title": "Modular town house",
+  "source": "Kenney — Modular Buildings",
+  "sourceUrl": "https://kenney.nl/assets/modular-buildings",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 36056,
+  "sizeMeters": [
+   8.622,
+   9.0,
+   15.738
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "car-sedan",
+  "file": "assets/library/vehicles/car-sedan.glb",
+  "category": "vehicles",
+  "title": "Sedan car",
+  "source": "Kenney — Car Kit",
+  "sourceUrl": "https://kenney.nl/assets/car-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 184712,
+  "sizeMeters": [
+   2.625,
+   2.275,
+   4.462
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "car-taxi",
+  "file": "assets/library/vehicles/car-taxi.glb",
+  "category": "vehicles",
+  "title": "Taxi",
+  "source": "Kenney — Car Kit",
+  "sourceUrl": "https://kenney.nl/assets/car-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 188108,
+  "sizeMeters": [
+   2.625,
+   2.625,
+   4.812
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "car-suv",
+  "file": "assets/library/vehicles/car-suv.glb",
+  "category": "vehicles",
+  "title": "SUV",
+  "source": "Kenney — Car Kit",
+  "sourceUrl": "https://kenney.nl/assets/car-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 220044,
+  "sizeMeters": [
+   2.625,
+   2.275,
+   4.725
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "van",
+  "file": "assets/library/vehicles/van.glb",
+  "category": "vehicles",
+  "title": "Van",
+  "source": "Kenney — Car Kit",
+  "sourceUrl": "https://kenney.nl/assets/car-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 188160,
+  "sizeMeters": [
+   2.625,
+   2.362,
+   4.813
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "delivery-van",
+  "file": "assets/library/vehicles/delivery-van.glb",
+  "category": "vehicles",
+  "title": "Delivery van",
+  "source": "Kenney — Car Kit",
+  "sourceUrl": "https://kenney.nl/assets/car-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 252784,
+  "sizeMeters": [
+   2.625,
+   2.887,
+   5.687
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "truck",
+  "file": "assets/library/vehicles/truck.glb",
+  "category": "vehicles",
+  "title": "Box truck",
+  "source": "Kenney — Car Kit",
+  "sourceUrl": "https://kenney.nl/assets/car-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 188856,
+  "sizeMeters": [
+   2.625,
+   2.275,
+   5.162
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "bus",
+  "file": "assets/library/vehicles/bus.glb",
+  "category": "vehicles",
+  "title": "City bus",
+  "source": "Poly Pizza — “Bus”",
+  "sourceUrl": "https://poly.pizza/m/4CPpvEmrMoF",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 46212,
+  "sizeMeters": [
+   3.815,
+   3.72,
+   12.0
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "tram",
+  "file": "assets/library/vehicles/tram.glb",
+  "category": "vehicles",
+  "title": "Tram",
+  "source": "Poly Pizza — “Tram”",
+  "sourceUrl": "https://poly.pizza/m/ej6Z67G7M9f",
+  "author": "jeremy",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 113436,
+  "sizeMeters": [
+   6.094,
+   8.311,
+   20.0
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "bicycle",
+  "file": "assets/library/vehicles/bicycle.glb",
+  "category": "vehicles",
+  "title": "Bicycle",
+  "source": "Poly Pizza — “Bicycle”",
+  "sourceUrl": "https://poly.pizza/m/19VoUuA2pcN",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 2394308,
+  "sizeMeters": [
+   1.75,
+   1.022,
+   0.602
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "pickup-truck",
+  "file": "assets/library/vehicles/pickup-truck.glb",
+  "category": "vehicles",
+  "title": "Pickup truck",
+  "source": "Poly Pizza — “Pickup Truck”",
+  "sourceUrl": "https://poly.pizza/m/qn4grQgHm8",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 272148,
+  "sizeMeters": [
+   2.366,
+   1.891,
+   5.3
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "delivery-truck",
+  "file": "assets/library/vehicles/delivery-truck.glb",
+  "category": "vehicles",
+  "title": "Delivery truck (cab-over)",
+  "source": "Poly Pizza — “Truck”",
+  "sourceUrl": "https://poly.pizza/m/cXw6oiFtZ8",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 325964,
+  "sizeMeters": [
+   3.351,
+   3.567,
+   6.5
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "cargo-ship",
+  "file": "assets/library/vehicles/cargo-ship.glb",
+  "category": "vehicles",
+  "title": "Cargo ship",
+  "source": "Kenney — Watercraft Kit",
+  "sourceUrl": "https://kenney.nl/assets/watercraft-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 107040,
+  "sizeMeters": [
+   33.421,
+   28.84,
+   89.999
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "fishing-boat",
+  "file": "assets/library/vehicles/fishing-boat.glb",
+  "category": "vehicles",
+  "title": "Fishing boat",
+  "source": "Kenney — Watercraft Kit",
+  "sourceUrl": "https://kenney.nl/assets/watercraft-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 31956,
+  "sizeMeters": [
+   3.69,
+   5.375,
+   8.0
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "sailing-boat",
+  "file": "assets/library/vehicles/sailing-boat.glb",
+  "category": "vehicles",
+  "title": "Sailing boat",
+  "source": "Kenney — Watercraft Kit",
+  "sourceUrl": "https://kenney.nl/assets/watercraft-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 44296,
+  "sizeMeters": [
+   4.261,
+   11.314,
+   9.0
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "sail-ship",
+  "file": "assets/library/vehicles/sail-ship.glb",
+  "category": "vehicles",
+  "title": "Historic sailing ship",
+  "source": "Poly Pizza — “Sail Ship”",
+  "sourceUrl": "https://poly.pizza/m/cIzO4MBPqI",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 213124,
+  "sizeMeters": [
+   7.976,
+   18.115,
+   30.0
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "person-woman-a",
+  "file": "assets/library/people/person-woman-a.glb",
+  "category": "people",
+  "title": "Woman (casual)",
+  "source": "Kenney — Mini Characters",
+  "sourceUrl": "https://kenney.nl/assets/mini-characters",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 142740,
+  "sizeMeters": [
+   2.38,
+   1.68,
+   1.082
+  ],
+  "up": "y",
+  "notes": "Stylised mini figure. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "person-man-a",
+  "file": "assets/library/people/person-man-a.glb",
+  "category": "people",
+  "title": "Man (casual)",
+  "source": "Kenney — Mini Characters",
+  "sourceUrl": "https://kenney.nl/assets/mini-characters",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 118940,
+  "sizeMeters": [
+   2,
+   1.75,
+   0.886
+  ],
+  "up": "y",
+  "notes": "Stylised mini figure. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "person-worker",
+  "file": "assets/library/people/person-worker.glb",
+  "category": "people",
+  "title": "Worker (hard hat)",
+  "source": "Kenney — Mini Characters",
+  "sourceUrl": "https://kenney.nl/assets/mini-characters",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 133832,
+  "sizeMeters": [
+   1.629,
+   1.75,
+   0.985
+  ],
+  "up": "y",
+  "notes": "Stylised mini figure. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "person-man",
+  "file": "assets/library/people/person-man.glb",
+  "category": "people",
+  "title": "Man (low-poly)",
+  "source": "Poly Pizza — “Man”",
+  "sourceUrl": "https://poly.pizza/m/HMnuH5geEG",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 221772,
+  "sizeMeters": [
+   0.517,
+   1.75,
+   0.298
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed (no animation player in the studio). Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "person-man-casual",
+  "file": "assets/library/people/person-man-casual.glb",
+  "category": "people",
+  "title": "Man in casual wear",
+  "source": "Poly Pizza — “Characters Matt”",
+  "sourceUrl": "https://poly.pizza/m/66kQ4dBBC7",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 332244,
+  "sizeMeters": [
+   1.393,
+   1.75,
+   1.079
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "person-woman",
+  "file": "assets/library/people/person-woman.glb",
+  "category": "people",
+  "title": "Woman (low-poly)",
+  "source": "Poly Pizza — “Woman Casual”",
+  "sourceUrl": "https://poly.pizza/m/jpKRgGDxhk",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 317464,
+  "sizeMeters": [
+   0.51,
+   1.68,
+   0.297
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "person-woman-dress",
+  "file": "assets/library/people/person-woman-dress.glb",
+  "category": "people",
+  "title": "Woman in dress",
+  "source": "Poly Pizza — “Woman in Dress”",
+  "sourceUrl": "https://poly.pizza/m/zMyPlQXBzq",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 213500,
+  "sizeMeters": [
+   0.505,
+   1.68,
+   0.439
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "pine-tall",
+  "file": "assets/library/nature/pine-tall.glb",
+  "category": "nature",
+  "title": "Tall pine",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 10852,
+  "sizeMeters": [
+   4.041,
+   16.0,
+   4.1
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "pine-round",
+  "file": "assets/library/nature/pine-round.glb",
+  "category": "nature",
+  "title": "Round pine",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 15440,
+  "sizeMeters": [
+   4.218,
+   11.0,
+   4.87
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "tree-oak",
+  "file": "assets/library/nature/tree-oak.glb",
+  "category": "nature",
+  "title": "Oak tree",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 14752,
+  "sizeMeters": [
+   6.269,
+   12.0,
+   7.238
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "tree-default",
+  "file": "assets/library/nature/tree-default.glb",
+  "category": "nature",
+  "title": "Deciduous tree",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 9536,
+  "sizeMeters": [
+   3.979,
+   9.0,
+   3.446
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "tree-palm",
+  "file": "assets/library/nature/tree-palm.glb",
+  "category": "nature",
+  "title": "Palm tree",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 15720,
+  "sizeMeters": [
+   7.629,
+   10.0,
+   7.629
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "bush-large",
+  "file": "assets/library/nature/bush-large.glb",
+  "category": "nature",
+  "title": "Large bush",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 6548,
+  "sizeMeters": [
+   2.157,
+   1.4,
+   1.935
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "rock-large-a",
+  "file": "assets/library/nature/rock-large-a.glb",
+  "category": "nature",
+  "title": "Large rock A",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 7660,
+  "sizeMeters": [
+   7.553,
+   2.5,
+   9.772
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "cliff-rock",
+  "file": "assets/library/terrain/cliff-rock.glb",
+  "category": "terrain",
+  "title": "Cliff block",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 3632,
+  "sizeMeters": [
+   12.0,
+   12.0,
+   5.022
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "cliff-waterfall",
+  "file": "assets/library/terrain/cliff-waterfall.glb",
+  "category": "terrain",
+  "title": "Cliff with waterfall",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 4560,
+  "sizeMeters": [
+   12.0,
+   12.0,
+   2.022
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "river-straight",
+  "file": "assets/library/terrain/river-straight.glb",
+  "category": "terrain",
+  "title": "River tile, straight",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 6108,
+  "sizeMeters": [
+   6.0,
+   0.3,
+   6.0
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "tent",
+  "file": "assets/library/props/tent.glb",
+  "category": "props",
+  "title": "Camping tent",
+  "source": "Kenney — Nature Kit",
+  "sourceUrl": "https://kenney.nl/assets/nature-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 15452,
+  "sizeMeters": [
+   2.807,
+   1.8,
+   2.138
+  ],
+  "up": "y",
+  "notes": "Kenney Nature Kit; materials switched from unlit to lit so it takes scene lighting. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "mountains",
+  "file": "assets/library/terrain/mountains.glb",
+  "category": "terrain",
+  "title": "Mountain range",
+  "source": "Poly Pizza — “Mountains”",
+  "sourceUrl": "https://poly.pizza/m/w9VBrh7Nz0",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 154136,
+  "sizeMeters": [
+   400.004,
+   216.713,
+   334.862
+  ],
+  "up": "y",
+  "notes": "Low-poly mountain group; scale freely. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "rock-large-b",
+  "file": "assets/library/nature/rock-large-b.glb",
+  "category": "nature",
+  "title": "Large boulder (low-poly)",
+  "source": "Poly Pizza — “Rock Large”",
+  "sourceUrl": "https://poly.pizza/m/54jZKTAt5p",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 18500,
+  "sizeMeters": [
+   6.998,
+   3.0,
+   6.689
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "pine-trees",
+  "file": "assets/library/nature/pine-trees.glb",
+  "category": "nature",
+  "title": "Pine tree cluster",
+  "source": "Poly Pizza — “Pine Trees”",
+  "sourceUrl": "https://poly.pizza/m/oYtDty0fR6",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 99436,
+  "sizeMeters": [
+   31.611,
+   14.001,
+   30.653
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "rock-moss-set",
+  "file": "assets/library/nature/rock-moss-set.glb",
+  "category": "nature",
+  "title": "Mossy rock set (photoscan)",
+  "source": "Poly Haven — rock_moss_set_01",
+  "sourceUrl": "https://polyhaven.com/a/rock_moss_set_01",
+  "author": "Kless Gyzen",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 1933128,
+  "sizeMeters": [
+   8.005,
+   1.768,
+   6.949
+  ],
+  "up": "y",
+  "notes": "Photoscanned, real scale. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "boulder-scan",
+  "file": "assets/library/terrain/boulder-scan.glb",
+  "category": "terrain",
+  "title": "Glacial boulder (photoscan)",
+  "source": "Poly Haven — namaqualand_boulder_02",
+  "sourceUrl": "https://polyhaven.com/a/namaqualand_boulder_02",
+  "author": "Greg Zaal, Rico Cilliers",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 3770520,
+  "sizeMeters": [
+   2.532,
+   0.883,
+   1.234
+  ],
+  "up": "y",
+  "notes": "Photoscanned, real scale; 1k textures. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "deer",
+  "file": "assets/library/animals/deer.glb",
+  "category": "animals",
+  "title": "Deer",
+  "source": "Poly Pizza — “Deer”",
+  "sourceUrl": "https://poly.pizza/m/T6Cs7tmMHJ",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 313896,
+  "sizeMeters": [
+   0.537,
+   1.6,
+   1.629
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "stag",
+  "file": "assets/library/animals/stag.glb",
+  "category": "animals",
+  "title": "Stag",
+  "source": "Poly Pizza — “Stag”",
+  "sourceUrl": "https://poly.pizza/m/tQdzbZ1Cmw",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 323972,
+  "sizeMeters": [
+   0.953,
+   2,
+   1.806
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "fox",
+  "file": "assets/library/animals/fox.glb",
+  "category": "animals",
+  "title": "Fox",
+  "source": "Poly Pizza — “Fox”",
+  "sourceUrl": "https://poly.pizza/m/Bc97C66HKi",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 217616,
+  "sizeMeters": [
+   0.201,
+   0.481,
+   1
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "wolf",
+  "file": "assets/library/animals/wolf.glb",
+  "category": "animals",
+  "title": "Wolf",
+  "source": "Poly Pizza — “Wolf”",
+  "sourceUrl": "https://poly.pizza/m/P1gU3Qkr9r",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 228404,
+  "sizeMeters": [
+   0.301,
+   0.768,
+   1.5
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "horse",
+  "file": "assets/library/animals/horse.glb",
+  "category": "animals",
+  "title": "Horse",
+  "source": "Poly Pizza — “Horse”",
+  "sourceUrl": "https://poly.pizza/m/qvTrSG9pZF",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 253648,
+  "sizeMeters": [
+   0.642,
+   2.2,
+   2.59
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "cow",
+  "file": "assets/library/animals/cow.glb",
+  "category": "animals",
+  "title": "Cow",
+  "source": "Poly Pizza — “Cow”",
+  "sourceUrl": "https://poly.pizza/m/5XSc2Fka3F",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 125888,
+  "sizeMeters": [
+   0.593,
+   1.347,
+   2.4
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "rabbit",
+  "file": "assets/library/animals/rabbit.glb",
+  "category": "animals",
+  "title": "Rabbit",
+  "source": "Poly Pizza — “Rabbit”",
+  "sourceUrl": "https://poly.pizza/m/mKev485XTR",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 234220,
+  "sizeMeters": [
+   0.331,
+   0.4,
+   0.21
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "bird",
+  "file": "assets/library/animals/bird.glb",
+  "category": "animals",
+  "title": "Bird",
+  "source": "Poly Pizza — “Bird”",
+  "sourceUrl": "https://poly.pizza/m/gYYC0gYMnw",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 48444,
+  "sizeMeters": [
+   0.5,
+   0.253,
+   0.415
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "fish",
+  "file": "assets/library/animals/fish.glb",
+  "category": "animals",
+  "title": "Fish",
+  "source": "Poly Pizza — “Fish”",
+  "sourceUrl": "https://poly.pizza/m/BEcU9rjiAq",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 78064,
+  "sizeMeters": [
+   0.138,
+   0.322,
+   0.6
+  ],
+  "up": "y",
+  "notes": "Rigged; animations removed. Normalised: metres, base on y=0, centred on x/z. Rigged mesh (static bind pose)."
+ },
+ {
+  "id": "bear",
+  "file": "assets/library/animals/bear.glb",
+  "category": "animals",
+  "title": "Black bear",
+  "source": "Poly Pizza — “Black bear”",
+  "sourceUrl": "https://poly.pizza/m/56ym_pyVnel",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 720788,
+  "sizeMeters": [
+   0.746,
+   1.14,
+   1.8
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "sofa",
+  "file": "assets/library/furniture/sofa.glb",
+  "category": "furniture",
+  "title": "Lounge sofa",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 9700,
+  "sizeMeters": [
+   1.96,
+   0.92,
+   0.82
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "dining-table",
+  "file": "assets/library/furniture/dining-table.glb",
+  "category": "furniture",
+  "title": "Dining table",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 8252,
+  "sizeMeters": [
+   1.683,
+   0.653,
+   0.895
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "dining-chair",
+  "file": "assets/library/furniture/dining-chair.glb",
+  "category": "furniture",
+  "title": "Dining chair",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 10808,
+  "sizeMeters": [
+   0.4,
+   0.94,
+   0.4
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "bed-double",
+  "file": "assets/library/furniture/bed-double.glb",
+  "category": "furniture",
+  "title": "Double bed",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 23424,
+  "sizeMeters": [
+   1.912,
+   0.75,
+   2.25
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "bookcase",
+  "file": "assets/library/furniture/bookcase.glb",
+  "category": "furniture",
+  "title": "Bookcase",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 18072,
+  "sizeMeters": [
+   0.8,
+   1.76,
+   0.5
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "tv-modern",
+  "file": "assets/library/furniture/tv-modern.glb",
+  "category": "furniture",
+  "title": "TV on cabinet",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 10580,
+  "sizeMeters": [
+   1.6,
+   0.62,
+   0.5
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "floor-lamp",
+  "file": "assets/library/furniture/floor-lamp.glb",
+  "category": "furniture",
+  "title": "Floor lamp",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 6672,
+  "sizeMeters": [
+   0.304,
+   1.72,
+   0.351
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "potted-plant",
+  "file": "assets/library/furniture/potted-plant.glb",
+  "category": "furniture",
+  "title": "Potted plant",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 7632,
+  "sizeMeters": [
+   0.424,
+   1.308,
+   0.483
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "kitchen-cabinet",
+  "file": "assets/library/interior/kitchen-cabinet.glb",
+  "category": "interior",
+  "title": "Kitchen cabinet",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 10496,
+  "sizeMeters": [
+   0.86,
+   0.9,
+   0.9
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "kitchen-stove",
+  "file": "assets/library/interior/kitchen-stove.glb",
+  "category": "interior",
+  "title": "Kitchen stove",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 54376,
+  "sizeMeters": [
+   0.86,
+   0.9,
+   0.9
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "kitchen-fridge",
+  "file": "assets/library/interior/kitchen-fridge.glb",
+  "category": "interior",
+  "title": "Fridge",
+  "source": "Kenney — Furniture Kit",
+  "sourceUrl": "https://kenney.nl/assets/furniture-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 30684,
+  "sizeMeters": [
+   1.04,
+   1.84,
+   0.811
+  ],
+  "up": "y",
+  "notes": "Kenney Furniture Kit (kit scale x2 = real size); materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "sofa-scan",
+  "file": "assets/library/furniture/sofa-scan.glb",
+  "category": "furniture",
+  "title": "Fabric sofa (realistic)",
+  "source": "Poly Haven — Sofa_01",
+  "sourceUrl": "https://polyhaven.com/a/Sofa_01",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 517116,
+  "sizeMeters": [
+   1.571,
+   0.797,
+   0.658
+  ],
+  "up": "y",
+  "notes": "Poly Haven, real scale, 1k textures. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "armchair-scan",
+  "file": "assets/library/furniture/armchair-scan.glb",
+  "category": "furniture",
+  "title": "Arm chair (realistic)",
+  "source": "Poly Haven — ArmChair_01",
+  "sourceUrl": "https://polyhaven.com/a/ArmChair_01",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 768288,
+  "sizeMeters": [
+   0.848,
+   1.065,
+   0.766
+  ],
+  "up": "y",
+  "notes": "Poly Haven, real scale, 1k textures. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "coffee-table-modern",
+  "file": "assets/library/furniture/coffee-table-modern.glb",
+  "category": "furniture",
+  "title": "Modern coffee table (realistic)",
+  "source": "Poly Haven — modern_coffee_table_01",
+  "sourceUrl": "https://polyhaven.com/a/modern_coffee_table_01",
+  "author": "Amin",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 1330392,
+  "sizeMeters": [
+   0.6,
+   0.39,
+   1.202
+  ],
+  "up": "y",
+  "notes": "Poly Haven, real scale, 1k textures. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "designer-chair",
+  "file": "assets/library/furniture/designer-chair.glb",
+  "category": "furniture",
+  "title": "Designer chair (sheen fabric)",
+  "source": "Khronos glTF-Sample-Assets — SheenChair",
+  "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair",
+  "author": "Eric Chadwick (Wayfair)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 4125768,
+  "sizeMeters": [
+   0.827,
+   0.686,
+   0.57
+  ],
+  "up": "y",
+  "notes": "Khronos sample; textures downsized to 1k. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "house-interior",
+  "file": "assets/library/interior/house-interior.glb",
+  "category": "interior",
+  "title": "Furnished house interior (cut-away)",
+  "source": "Poly Pizza — “House interior”",
+  "sourceUrl": "https://poly.pizza/m/AQQ2g0YE2D",
+  "author": "Gabriele Romagnoli",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 1279080,
+  "sizeMeters": [
+   3.77,
+   2.07,
+   5.12
+  ],
+  "up": "y",
+  "notes": "A whole furnished floor; walls open for a dollhouse view. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "air-conditioner",
+  "file": "assets/library/interior/air-conditioner.glb",
+  "category": "interior",
+  "title": "Air-conditioner / heat-pump outdoor unit",
+  "source": "Poly Pizza — “Air Conditioner”",
+  "sourceUrl": "https://poly.pizza/m/amFuyE3IF6",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 38388,
+  "sizeMeters": [
+   0.9,
+   0.594,
+   0.668
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "radiator",
+  "file": "assets/library/interior/radiator.glb",
+  "category": "interior",
+  "title": "Radiator",
+  "source": "Poly Pizza — “Radiator”",
+  "sourceUrl": "https://poly.pizza/m/4XJ-DH66eKY",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 81744,
+  "sizeMeters": [
+   1.0,
+   0.681,
+   0.171
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "pipes",
+  "file": "assets/library/props/pipes.glb",
+  "category": "props",
+  "title": "Pipe run",
+  "source": "Poly Pizza — “Pipes”",
+  "sourceUrl": "https://poly.pizza/m/GB6AFkoiZb",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 20664,
+  "sizeMeters": [
+   0.94,
+   0.896,
+   4.0
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "modern-house",
+  "file": "assets/library/buildings/modern-house.glb",
+  "category": "buildings",
+  "title": "Modern house",
+  "source": "Poly Pizza — “Modern House”",
+  "sourceUrl": "https://poly.pizza/m/d_k2teZePG6",
+  "author": "henry ham",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 327048,
+  "sizeMeters": [
+   16.0,
+   5.793,
+   8.276
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "apartment-building",
+  "file": "assets/library/buildings/apartment-building.glb",
+  "category": "buildings",
+  "title": "Apartment building",
+  "source": "Poly Pizza — “Apartment building”",
+  "sourceUrl": "https://poly.pizza/m/01lqee-dZAr",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 1214000,
+  "sizeMeters": [
+   12.539,
+   22.0,
+   7.042
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "cottage",
+  "file": "assets/library/buildings/cottage.glb",
+  "category": "buildings",
+  "title": "Cottage",
+  "source": "Poly Pizza — “Cottage”",
+  "sourceUrl": "https://poly.pizza/m/YDGLLT0emC",
+  "author": "CreativeTrio",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 181580,
+  "sizeMeters": [
+   7.598,
+   6.998,
+   11.803
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "cabin",
+  "file": "assets/library/buildings/cabin.glb",
+  "category": "buildings",
+  "title": "Wooden cabin",
+  "source": "Poly Pizza — “Cabin Shed”",
+  "sourceUrl": "https://poly.pizza/m/HTx7PZt6Zm",
+  "author": "CreativeTrio",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 238952,
+  "sizeMeters": [
+   6.234,
+   5.0,
+   4.418
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "windmill-historic",
+  "file": "assets/library/buildings/windmill-historic.glb",
+  "category": "buildings",
+  "title": "Historic windmill",
+  "source": "Poly Pizza — “Windmill”",
+  "sourceUrl": "https://poly.pizza/m/WUbU1Nct2W",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 125140,
+  "sizeMeters": [
+   11.605,
+   14.0,
+   8.189
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "crane",
+  "file": "assets/library/props/crane.glb",
+  "category": "props",
+  "title": "Tower crane",
+  "source": "Poly Pizza — “Crane”",
+  "sourceUrl": "https://poly.pizza/m/17aBNzIsVg",
+  "author": "cg_world",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 2097844,
+  "sizeMeters": [
+   3.515,
+   45.0,
+   1.985
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "wind-turbine",
+  "file": "assets/library/props/wind-turbine.glb",
+  "category": "props",
+  "title": "Wind turbine (stylised)",
+  "source": "Poly Pizza — “Wind Turbine”",
+  "sourceUrl": "https://poly.pizza/m/n9lfMIPumB",
+  "author": "Kay Lousberg",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 72900,
+  "sizeMeters": [
+   71.285,
+   80.002,
+   80.443
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "pylon",
+  "file": "assets/library/props/pylon.glb",
+  "category": "props",
+  "title": "Power line pylon",
+  "source": "Poly Pizza — “Transmission Tower”",
+  "sourceUrl": "https://poly.pizza/m/Xfb0lAPvnh",
+  "author": "iPoly3D",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 177028,
+  "sizeMeters": [
+   19.811,
+   35.0,
+   11.883
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "park-bench",
+  "file": "assets/library/city/park-bench.glb",
+  "category": "city",
+  "title": "Park bench",
+  "source": "Poly Pizza — “Bench”",
+  "sourceUrl": "https://poly.pizza/m/6d92UYCIC1",
+  "author": "Kay Lousberg",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 24616,
+  "sizeMeters": [
+   1.8,
+   0.45,
+   0.675
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "bench-painted",
+  "file": "assets/library/city/bench-painted.glb",
+  "category": "city",
+  "title": "Painted wooden bench (realistic)",
+  "source": "Poly Haven — painted_wooden_bench",
+  "sourceUrl": "https://polyhaven.com/a/painted_wooden_bench",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 1988724,
+  "sizeMeters": [
+   1.165,
+   0.889,
+   0.497
+  ],
+  "up": "y",
+  "notes": "Poly Haven, real scale. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "street-lamp",
+  "file": "assets/library/city/street-lamp.glb",
+  "category": "city",
+  "title": "Street lamp (realistic)",
+  "source": "Poly Haven — street_lamp_01",
+  "sourceUrl": "https://polyhaven.com/a/street_lamp_01",
+  "author": "Josh Dean",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 2471664,
+  "sizeMeters": [
+   0.704,
+   3.871,
+   0.386
+  ],
+  "up": "y",
+  "notes": "Poly Haven, real scale. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "street-lantern",
+  "file": "assets/library/city/street-lantern.glb",
+  "category": "city",
+  "title": "Old street lantern",
+  "source": "Khronos glTF-Sample-Assets — Lantern",
+  "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern",
+  "author": "sbtron, Frank Galligan",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 3094488,
+  "sizeMeters": [
+   2.414,
+   4.0,
+   0.722
+  ],
+  "up": "y",
+  "notes": "Khronos sample; textures downsized to 1k. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "wooden-crate",
+  "file": "assets/library/props/wooden-crate.glb",
+  "category": "props",
+  "title": "Wooden crate",
+  "source": "Poly Haven — wooden_crate_01",
+  "sourceUrl": "https://polyhaven.com/a/wooden_crate_01",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 2274996,
+  "sizeMeters": [
+   0.825,
+   0.35,
+   0.409
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "ballot-box",
+  "file": "assets/library/props/ballot-box.glb",
+  "category": "props",
+  "title": "Ballot box",
+  "source": "Poly Pizza — “Ballot Box”",
+  "sourceUrl": "https://poly.pizza/m/94qEZYJE84Q",
+  "author": "Thomas de Rivaz",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 21604,
+  "sizeMeters": [
+   0.347,
+   0.6,
+   0.694
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "coin",
+  "file": "assets/library/props/coin.glb",
+  "category": "props",
+  "title": "Coin",
+  "source": "Poly Pizza — “Coin”",
+  "sourceUrl": "https://poly.pizza/m/QHZtj94fvh",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 13620,
+  "sizeMeters": [
+   0.029,
+   0.03,
+   0.009
+  ],
+  "up": "y",
+  "notes": "Scale up freely for infographics. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "coin-pile",
+  "file": "assets/library/props/coin-pile.glb",
+  "category": "props",
+  "title": "Pile of coins",
+  "source": "Poly Pizza — “Coin Piles”",
+  "sourceUrl": "https://poly.pizza/m/9OWkKczINo",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 168840,
+  "sizeMeters": [
+   0.3,
+   0.208,
+   0.298
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "flag",
+  "file": "assets/library/props/flag.glb",
+  "category": "props",
+  "title": "Flag on pole",
+  "source": "Poly Pizza — “Flag”",
+  "sourceUrl": "https://poly.pizza/m/FuOkF3WBrx",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 14228,
+  "sizeMeters": [
+   3.029,
+   6.0,
+   0.41
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "stage",
+  "file": "assets/library/props/stage.glb",
+  "category": "props",
+  "title": "Stage / podium platform",
+  "source": "Poly Pizza — “Stage”",
+  "sourceUrl": "https://poly.pizza/m/dGRAisemWy",
+  "author": "iPoly3D",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 429484,
+  "sizeMeters": [
+   10.0,
+   3.926,
+   9.468
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "stadium",
+  "file": "assets/library/sports/stadium.glb",
+  "category": "sports",
+  "title": "Football stadium",
+  "source": "Poly Pizza — “Football stadium”",
+  "sourceUrl": "https://poly.pizza/m/6TZCkGh76m5",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 107376,
+  "sizeMeters": [
+   230.0,
+   40.3,
+   184.64
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "stadium-seats",
+  "file": "assets/library/sports/stadium-seats.glb",
+  "category": "sports",
+  "title": "Stadium stand",
+  "source": "Poly Pizza — “Stadium Seats”",
+  "sourceUrl": "https://poly.pizza/m/KAHX68dbXO",
+  "author": "Zsky",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 35616,
+  "sizeMeters": [
+   40.0,
+   6.612,
+   30.309
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "sports-stands",
+  "file": "assets/library/sports/sports-stands.glb",
+  "category": "sports",
+  "title": "Small grandstand",
+  "source": "Poly Pizza — “Low Poly Sports Stands”",
+  "sourceUrl": "https://poly.pizza/m/26j2bQ3zuUL",
+  "author": "Cole Brenner",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 101496,
+  "sizeMeters": [
+   12.0,
+   5.806,
+   5.032
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "soccer-field",
+  "file": "assets/library/sports/soccer-field.glb",
+  "category": "sports",
+  "title": "Football pitch",
+  "source": "Poly Pizza — “Soccer Field”",
+  "sourceUrl": "https://poly.pizza/m/8yoy_wgAlof",
+  "author": "Mark Steelman",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 23648,
+  "sizeMeters": [
+   105.0,
+   4.5,
+   50.25
+  ],
+  "up": "y",
+  "notes": "Pitch 105 x ~50 m; goals not included. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "soccer-goal",
+  "file": "assets/library/sports/soccer-goal.glb",
+  "category": "sports",
+  "title": "Football goal",
+  "source": "Poly Pizza — “Soccer goal”",
+  "sourceUrl": "https://poly.pizza/m/7t4hmicGHV4",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 83076,
+  "sizeMeters": [
+   7.32,
+   5.887,
+   4.99
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "soccer-ball",
+  "file": "assets/library/sports/soccer-ball.glb",
+  "category": "sports",
+  "title": "Football (soccer ball)",
+  "source": "Poly Pizza — “Soccer ball”",
+  "sourceUrl": "https://poly.pizza/m/fnDmeCySRhV",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 20020,
+  "sizeMeters": [
+   0.218,
+   0.22,
+   0.218
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "trophy",
+  "file": "assets/library/sports/trophy.glb",
+  "category": "sports",
+  "title": "Trophy",
+  "source": "Kenney — Mini Arena",
+  "sourceUrl": "https://kenney.nl/assets/mini-arena",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 33072,
+  "sizeMeters": [
+   0.716,
+   0.6,
+   0.567
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "planet-ringed",
+  "file": "assets/library/space/planet-ringed.glb",
+  "category": "space",
+  "title": "Ringed planet",
+  "source": "Poly Pizza — “Planet”",
+  "sourceUrl": "https://poly.pizza/m/18Uxrb2dIc",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 86176,
+  "sizeMeters": [
+   9.74,
+   9.873,
+   10.0
+  ],
+  "up": "y",
+  "notes": "Not to scale; use fit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "planet-rocky",
+  "file": "assets/library/space/planet-rocky.glb",
+  "category": "space",
+  "title": "Rocky planet",
+  "source": "Poly Pizza — “Planet”",
+  "sourceUrl": "https://poly.pizza/m/9g1aIbfR9Y",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 73964,
+  "sizeMeters": [
+   10.0,
+   5.964,
+   9.267
+  ],
+  "up": "y",
+  "notes": "Not to scale; use fit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "sun",
+  "file": "assets/library/space/sun.glb",
+  "category": "space",
+  "title": "Sun",
+  "source": "Poly Pizza — “Sun”",
+  "sourceUrl": "https://poly.pizza/m/77wHkzwlpOq",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 10104,
+  "sizeMeters": [
+   10.0,
+   10.0,
+   5.757
+  ],
+  "up": "y",
+  "notes": "Stylised; pair with emissive or the \"space\" lighting preset. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "rocket",
+  "file": "assets/library/space/rocket.glb",
+  "category": "space",
+  "title": "Rocket",
+  "source": "Poly Pizza — “Rocketship”",
+  "sourceUrl": "https://poly.pizza/m/a5ChWS6uW0y",
+  "author": "Gabriel Valdivia",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 1175336,
+  "sizeMeters": [
+   21.846,
+   60.0,
+   28.317
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "satellite",
+  "file": "assets/library/space/satellite.glb",
+  "category": "space",
+  "title": "Satellite",
+  "source": "Poly Pizza — “Satellite”",
+  "sourceUrl": "https://poly.pizza/m/1C3zb8Q9USk",
+  "author": "Poly by Google",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 1420324,
+  "sizeMeters": [
+   10.0,
+   2.633,
+   6.143
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "astronaut",
+  "file": "assets/library/space/astronaut.glb",
+  "category": "space",
+  "title": "Astronaut",
+  "source": "Kenney — Space Kit",
+  "sourceUrl": "https://kenney.nl/assets/space-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 28040,
+  "sizeMeters": [
+   1.127,
+   1.85,
+   0.77
+  ],
+  "up": "y",
+  "notes": "Kenney Space Kit; materials switched to lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "rover",
+  "file": "assets/library/space/rover.glb",
+  "category": "space",
+  "title": "Planetary rover",
+  "source": "Kenney — Space Kit",
+  "sourceUrl": "https://kenney.nl/assets/space-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 13520,
+  "sizeMeters": [
+   2.571,
+   3.302,
+   3.0
+  ],
+  "up": "y",
+  "notes": "Kenney Space Kit; lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "satellite-dish",
+  "file": "assets/library/space/satellite-dish.glb",
+  "category": "space",
+  "title": "Satellite dish (ground station)",
+  "source": "Kenney — Space Kit",
+  "sourceUrl": "https://kenney.nl/assets/space-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 14076,
+  "sizeMeters": [
+   12.508,
+   12.0,
+   10.86
+  ],
+  "up": "y",
+  "notes": "Kenney Space Kit; lit. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "moon-rock",
+  "file": "assets/library/space/moon-rock.glb",
+  "category": "space",
+  "title": "Moon rock (photoscan)",
+  "source": "Poly Haven — moon_rock_01",
+  "sourceUrl": "https://polyhaven.com/a/moon_rock_01",
+  "author": "Greg Zaal, Rico Cilliers, Jenelle van Heerden, Dario Barresi",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 1705048,
+  "sizeMeters": [
+   0.212,
+   0.075,
+   0.112
+  ],
+  "up": "y",
+  "notes": "Poly Haven photoscan, real scale. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "boombox",
+  "file": "assets/library/products/boombox.glb",
+  "category": "products",
+  "title": "BoomBox (speaker)",
+  "source": "Khronos glTF-Sample-Assets — BoomBox",
+  "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BoomBox",
+  "author": "Microsoft",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 3005100,
+  "sizeMeters": [
+   0.491,
+   0.484,
+   0.499
+  ],
+  "up": "y",
+  "notes": "Khronos sample, glowing front panel; textures downsized to 1k. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "water-bottle",
+  "file": "assets/library/products/water-bottle.glb",
+  "category": "products",
+  "title": "Metal water bottle",
+  "source": "Khronos glTF-Sample-Assets — WaterBottle",
+  "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/WaterBottle",
+  "author": "Microsoft",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 2605980,
+  "sizeMeters": [
+   0.109,
+   0.26,
+   0.109
+  ],
+  "up": "y",
+  "notes": "Khronos sample; textures 1k. Sleek product shot. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "speaker",
+  "file": "assets/library/products/speaker.glb",
+  "category": "products",
+  "title": "Bookshelf speaker",
+  "source": "Poly Pizza — “Speaker”",
+  "sourceUrl": "https://poly.pizza/m/zOQOThSpuo",
+  "author": "iPoly3D",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 36616,
+  "sizeMeters": [
+   0.308,
+   0.4,
+   0.219
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "smartphone",
+  "file": "assets/library/products/smartphone.glb",
+  "category": "products",
+  "title": "Smartphone",
+  "source": "Poly Pizza — “Smartphone”",
+  "sourceUrl": "https://poly.pizza/m/4DRZmTs3jq",
+  "author": "smallbigsquare",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 19244,
+  "sizeMeters": [
+   0.068,
+   0.01,
+   0.15
+  ],
+  "up": "y",
+  "notes": "Lies flat; rotate x -90 to stand it up. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "headphones",
+  "file": "assets/library/products/headphones.glb",
+  "category": "products",
+  "title": "Headphones",
+  "source": "Poly Pizza — “Headphones”",
+  "sourceUrl": "https://poly.pizza/m/PSsWSIAYIL",
+  "author": "CreativeTrio",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 42664,
+  "sizeMeters": [
+   0.219,
+   0.2,
+   0.077
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "perfume-bottle",
+  "file": "assets/library/products/perfume-bottle.glb",
+  "category": "products",
+  "title": "Perfume bottle",
+  "source": "Poly Pizza — “Bottle Perfume”",
+  "sourceUrl": "https://poly.pizza/m/Gcw4eo7l3H",
+  "author": "MilkAndBanana",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 11968,
+  "sizeMeters": [
+   0.024,
+   0.14,
+   0.024
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "vase-antique",
+  "file": "assets/library/museum/vase-antique.glb",
+  "category": "museum",
+  "title": "Antique ceramic vase (photoscan)",
+  "source": "Poly Haven — antique_ceramic_vase_01",
+  "sourceUrl": "https://polyhaven.com/a/antique_ceramic_vase_01",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 525024,
+  "sizeMeters": [
+   0.255,
+   0.44,
+   0.255
+  ],
+  "up": "y",
+  "notes": "Poly Haven photoscan, real scale. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "vase-ceramic",
+  "file": "assets/library/museum/vase-ceramic.glb",
+  "category": "museum",
+  "title": "Ceramic vase (photoscan)",
+  "source": "Poly Haven — ceramic_vase_01",
+  "sourceUrl": "https://polyhaven.com/a/ceramic_vase_01",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 417564,
+  "sizeMeters": [
+   0.204,
+   0.4,
+   0.204
+  ],
+  "up": "y",
+  "notes": "Poly Haven photoscan, real scale. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "marble-bust",
+  "file": "assets/library/museum/marble-bust.glb",
+  "category": "museum",
+  "title": "Marble bust (photoscan)",
+  "source": "Poly Haven — marble_bust_01",
+  "sourceUrl": "https://polyhaven.com/a/marble_bust_01",
+  "author": "Rico Cilliers",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 897384,
+  "sizeMeters": [
+   0.272,
+   0.515,
+   0.3
+  ],
+  "up": "y",
+  "notes": "Poly Haven photoscan, real scale. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "amphora",
+  "file": "assets/library/museum/amphora.glb",
+  "category": "museum",
+  "title": "Amphora",
+  "source": "Poly Pizza — “Amphora”",
+  "sourceUrl": "https://poly.pizza/m/7Q8MkXjALbL",
+  "author": "Bruno Oliveira",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "bytes": 31148,
+  "sizeMeters": [
+   0.367,
+   0.7,
+   0.44
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "antique-camera",
+  "file": "assets/library/museum/antique-camera.glb",
+  "category": "museum",
+  "title": "Antique camera on tripod",
+  "source": "Khronos glTF-Sample-Assets — AntiqueCamera",
+  "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AntiqueCamera",
+  "author": "Maximillan Kamps (UX3D)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 7123532,
+  "sizeMeters": [
+   0.576,
+   1.6,
+   0.753
+  ],
+  "up": "y",
+  "notes": "Khronos sample; textures downsized to 1k. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "pedestal",
+  "file": "assets/library/museum/pedestal.glb",
+  "category": "museum",
+  "title": "Pedestal / plinth",
+  "source": "Poly Pizza — “Pedestal”",
+  "sourceUrl": "https://poly.pizza/m/wUeoDKnFBF",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 58304,
+  "sizeMeters": [
+   0.753,
+   1.0,
+   0.753
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "column",
+  "file": "assets/library/museum/column.glb",
+  "category": "museum",
+  "title": "Round column",
+  "source": "Poly Pizza — “Column Round”",
+  "sourceUrl": "https://poly.pizza/m/n8ZvVFcJhl",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 10660,
+  "sizeMeters": [
+   2.369,
+   3.0,
+   2.491
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "statue",
+  "file": "assets/library/museum/statue.glb",
+  "category": "museum",
+  "title": "Statue",
+  "source": "Kenney — Mini Arena",
+  "sourceUrl": "https://kenney.nl/assets/mini-arena",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 60328,
+  "sizeMeters": [
+   1.257,
+   2.4,
+   1.257
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "market-fruit",
+  "file": "assets/library/props/market-fruit.glb",
+  "category": "props",
+  "title": "Fruit display",
+  "source": "Kenney — Mini Market",
+  "sourceUrl": "https://kenney.nl/assets/mini-market",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 100404,
+  "sizeMeters": [
+   1.279,
+   1.1,
+   1.279
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "shopping-cart",
+  "file": "assets/library/props/shopping-cart.glb",
+  "category": "props",
+  "title": "Shopping cart",
+  "source": "Kenney — Mini Market",
+  "sourceUrl": "https://kenney.nl/assets/mini-market",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 81556,
+  "sizeMeters": [
+   0.907,
+   1.0,
+   1.381
+  ],
+  "up": "y",
+  "notes": "Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "hex-grass",
+  "file": "assets/library/terrain/hex-grass.glb",
+  "category": "terrain",
+  "title": "Hex tile, grass",
+  "source": "Kenney — Hexagon Kit",
+  "sourceUrl": "https://kenney.nl/assets/hexagon-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 15660,
+  "sizeMeters": [
+   2.0,
+   0.4,
+   2.309
+  ],
+  "up": "y",
+  "notes": "2 m hex tile; for maps and infographics. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "hex-water",
+  "file": "assets/library/terrain/hex-water.glb",
+  "category": "terrain",
+  "title": "Hex tile, water",
+  "source": "Kenney — Hexagon Kit",
+  "sourceUrl": "https://kenney.nl/assets/hexagon-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 14444,
+  "sizeMeters": [
+   2.0,
+   0.2,
+   2.309
+  ],
+  "up": "y",
+  "notes": "2 m hex tile. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "hex-mountain",
+  "file": "assets/library/terrain/hex-mountain.glb",
+  "category": "terrain",
+  "title": "Hex tile, mountain",
+  "source": "Kenney — Hexagon Kit",
+  "sourceUrl": "https://kenney.nl/assets/hexagon-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 31876,
+  "sizeMeters": [
+   2.0,
+   2.173,
+   2.309
+  ],
+  "up": "y",
+  "notes": "2 m hex tile. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "hex-town",
+  "file": "assets/library/terrain/hex-town.glb",
+  "category": "terrain",
+  "title": "Hex tile, village",
+  "source": "Kenney — Hexagon Kit",
+  "sourceUrl": "https://kenney.nl/assets/hexagon-kit",
+  "author": "Kenney (www.kenney.nl)",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 51388,
+  "sizeMeters": [
+   2.0,
+   1.2,
+   2.309
+  ],
+  "up": "y",
+  "notes": "2 m hex tile. Normalised: metres, base on y=0, centred on x/z."
+ },
+ {
+  "id": "hdri-daylight",
+  "file": "assets/library/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+  "category": "hdri",
+  "title": "Kloofendal 48d Partly Cloudy (Pure Sky) (1k HDRI)",
+  "source": "Poly Haven — kloofendal_48d_partly_cloudy_puresky",
+  "sourceUrl": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "author": "Greg Zaal, Jarod Guest",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 1435119,
+  "sizeMeters": null,
+  "up": "y",
+  "notes": "Environment map used by api.setLighting (ias-env)."
+ },
+ {
+  "id": "hdri-studio",
+  "file": "assets/library/hdri/studio_small_08_1k.hdr",
+  "category": "hdri",
+  "title": "Studio Small 08 (1k HDRI)",
+  "source": "Poly Haven — studio_small_08",
+  "sourceUrl": "https://polyhaven.com/a/studio_small_08",
+  "author": "Sergej Majboroda",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 1508872,
+  "sizeMeters": null,
+  "up": "y",
+  "notes": "Environment map used by api.setLighting (ias-env)."
+ },
+ {
+  "id": "hdri-golden",
+  "file": "assets/library/hdri/venice_sunset_1k.hdr",
+  "category": "hdri",
+  "title": "Venice Sunset (1k HDRI)",
+  "source": "Poly Haven — venice_sunset",
+  "sourceUrl": "https://polyhaven.com/a/venice_sunset",
+  "author": "Greg Zaal",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 1440400,
+  "sizeMeters": null,
+  "up": "y",
+  "notes": "Environment map used by api.setLighting (ias-env)."
+ },
+ {
+  "id": "boulder-scan-large",
+  "file": "assets/library/nature-scans/boulder_01/boulder_01_1k.gltf",
+  "category": "nature",
+  "title": "Weathered boulder (photoscan)",
+  "source": "Poly Haven — boulder_01",
+  "sourceUrl": "https://polyhaven.com/a/boulder_01",
+  "author": "Poly Haven",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 5771687,
+  "sizeMeters": [
+   1.272,
+   1.004,
+   1.83
+  ],
+  "up": "y",
+  "notes": "Photoscanned sandstone boulder, real scale (about 1.8 m long). Light enough for 2-3 copies; prefer a different rotation/scale per copy. 66,122 triangles, 1k textures; glTF with external .bin + textures/ (exports package all files). Normalised: metres, base on y=0, centred on x/z (root node offset added)."
+ },
+ {
+  "id": "shrub-scan",
+  "file": "assets/library/nature-scans/shrub_01/shrub_01_1k.gltf",
+  "category": "nature",
+  "title": "Low shrubs, row of small plants (photoscan)",
+  "source": "Poly Haven — shrub_01",
+  "sourceUrl": "https://polyhaven.com/a/shrub_01",
+  "author": "Poly Haven",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 6877206,
+  "sizeMeters": [
+   2.587,
+   0.396,
+   0.219
+  ],
+  "up": "y",
+  "notes": "A 2.6 m row of small leafy shrubs about 0.4 m tall (one mesh, alpha-masked leaves). Good as a planting strip or hedge base; scale up to about 2.5x for knee-high bushes. 156k triangles: use one or two copies and keep shadows off. 156,012 triangles, 1k textures; glTF with external .bin + textures/ (exports package all files). Normalised: metres, base on y=0, centred on x/z (root node offset added)."
+ },
+ {
+  "id": "grass-clumps-scan",
+  "file": "assets/library/nature-scans/grass_medium_01/grass_medium_01_1k.gltf",
+  "category": "nature",
+  "title": "Grass clumps, row of 17 (photoscan)",
+  "source": "Poly Haven — grass_medium_01",
+  "sourceUrl": "https://polyhaven.com/a/grass_medium_01",
+  "author": "Poly Haven",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 3060745,
+  "sizeMeters": [
+   5.605,
+   0.343,
+   0.327
+  ],
+  "up": "y",
+  "notes": "17 separate grass clumps (0.15-0.34 m) in a 5.6 m row; leaves alpha-masked (changed from blend to mask for correct depth sorting). 17 draw calls per copy: use a few copies near the camera only. 24,730 triangles, 1k textures; glTF with external .bin + textures/ (exports package all files). Normalised: metres, base on y=0, centred on x/z (root node offset added)."
+ },
+ {
+  "id": "coast-rocks-scan",
+  "file": "assets/library/nature-scans/coast_rocks_01/coast_rocks_01_1k.gltf",
+  "category": "nature",
+  "title": "Rocky shore patch (photoscan)",
+  "source": "Poly Haven — coast_rocks_01",
+  "sourceUrl": "https://polyhaven.com/a/coast_rocks_01",
+  "author": "Poly Haven",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 21683907,
+  "sizeMeters": [
+   59.507,
+   3.289,
+   42.52
+  ],
+  "up": "y",
+  "notes": "Heavy: use once per scene, no shadows. A 60 x 43 m patch of wave-cut rock; the original model's waterline was about 2 m above its lowest point, so sink it about 1.5-2 m for a shoreline. 679,936 triangles, 1k textures; glTF with external .bin + textures/ (exports package all files). Normalised: metres, base on y=0, centred on x/z (root node offset added)."
+ },
+ {
+  "id": "coastal-cliff-scan",
+  "file": "assets/library/nature-scans/coastal_cliff_01/coastal_cliff_01_1k.gltf",
+  "category": "nature",
+  "title": "Coastal cliff, 92 m (photoscan)",
+  "source": "Poly Haven — coastal_cliff_01",
+  "sourceUrl": "https://polyhaven.com/a/coastal_cliff_01",
+  "author": "Poly Haven",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bytes": 15376333,
+  "sizeMeters": [
+   91.98,
+   10.326,
+   10.967
+  ],
+  "up": "y",
+  "notes": "Heavy: use once per scene, no shadows. A 92 m long, 10 m high rock cliff face; scale freely for bigger cliffs (1k textures soften close up). 461,824 triangles, 1k textures; glTF with external .bin + textures/ (exports package all files). Normalised: metres, base on y=0, centred on x/z (root node offset added)."
+ }
+]

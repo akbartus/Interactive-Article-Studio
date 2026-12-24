@@ -17,8 +17,58 @@ document.addEventListener("keydown", (event) => {
 /////////////////////////////
 // Transform Controls ///////
 ////////////////////////////
+// The editing camera's view survives "new Editor()" (called after every model
+// load, label, panel switch). Without this it jumped back to (5, 5, 5), which in
+// a template scene is often inside a model. A new project / template starts from
+// what the reader camera shows instead.
+window.__iasEditorView = null;
+window.addEventListener("ias:change", (e) => {
+  if (e && e.detail && e.detail.source === "template") window.__iasEditorView = null;
+});
+document.addEventListener("ias:project-loaded", () => { window.__iasEditorView = null; });
+function isTypingTarget(t) {
+  if (!t || !t.tagName) return false;
+  if (t.isContentEditable) return true;
+  return /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+}
+// "Focus" in the stage toolbar (under Move / Rotate / Scale): frame + orbit around the selection.
+function ensureFocusButton() {
+  if (document.getElementById("focusIcon")) return;
+  const group = document.querySelector(".transform-controls");
+  if (!group) return;
+  if (!document.getElementById("ias-focus-css")) {
+    const st = document.createElement("style");
+    st.id = "ias-focus-css";
+    st.textContent =
+      ".transform-icon.ias-focus-btn{height:auto;min-height:36px;padding:4px 0 3px;grid-template-rows:auto auto;gap:1px}" +
+      ".transform-icon.ias-focus-btn svg{width:17px;height:17px}" +
+      ".ias-focus-btn .ias-focus-label{font-size:9px;line-height:1;letter-spacing:.02em;pointer-events:none}";
+    document.head.appendChild(st);
+  }
+  const b = document.createElement("button");
+  b.type = "button";
+  b.id = "focusIcon";
+  b.className = "transform-icon ias-focus-btn";
+  b.setAttribute("aria-label", "Focus on the selected object (F)");
+  b.setAttribute("data-tip", "Focus: orbit around the selection (F, or double-click it)");
+  b.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/>' +
+    '<path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg>' +
+    '<span class="ias-focus-label">Focus</span>';
+  group.appendChild(b);
+}
 class Editor {
 constructor() {
+  // Only one Editor may be live: tear down the previous instance so its
+  // listeners, gizmos and helper scenes do not accumulate on every re-init.
+  if (window.__activeEditor && window.__activeEditor !== this) {
+    try {
+      window.__activeEditor.destroy();
+    } catch (e) {
+      console.warn("Failed to destroy previous Editor:", e);
+    }
+  }
+  window.__activeEditor = this;
   this.selectedEntities = [];
   this.sceneEl = document.querySelector("a-scene");
   this.scene = this.sceneEl.object3D;
@@ -44,12 +94,17 @@ constructor() {
   this.addAlignmentIconListeners();
   this.addColorPickerListener();
   
-  document.addEventListener("keydown", (event) => {
+  this._onKeyDown = (event) => {
     if (event.key === "Delete") {
       this.deleteSelectedEntities();
     } else if (event.altKey && event.key === "r") {
       // rotate mode
       this.toggleTransformMode();
+    } else if ((event.key === "f" || event.key === "F") && !event.altKey && !event.ctrlKey && !event.metaKey &&
+        !isTypingTarget(event.target) && this.stageShown()) {
+      // F: orbit around / frame the selection (everything placed when nothing is selected)
+      event.preventDefault();
+      this.focusSelection();
     } else if (event.altKey && event.key === "t") {
       // scale mode
       if (this.currentMode === "scale") {
@@ -59,28 +114,62 @@ constructor() {
         this.setTransformMode("scale");
       }
     }
-  });
+  };
+  document.addEventListener("keydown", this._onKeyDown);
   
   // Safe delete button listener
   const deleteButton = document.getElementById("deleteButton");
   if (deleteButton) {
-    deleteButton.addEventListener("click", () => {
+    this._onDeleteClick = () => {
       this.deleteSelectedEntities();
-    });
+    };
+    deleteButton.addEventListener("click", this._onDeleteClick);
   }
 }
+  destroy() {
+    this._destroyed = true;
+    document.removeEventListener("keydown", this._onKeyDown);
+    const deleteButton = document.getElementById("deleteButton");
+    if (deleteButton && this._onDeleteClick) {
+      deleteButton.removeEventListener("click", this._onDeleteClick);
+    }
+    (this._iconListeners || []).forEach(([el, fn]) => {
+      el.removeEventListener("click", fn);
+    });
+    this._iconListeners = [];
+    if (this.viewport) {
+      this.viewport.destroy();
+      this.viewport = null;
+    }
+    if (this.sceneHelpers) {
+      this.scene.remove(this.sceneHelpers);
+      this.sceneHelpers = null;
+    }
+    if (this.geometry) this.geometry.dispose();
+    if (this.material) this.material.dispose();
+    if (window.__activeEditor === this) window.__activeEditor = null;
+  }
   addTransformIconListeners() {
-    // Translate Icon
-    document.getElementById("translateIcon").addEventListener("click", () => {
-      this.setTransformMode("translate");
-    });
-    // Rotate Icon
-    document.getElementById("rotateIcon").addEventListener("click", () => {
-      this.setTransformMode("rotate");
-    });
-    // Scale Icon
-    document.getElementById("scaleIcon").addEventListener("click", () => {
-      this.setTransformMode("scale");
+    this._iconListeners = [];
+    ensureFocusButton();
+    const focusBtn = document.getElementById("focusIcon");
+    if (focusBtn) {
+      const fn = () => this.focusSelection();
+      focusBtn.addEventListener("click", fn);
+      this._iconListeners.push([focusBtn, fn]);
+    }
+    [
+      ["translateIcon", "translate"],
+      ["rotateIcon", "rotate"],
+      ["scaleIcon", "scale"],
+    ].forEach(([id, mode]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const fn = () => {
+        this.setTransformMode(mode);
+      };
+      el.addEventListener("click", fn);
+      this._iconListeners.push([el, fn]);
     });
   }
   addAlignmentIconListeners() {
@@ -118,6 +207,50 @@ select(entity, add = false) {
   }
   this.updateSelectionUI();
   this.viewport.updateTransform();
+  // the orbit turns around what was just picked (its visual middle), not a spot far behind it
+  if (!add && entity && this.selectedEntities.length === 1) this.orbitTo(entity, false);
+}
+
+// Glide the editor camera to orbit around `target` (frame: fit it in view).
+orbitTo(target, frame, box) {
+  const vc = this.viewport && this.viewport.editorControls;
+  if (!vc || typeof vc.focus !== "function" || !target) return;
+  // Camera mode (reader camera active, e.g. while recording a path): leave the editor camera alone
+  if (this.sceneEl && this.sceneEl.camera && this.camera && this.sceneEl.camera !== this.camera) return;
+  vc.focus(target, { frame: !!frame, box: box || null });
+}
+
+// F / Focus button / double-click: frame the selection; with nothing selected, all placed objects.
+focusSelection() {
+  const vc = this.viewport && this.viewport.editorControls;
+  if (!vc || typeof vc.boundsOf !== "function") return;
+  let list = this.selectedEntities.slice();
+  if (!list.length) {
+    list = this.entities.filter((o) => {
+      const el = o && o.el;
+      if (!el || !el.isConnected || el.classList.contains("myCam")) return false;
+      if (el.hasAttribute("camera") || el.hasAttribute("light") || el.tagName === "A-SKY" || el.tagName === "A-GRID") return false;
+      return el.hasAttribute("gltf-model") || el.hasAttribute("data-ias-primitive") || el.hasAttribute("data-ias-image") ||
+        !!el.querySelector("[gaussian-splatting]");
+    });
+  }
+  if (!list.length) {
+    if (window.IAS && typeof IAS.toast === "function") IAS.toast("Select an object first (click it), then press F or Focus.", { timeout: 3500 });
+    return;
+  }
+  let box = null;
+  list.forEach((o) => {
+    const b = vc.boundsOf(o);
+    if (b) box = box ? box.union(b) : b;
+  });
+  this.orbitTo(list[0], true, box);
+}
+
+stageShown() {
+  const c = this.sceneEl && this.sceneEl.canvas;
+  if (!c || !c.isConnected) return false;
+  const r = c.getBoundingClientRect();
+  return r.width > 40 && r.height > 40 && c.offsetParent !== null;
 }
 
 updateSelectionUI() {
@@ -170,6 +303,13 @@ updateSelectionUI() {
     const existingCameras = document.querySelectorAll(".myCam");
     if (existingCameras.length >= 1) {
       const firstCamera = existingCameras[0];
+      // remember where the user was looking (and orbiting around)
+      try {
+        const oc = firstCamera.getObject3D("camera");
+        if (oc && oc.userData.iasCenter) {
+          window.__iasEditorView = { pos: oc.position.clone(), quat: oc.quaternion.clone(), center: oc.userData.iasCenter.clone() };
+        }
+      } catch (e) {}
       // Detach transform controls from the old camera
       if (this.viewport && this.viewport.transformControls) {
         this.viewport.transformControls.detach();
@@ -186,6 +326,7 @@ updateSelectionUI() {
       active: true,
     });
     this.cameraEl.addEventListener("loaded", () => {
+      if (this._destroyed) return;
       this.camera = this.cameraEl.getObject3D("camera");
       this.initCamera();
       // Reinitialize transform controls for the new camera
@@ -199,9 +340,37 @@ updateSelectionUI() {
     this.scene.add(this.sceneHelpers);
   }
   initCamera() {
-    this.camera.position.set(5, 5, 5);
-    this.camera.lookAt(new THREE.Vector3());
+    const v = window.__iasEditorView;
+    this.startCenter = new THREE.Vector3();
+    if (v) {
+      this.camera.position.copy(v.pos);
+      this.camera.quaternion.copy(v.quat);
+      this.startCenter.copy(v.center);
+    } else if (!this.startFromReaderCamera()) {
+      this.camera.position.set(5, 5, 5);
+      this.camera.lookAt(new THREE.Vector3());
+    }
     this.camera.updateMatrixWorld();
+  }
+  // First view of a project: where the reader camera is, looking where it looks
+  // (orbiting around a point a little ahead), not a fixed spot inside a model.
+  startFromReaderCamera() {
+    try {
+      const el = document.querySelector("[scroll-animator]");
+      const rc = el && el.object3D;
+      if (!rc || !el.getAttribute("camera")) return false;
+      rc.updateMatrixWorld(true);
+      const pos = rc.getWorldPosition(new THREE.Vector3());
+      const quat = rc.getWorldQuaternion(new THREE.Quaternion());
+      if (!isFinite(pos.x) || pos.lengthSq() === 0) return false;
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(quat);
+      this.camera.position.copy(pos);
+      this.camera.quaternion.copy(quat);
+      this.startCenter.copy(pos).addScaledVector(fwd, 15);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
   initEntities() {
     this.scene.children.forEach((entity) => {
@@ -231,12 +400,12 @@ updateSelectionUI() {
   }
   rodationYChange(y) {
     if (this.selectedEntities.length === 1) {
-      this.selectedEntities[0].rotation.y = THREE.Math.degToRad(y);
+      this.selectedEntities[0].rotation.y = THREE.MathUtils.degToRad(y);
     }
   }
   rodationXChange(x) {
     if (this.selectedEntities.length === 1) {
-      this.selectedEntities[0].rotation.x = THREE.Math.degToRad(x);
+      this.selectedEntities[0].rotation.x = THREE.MathUtils.degToRad(x);
       this.viewport.selectionBoxes[0].setFromObject(this.selectedEntities[0]).update();
     }
   }
@@ -279,6 +448,52 @@ class Viewport {
     this.createEditorControls();
     this.createTransformControls();
     this.initEvent();
+    this.watchStage();
+  }
+  // The canvas fills the window but the panels cover part of it; only the <a-scene> box (the
+  // "3D stage") is seen. Shift the editing camera's projection centre to the middle of that box,
+  // so what the camera orbits (and frames) is in the middle of the visible stage, not hidden
+  // behind the left panel. Editing camera only: the reader camera and camera paths are untouched.
+  watchStage() {
+    // (deferred to the next frame: never part of a ResizeObserver loop)
+    this._stageTick = () => {
+      if (this._stageRaf) return;
+      this._stageRaf = requestAnimationFrame(() => {
+        this._stageRaf = 0;
+        this.updateStageOffset();
+      });
+    };
+    window.addEventListener("resize", this._stageTick);
+    if (window.ResizeObserver) {
+      this._stageRO = new ResizeObserver(this._stageTick);
+      if (this.editor.sceneEl) this._stageRO.observe(this.editor.sceneEl);
+      if (this.canvasEl) this._stageRO.observe(this.canvasEl);
+    }
+    this._stageTimer = setInterval(this._stageTick, 1000); // panels sliding without a resize
+    this.updateStageOffset();
+  }
+  updateStageOffset() {
+    const cam = this.camera, canvas = this.canvasEl, sc = this.editor && this.editor.sceneEl;
+    if (!cam || !cam.isPerspectiveCamera || !canvas || !sc) return;
+    const cr = canvas.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+    const fw = cr.width, fh = cr.height;
+    let dx = 0, dy = 0, fracW = 1, fracH = 1;
+    if (fw > 10 && fh > 10 && sr.width > 10 && sr.height > 10) {
+      dx = sr.left + sr.width / 2 - (cr.left + fw / 2);
+      dy = sr.top + sr.height / 2 - (cr.top + fh / 2);
+      fracW = Math.min(1, sr.width / fw);
+      fracH = Math.min(1, sr.height / fh);
+    }
+    if (this.editorControls) this.editorControls.viewFrac = { w: fracW, h: fracH };
+    const key = [fw, fh, dx, dy].map((v) => Math.round(v)).join(",");
+    if (key === this._stageKey) return;
+    this._stageKey = key;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
+      if (cam.view && cam.view.enabled) cam.clearViewOffset();
+    } else {
+      cam.setViewOffset(fw, fh, -dx, -dy, fw, fh);
+    }
+    if (window.IAS_PERF && IAS_PERF.poke) IAS_PERF.poke();
   }
   setTransformMode(mode) {
     if (this.transformControls) {
@@ -297,7 +512,31 @@ class Viewport {
           while (object && !object.el) {
             object = object.parent;
           }
+          // A-Frame tags every mesh of a loaded model with its entity (obj.el): select the entity
+          // itself, not the one sub-mesh that was hit (moving that was never saved, and the
+          // orbit would turn around one part of the model)
+          if (object && object.el && object.el.object3D) object = object.el.object3D;
+          // Part of a group (templates/api.js addGroup)? Alt+click picks the
+          // group; a plain click picks the part and offers the group.
+          let group = null;
+          if (object && object.el && object.el.parentElement && object.el.parentElement.closest) {
+            group = object.el.parentElement.closest('[data-ias-primitive="group"]');
+          }
+          if (group && group.object3D && event.altKey) {
+            object = group.object3D;
+            group = null;
+          }
           if (object && object.el) {
+            if (group && group.object3D && !event.shiftKey && window.IAS && typeof IAS.toast === "function" &&
+                this._lastGroupHint !== object) {
+              this._lastGroupHint = object;
+              const gObj = group.object3D;
+              const gName = group.getAttribute("data-ias-name") || group.id || "group";
+              IAS.toast("Part of group “" + gName + "” (Alt+click selects the group).", {
+                timeout: 5000,
+                action: { label: "Select group", onClick: () => this.editor.select(gObj) },
+              });
+            }
             if (event.shiftKey) {
               if (this.editor.selectedEntities.includes(object)) {
                 this.editor.selectedEntities = this.editor.selectedEntities.filter(
@@ -358,7 +597,61 @@ class Viewport {
       }
       document.removeEventListener(ENDEVENT, onEndEvent, false);
     };
+    this._onStartEvent = onStartEvent;
+    this._onEndEvent = onEndEvent;
     this.canvasEl.addEventListener(STARTEVENT, onStartEvent, false);
+    // Double-click an object: select it and frame it (the orbit then turns around it)
+    this._onDblClick = (event) => {
+      if (this.transformControls && this.transformControls.dragging) return;
+      const pos = this.getMousePosition(this.canvasEl, event.clientX, event.clientY);
+      const hits = this.getIntersects(new THREE.Vector2(pos[0], pos[1]));
+      if (!hits.length) return;
+      let object = hits[0].object;
+      while (object && !object.el) object = object.parent;
+      if (!object || !object.el) return;
+      if (object.el.object3D) object = object.el.object3D; // the entity, not one sub-mesh
+      if (!this.editor.selectedEntities.includes(object) || this.editor.selectedEntities.length !== 1) {
+        this.editor.selectedEntities = [object];
+        this.editor.updateSelectionUI();
+        this.updateTransform();
+      }
+      this.editor.orbitTo(object, true);
+    };
+    this.canvasEl.addEventListener("dblclick", this._onDblClick, false);
+  }
+  destroy() {
+    if (this._stageTick) window.removeEventListener("resize", this._stageTick);
+    if (this._stageRO) this._stageRO.disconnect();
+    if (this._stageTimer) clearInterval(this._stageTimer);
+    if (this._stageRaf) cancelAnimationFrame(this._stageRaf);
+    if (this.camera && this.camera.view && this.camera.view.enabled) this.camera.clearViewOffset();
+    if (this.canvasEl && this._onStartEvent) {
+      this.canvasEl.removeEventListener(STARTEVENT, this._onStartEvent, false);
+    }
+    if (this._onEndEvent) {
+      document.removeEventListener(ENDEVENT, this._onEndEvent, false);
+    }
+    if (this.canvasEl && this._onDblClick) {
+      this.canvasEl.removeEventListener("dblclick", this._onDblClick, false);
+    }
+    this.selectionBoxes.forEach((box) => {
+      this.editor.scene.remove(box);
+      if (box.geometry) box.geometry.dispose();
+      if (box.material) box.material.dispose();
+    });
+    this.selectionBoxes = [];
+    if (this.pivot) {
+      this.editor.scene.remove(this.pivot);
+      this.pivot = null;
+    }
+    if (this.transformControls) {
+      this.transformControls.detach();
+      this.editor.scene.remove(this.transformControls);
+      this.transformControls.dispose();
+    }
+    if (this.editorControls && this.editorControls.dispose) {
+      this.editorControls.dispose();
+    }
   }
   updateTransform() {
     this.transformControls.detach();
@@ -418,6 +711,8 @@ class Viewport {
   createEditorControls() {
     //canvas zoom & drag
     this.editorControls = new THREE.EditorControls(this.camera, this.canvasEl);
+    if (this.editor.startCenter) this.editorControls.center.copy(this.editor.startCenter);
+    this.camera.userData.iasCenter = this.editorControls.center; // read when the camera is replaced
   }
   createTransformControls() {
     this.transformControls = new TransformControls(this.camera, this.canvasEl);
@@ -442,54 +737,14 @@ class Viewport {
           ent.position.copy(this.initialPivotPos).add(deltaPosition).add(relPos);
           ent.quaternion.copy(deltaQuaternion).multiply(init.quaternion).normalize();
           ent.scale.copy(init.scale).multiply(deltaScale);
-          if (ent.el.id.startsWith("splat")) {
-            document.dispatchEvent(
-              new CustomEvent("objectPositionUpdate", {
-                detail: {
-                  id: ent.el.id,
-                  x: ent.position.x,
-                  y: ent.position.y,
-                  z: ent.position.z,
-                },
-              })
-            );
-            document.dispatchEvent(
-              new CustomEvent("objectRotationUpdate", {
-                detail: {
-                  id: ent.el.id,
-                  x: (ent.rotation.x * 180) / Math.PI,
-                  y: (ent.rotation.y * 180) / Math.PI,
-                  z: (ent.rotation.z * 180) / Math.PI,
-                },
-              })
-            );
-          }
+          // (Splat containers used to send objectPositionUpdate / objectRotationUpdate here; the
+          // listener in index.html copied the container's transform onto its child splat, which
+          // sits INSIDE the container, so a splat moved and turned twice as far as its handles
+          // and jumped back after a reload. The child now only carries the ias-pivot offset.)
           this.selectionBoxes[i].setFromObject(ent).update();
         }
       } else {
-        // Single object
-        if (object.el.id.startsWith("splat")) {
-          document.dispatchEvent(
-            new CustomEvent("objectPositionUpdate", {
-              detail: {
-                id: object.el.id,
-                x: object.position.x,
-                y: object.position.y,
-                z: object.position.z,
-              },
-            })
-          );
-          document.dispatchEvent(
-            new CustomEvent("objectRotationUpdate", {
-              detail: {
-                id: object.el.id,
-                x: (object.rotation.x * 180) / Math.PI,
-                y: (object.rotation.y * 180) / Math.PI,
-                z: (object.rotation.z * 180) / Math.PI,
-              },
-            })
-          );
-        }
+        // Single object (no splat events any more: see the multi-object branch above)
         this.selectionBoxes[0].setFromObject(object).update();
       }
     });
@@ -524,7 +779,7 @@ class Viewport {
   }
   setRotation() {
     const object = this.transformControls.object;
-    //object.rotation.y = THREE.Math.degToRad( 90 );
+    //object.rotation.y = THREE.MathUtils.degToRad( 90 );
     window.obj = object;
   }
 }
@@ -535,6 +790,14 @@ THREE.Box3.prototype.expandByObject = (function () {
   var v1 = new THREE.Vector3();
   function traverse(node) {
     var geometry = node.geometry;
+    // splat quads (gaussian-splat-viewer.js) and invisible pick boxes are not what the author sees;
+    // a splat's visual box comes from its data (IAS.pivot.worldBounds)
+    if (geometry !== undefined && node.userData && node.userData.iasSplat) {
+      var sb = window.IAS && IAS.pivot && IAS.pivot.worldBounds ? IAS.pivot.worldBounds(node.parent) : null;
+      if (sb) scope.union(sb);
+      return;
+    }
+    if (geometry !== undefined && node.material && node.material.visible === false) return;
     if (geometry !== undefined) {
       if (geometry.isGeometry) {
         var vertices = geometry.vertices;
@@ -610,21 +873,91 @@ THREE.EditorControls = function (_object, domElement) {
   this.setCamera(_object);
   // events
   var changeEvent = { type: "change" };
-  this.focus = function (target) {
-    var distance;
-    box.setFromObject(target);
-    if (box.isEmpty() === false && !isNaN(box.min.x)) {
-      box.getCenter(center);
-      distance = box.getBoundingSphere(sphere).radius;
-    } else {
-      // Focusing on an Group, AmbientLight, etc
-      center.setFromMatrixPosition(target.matrixWorld);
-      distance = 0.1;
+  // Orbit around an object: the orbit centre moves to the middle of the object's VISUAL box
+  // (IAS.pivot.worldBounds: splats measured from their data, not their 5 m pick box) and the
+  // camera glides there (~0.45 s), staying on its side of the object.
+  //   opts.frame: true -> distance that fits the whole object (F, Focus button, double-click);
+  //   otherwise (selecting) the distance is kept unless the object would not fit or is far away.
+  //   opts.instant: no animation.
+  // (It used to jump to the object's own +z side, aim at its origin and orbit its box centre,
+  // so a splat whose data sits off its origin swung across the screen while orbiting.)
+  var anim = null;
+  this.stopFocus = function () {
+    if (anim) cancelAnimationFrame(anim);
+    anim = null;
+  };
+  this.boundsOf = function (target) {
+    var obj = target && (target.object3D || target);
+    if (!obj) return null;
+    var wb = window.IAS && IAS.pivot && IAS.pivot.worldBounds ? IAS.pivot.worldBounds(obj) : null;
+    if (!wb) {
+      box.setFromObject(obj);
+      if (!box.isEmpty() && isFinite(box.min.x) && isFinite(box.max.x)) wb = box.clone();
     }
-    object.position.copy(
-      target.localToWorld(new THREE.Vector3(0, 0, distance * 2))
-    );
-    object.lookAt(target.getWorldPosition(new THREE.Vector3()));
+    return wb;
+  };
+  this.focus = function (target, opts) {
+    opts = opts || {};
+    var obj = target && (target.object3D || target);
+    if (!obj) return;
+    var wb = opts.box || this.boundsOf(obj);
+    var tc = new THREE.Vector3();
+    var radius;
+    if (wb) {
+      wb.getCenter(tc);
+      radius = Math.max(0.05, wb.getBoundingSphere(sphere).radius);
+    } else {
+      // a group without geometry, a light, a splat still loading…
+      obj.updateMatrixWorld(true);
+      tc.setFromMatrixPosition(obj.matrixWorld);
+      radius = 0.5;
+    }
+    var fit = radius * 1.2;
+    if (!this.isOrthographic && object.fov) {
+      // only the visible stage counts (panels cover part of the canvas: Viewport.updateStageOffset)
+      var vfr = this.viewFrac || { w: 1, h: 1 };
+      var tv = Math.tan(THREE.MathUtils.degToRad(object.fov) / 2);
+      var vf = Math.atan(tv * vfr.h);
+      var hf = Math.atan(tv * (object.aspect || 1) * vfr.w);
+      fit = (radius * 1.1) / Math.sin(Math.min(vf, hf));
+    }
+    var p0 = object.position.clone();
+    var c0 = center.clone();
+    var d0 = Math.max(1e-3, p0.distanceTo(c0));
+    var cur = p0.distanceTo(tc);
+    var dist = opts.frame ? fit : Math.min(Math.max(cur, fit), fit * 2.5);
+    var dir0 = p0.clone().sub(c0).divideScalar(d0);
+    var dirF = p0.clone().sub(tc);
+    if (dirF.lengthSq() < 1e-8) dirF.copy(dir0);
+    dirF.normalize();
+    // stay a little above the object's middle rather than level with or under it
+    if (dirF.y < 0.15) {
+      dirF.y = 0.15;
+      dirF.normalize();
+    }
+    this.stopFocus();
+    var reduce = false;
+    try {
+      reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) {}
+    var ms = opts.instant || reduce ? 0 : 450;
+    var t0 = performance.now();
+    var C = new THREE.Vector3(), D = new THREE.Vector3();
+    var step = function () {
+      var t = ms ? Math.min(1, (performance.now() - t0) / ms) : 1;
+      var k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // ease in-out
+      C.copy(c0).lerp(tc, k);
+      D.copy(dir0).lerp(dirF, k);
+      if (D.lengthSq() < 1e-8) D.copy(dirF);
+      D.normalize();
+      object.position.copy(C).addScaledVector(D, d0 + (dist - d0) * k);
+      object.lookAt(C);
+      center.copy(C);
+      if (window.IAS_PERF && IAS_PERF.poke) IAS_PERF.poke(); // the editor may idle-throttle frames
+      scope.dispatchEvent(changeEvent);
+      anim = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    step();
   };
   this.pan = function (delta) {
     var distance;
@@ -682,6 +1015,7 @@ THREE.EditorControls = function (_object, domElement) {
   // mouse
   function onMouseDown(event) {
     if (scope.enabled === false) return;
+    scope.stopFocus();
     if (event.button === 0) {
       state = STATE.ROTATE;
     } else if (event.button === 1) {
@@ -724,6 +1058,7 @@ THREE.EditorControls = function (_object, domElement) {
   }
   function onMouseWheel(event) {
     event.preventDefault();
+    scope.stopFocus();
     // Normalize deltaY due to https://bugzilla.mozilla.org/show_bug.cgi?id=1392460
     scope.zoom(delta.set(0, 0, event.deltaY > 0 ? 1 : -1));
   }
@@ -731,6 +1066,7 @@ THREE.EditorControls = function (_object, domElement) {
     event.preventDefault();
   }
   this.dispose = function () {
+    scope.stopFocus();
     domElement.removeEventListener("contextmenu", contextmenu, false);
     domElement.removeEventListener("mousedown", onMouseDown, false);
     domElement.removeEventListener("wheel", onMouseWheel, false);
@@ -754,6 +1090,7 @@ THREE.EditorControls = function (_object, domElement) {
   var prevDistance = null;
   function touchStart(event) {
     if (scope.enabled === false) return;
+    scope.stopFocus();
     switch (event.touches.length) {
       case 1:
         touches[0].set(event.touches[0].pageX, event.touches[0].pageY, 0);
@@ -934,6 +1271,18 @@ class TransformControls extends THREE.Object3D {
   }
   // updateMatrixWorld updates key transformation variables
   updateMatrixWorld() {
+    if (this.object !== undefined && this.object.parent === null) {
+      // The selected entity was removed (a project or template loaded, deleted elsewhere):
+      // let go quietly instead of logging an error every frame until the editor is rebuilt.
+      this.detach();
+      setTimeout(() => {
+        const ed = window.__activeEditor;
+        if (ed && ed.viewport && ed.viewport.transformControls === this) {
+          ed.selectedEntities = ed.selectedEntities.filter((o) => o && o.parent);
+          ed.viewport.updateTransform();
+        }
+      }, 0);
+    }
     if (this.object !== undefined) {
       this.object.updateMatrixWorld();
       if (this.object.parent === null) {

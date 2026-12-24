@@ -1,3 +1,24 @@
+/* gaussian-splat-viewer.js — A-Frame "gaussian-splatting" component (.splat / .ply).
+ *
+ * Loading is progressive so something is on screen fast, even for big files:
+ *   - HTTP Range: the first 256 KB (~8k splats) is fetched on its own and drawn as soon
+ *     as it is sorted, while the rest arrives in 4 parallel 4 MB range requests
+ *     (processed in order). Servers without Range support (200 instead of 206) fall back to one
+ *     streamed request, which is also drawn chunk by chunk.
+ *   - antimatter15-style .splat files are ordered by importance (size x opacity), so
+ *     the first chunk is the most visible part of the scene.
+ *   - While loading, depth sorts are throttled (the first one is immediate) and a
+ *     small "Loading detail…" note shows in exported pages (the editor has its
+ *     progress stack instead).
+ *   - LOD preview: src "big.splat#lod0=big-lod0.splat" loads the small file first, then
+ *     the full one in the background and swaps when the full one has caught up. The
+ *     editor makes the lod0 file when a .splat over 30 MB is added
+ *     (IAS_SPLAT_LOD.attach: every 10th splat, radii x1.58 to close the gaps, uploaded
+ *     with IAS.upload); the "#lod0=" part travels with the src through saves and
+ *     exports (relativize turns "=/uploads/" into "=uploads/", so it is packaged).
+ *   - ias-perf.js caps (max splats, sort interval) still apply.
+ * Events on the entity: "splat-first-frame" {ms, count}, "splat-loaded" {ms, count, lod}.
+ */
 AFRAME.registerComponent("gaussian-splatting", {
   schema: {
     src: { type: "string", default: "" },
@@ -13,7 +34,9 @@ AFRAME.registerComponent("gaussian-splatting", {
   init: function () {
     // aframe-specific data
     if (this.data.pixelRatio > 0) {
-      this.el.sceneEl.renderer.setPixelRatio(this.data.pixelRatio);
+      // ias-perf.js (when loaded) owns the pixel ratio; the splat's value becomes a cap.
+      if (window.IAS_PERF && IAS_PERF.capPixelRatio) IAS_PERF.capPixelRatio(this.data.pixelRatio);
+      else this.el.sceneEl.renderer.setPixelRatio(this.data.pixelRatio);
     }
     if (this.data.xrPixelRatio > 0) {
       this.el.sceneEl.renderer.xr.setFramebufferScaleFactor(
@@ -41,7 +64,9 @@ AFRAME.registerComponent("gaussian-splatting", {
     // return;
     //   }
 
-    if (oldData.src !== this.data.src) {
+    // Only the "#lod0=" part changed (the editor just made a preview file): no reload.
+    const baseSrc = (v) => String(v || "").split("#lod0=")[0];
+    if (oldData.src !== this.data.src && (baseSrc(oldData.src) !== baseSrc(this.data.src) || !this.worker)) {
       this.loadData(
         this.el.sceneEl.camera.el.components.camera.camera,
         this.el.object3D,
@@ -60,12 +85,21 @@ AFRAME.registerComponent("gaussian-splatting", {
     }
   },
   initGL: async function (numVertexes) {
+    if (this.removed || !this.worker) return;
     console.log("initGL", numVertexes);
     this.object.frustumCulled = false;
 
     let gl = this.renderer.getContext();
     let mexTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
     this.maxVertexes = mexTextureSize * mexTextureSize;
+    // Light mode (ias-perf.js): cap the splat count so 8 GB machines don't run out of memory.
+    const perfCap = window.IAS_PERF && IAS_PERF.splat ? IAS_PERF.splat.maxSplats : 0;
+    if (perfCap > 0 && perfCap < this.maxVertexes) {
+      this.maxVertexes = perfCap;
+      if (numVertexes > perfCap && IAS_PERF.notify) {
+        IAS_PERF.notify("Showing " + (perfCap / 1e6).toFixed(1) + " M of " + (numVertexes / 1e6).toFixed(1) + " M splats to fit this computer (Performance setting).", "info");
+      }
+    }
 
     if (numVertexes > this.maxVertexes) {
       console.log("numVertexes limited to ", this.maxVertexes, numVertexes);
@@ -98,6 +132,14 @@ AFRAME.registerComponent("gaussian-splatting", {
     );
     this.covAndColorTexture.internalFormat = "RGBA32UI";
     this.covAndColorTexture.needsUpdate = true;
+    // Create the GPU textures now instead of waiting for the first draw of the mesh
+    // (which may be hidden behind a LOD preview, and costs a frame otherwise).
+    if (typeof this.renderer.initTexture === "function") {
+      try {
+        this.renderer.initTexture(this.centerAndScaleTexture);
+        this.renderer.initTexture(this.covAndColorTexture);
+      } catch (err) { /* falls back to waiting for the first draw */ }
+    }
 
     let splatIndexArray = new Uint32Array(
       this.bufferTextureWidth * this.bufferTextureHeight
@@ -307,6 +349,9 @@ void main () {
     const mesh = new THREE.Mesh(geometry, material);
     this.mesh = mesh;
     mesh.frustumCulled = false;
+    mesh.userData.iasSplat = true; // its quad says nothing about the scan's size (editor bounds skip it)
+    // A lower-detail version is still on screen: show this one once it has caught up.
+    if (this._prev) mesh.visible = false;
     this.object.add(mesh);
 
     // this.worker.onmessage = (e) => {
@@ -318,13 +363,19 @@ void main () {
     //   this.sortReady = true;
     // };
 
-    this.worker.onmessage = (e) => {
+    const worker = this.worker;
+    worker.onmessage = (e) => {
+      if (window.IAS_PERF) IAS_PERF.poke(); // new splat data: wake the editor's idle throttle
+      const current = worker === this.worker; // false for a stashed LOD preview's worker
       if (e.data.method === "preprocessed") {
+        if (!current) return;
         const { centerAndScaleChunk, covAndColorChunk, vertexCount, loadedVertexCount } = e.data;
         
         // Update local arrays for reference if needed
         this.centerAndScaleData.set(new Float32Array(centerAndScaleChunk), loadedVertexCount * 4);
         this.covAndColorData.set(new Uint32Array(covAndColorChunk), loadedVertexCount * 4);
+        this._iasProcessed = Math.max(this._iasProcessed || 0, loadedVertexCount + vertexCount);
+        this._iasCheckReady();
 
         const gl = this.renderer.getContext();
         let currentLoaded = loadedVertexCount;
@@ -364,6 +415,11 @@ void main () {
       }
 
       let indexes = new Uint32Array(e.data.sortedIndexes);
+      if (current && e.data.count > 0 && indexes.length > 0 && this._firstFrameMs == null && this._t0 != null) {
+        this._firstFrameMs = Math.round(performance.now() - this._t0);
+        try { this.el.emit("splat-first-frame", { ms: this._firstFrameMs, count: e.data.count, src: this._curSrc }, false); } catch (err) {}
+      }
+      if (current && this._prev && (e.data.count >= this._prev.count || !this._loading)) this._dropPrev();
       if (indexes.length > mesh.geometry.attributes.splatIndex.array.length) {
         const newSplatIndexArray = new Uint32Array(indexes.length);
         mesh.geometry.attributes.splatIndex = new THREE.InstancedBufferAttribute(newSplatIndexArray, 1, false);
@@ -372,10 +428,12 @@ void main () {
       mesh.geometry.attributes.splatIndex.set(indexes);
       mesh.geometry.attributes.splatIndex.needsUpdate = true;
       mesh.geometry.instanceCount = indexes.length;
-      this.sortReady = true;
+      if (current) this.sortReady = true;
+      else if (this._prev && this._prev.worker === worker) this._prev.sortReady = true;
     };
 
     // Wait texture is ready
+    let waits = 0;
     while (true) {
       const centerAndScaleTextureProperties = this.renderer.properties.get(
         this.centerAndScaleTexture
@@ -387,10 +445,13 @@ void main () {
         centerAndScaleTextureProperties &&
         centerAndScaleTextureProperties.__webglTexture &&
         covAndColorTextureProperties &&
-        centerAndScaleTextureProperties.__webglTexture
+        covAndColorTextureProperties.__webglTexture
       ) {
         break;
       }
+      if (this.removed) return;
+      // a hidden mesh never gets drawn: stop hiding it behind the LOD preview
+      if (this._prev && ++waits > 100) this._dropPrev();
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
 
@@ -400,29 +461,284 @@ void main () {
     this.camera = camera;
     this.object = object;
     this.renderer = renderer;
+    const parts = String(src || "").split("#lod0=");
+    const token = (this._loadToken = (this._loadToken || 0) + 1);
+    this._prev && this._dropPrev();
+    if (parts[1]) {
+      // Small preview first, then the full file (kept hidden until it has caught up).
+      const ok = await this._loadOne(parts[1], false, true);
+      if (token !== this._loadToken || this.removed) return;
+      // let the preview be sorted and drawn before the full file takes over the sorting
+      for (let i = 0; ok && this._firstFrameMs == null && i < 100; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        if (token !== this._loadToken || this.removed) return;
+      }
+      await this._loadOne(parts[0], ok, false);
+    } else {
+      await this._loadOne(parts[0], false, false);
+    }
+  },
+  // Loads one file into this component. keepPrev: leave the current splat on screen
+  // until the new one has as many splats sorted (LOD swap).
+  _loadOne: async function (src, keepPrev, isLod) {
     this.loadedVertexCount = 0;
+    this._iasProcessed = 0; // splats the worker has unpacked into centerAndScaleData
+    this._iasBounds = null;
     this.rowLength = 3 * 4 + 3 * 4 + 4 + 4;
+    this._curSrc = src;
+    this._isLod = !!isLod;
 
-    this.worker = new Worker(
-      URL.createObjectURL(
-        new Blob(["(", this.createWorker.toString(), ")(self)"], {
-          type: "application/javascript",
-        })
-      )
+    // Release resources from a previous src before loading a new one
+    if (keepPrev && this.mesh) this._stashPrev();
+    this.disposeSplat();
+    this.removed = false;
+    this._lastSortKey = null;
+    this._lastSortAt = 0;
+    this._lastSortCount = 0;
+    this._t0 = performance.now();
+    this._firstFrameMs = null;
+    this._loading = true;
+
+    this.workerUrl = URL.createObjectURL(
+      new Blob(["(", this.createWorker.toString(), ")(self)"], {
+        type: "application/javascript",
+      })
     );
+    this.worker = new Worker(this.workerUrl);
     this.worker.postMessage({ method: "clear" });
 
+    // IAS progress hook (no-op when IAS.progress is absent, e.g. exported pages)
+    if (!keepPrev) this._iasStartProgress(src);
+    let ok = false;
     try {
-      while (true) {
-        data = await fetch(src);
-        if (data.ok) break;
+      const signal = this._iasAbort ? this._iasAbort.signal : undefined;
+      const isPly = /\.ply$/i.test(src);
+      const rangeable = !isPly && !/^(blob:|data:)/i.test(src);
+      let data;
+      if (rangeable) {
+        // Ask for the first chunk only; a server with Range support answers 206.
+        try {
+          data = await fetch(src, { signal, headers: { Range: "bytes=0-" + (this.FIRST_RANGE - 1) } });
+        } catch (err) {
+          if (this._iasCancelled || this.removed) return false;
+          data = null;
+        }
+        if (data && data.status === 206) {
+          const total = this._rangeTotal(data);
+          if (total > this.FIRST_RANGE) {
+            ok = await this.parseRanged(data, src, total);
+            return ok;
+          }
+          if (total > 0) data = new Response(await data.arrayBuffer(), { headers: { "Content-Length": String(total) } });
+          else data = null; // unknown size: plain request below
+        } else if (data && !data.ok) {
+          data = null;
+        }
+      }
+      let attempts = 0;
+      while (!data) {
+        const res = await fetch(src, signal ? { signal } : undefined);
+        if (res.ok) { data = res; break; }
+        if (this.removed || this._iasCancelled || ++attempts >= (isLod ? 1 : 10)) {
+          throw new Error("Failed to load splat: " + src + " (HTTP " + res.status + ")");
+        }
         console.log("retry", src);
         await new Promise((resolve) => setTimeout(resolve, 1000));
       }
-      this.parseData(data, src);
+      if (this.removed) return false;
+      ok = await this.parseData(data, src);
     } catch (error) {
+      this._loading = false;
+      if (this._iasCancelled) return false;
+      if (isLod) {
+        console.warn("[splat] preview file not available, loading the full one:", src);
+        return false;
+      }
       console.error(error);
+      if (this._iasProg) this._iasProg.fail(error && error.message ? error.message : "Splat failed to load");
+      this._iasProg = null;
+      this._detail(false);
     }
+    return ok;
+  },
+  FIRST_SPLATS: 16384, // first slice drawn on its own before the rest is processed
+  // Resolves once the first slice is sorted and drawn (or after 400 ms), so the worker
+  // is not busy with the whole file before anything shows.
+  _afterFirst: function () {
+    const t = performance.now();
+    return new Promise((resolve) => {
+      const check = () => {
+        if (this._firstFrameMs != null || this.removed || !this.worker || performance.now() - t > 400) resolve();
+        else setTimeout(check, 8);
+      };
+      check();
+    });
+  },
+  FIRST_RANGE: 256 * 1024, // ~8k splats: drawn as soon as they arrive (multiple of 32 bytes)
+  RANGE_CHUNK: 4 * 1024 * 1024,
+  RANGE_PARALLEL: 4,
+  _rangeTotal: function (res) {
+    const cr = res.headers.get("Content-Range") || "";
+    const m = /\/(\d+)\s*$/.exec(cr);
+    return m ? parseInt(m[1], 10) : 0;
+  },
+  // 206 path: first chunk now, the rest in parallel range requests, processed in order.
+  parseRanged: async function (first, src, total) {
+    const signal = this._iasAbort ? this._iasAbort.signal : undefined;
+    if (window.IAS_PERF && IAS_PERF.checkLoad) IAS_PERF.checkLoad("splat", total, src);
+    await this.initGL(Math.floor(total / this.rowLength));
+    if (this.removed || !this.worker) return false;
+    let carry = null;
+    let done = 0;
+    const feed = (buf) => {
+      let bytes = new Uint8Array(buf);
+      if (carry && carry.length) {
+        const joined = new Uint8Array(carry.length + bytes.length);
+        joined.set(carry, 0);
+        joined.set(bytes, carry.length);
+        bytes = joined;
+      }
+      const rows = Math.floor(bytes.length / this.rowLength);
+      const used = rows * this.rowLength;
+      carry = used < bytes.length ? bytes.slice(used) : null;
+      if (rows > 0) {
+        const own = used === bytes.byteLength && bytes.byteOffset === 0 && bytes.buffer.byteLength === used
+          ? bytes.buffer : bytes.slice(0, used).buffer;
+        this.pushDataBuffer(own, rows);
+      }
+      done += buf.byteLength;
+      if (this._iasProg) this._iasProg.update(done, total);
+      this._detail(true, done / total);
+    };
+    const ranges = [];
+    for (let a = this.FIRST_RANGE; a < total; a += this.RANGE_CHUNK) ranges.push([a, Math.min(total, a + this.RANGE_CHUNK) - 1]);
+    const getRange = async (r) => {
+      for (let attempt = 0; ; attempt++) {
+        const res = await fetch(src, { signal, headers: { Range: "bytes=" + r[0] + "-" + r[1] } });
+        if (res.status === 206) return res.arrayBuffer();
+        if (attempt >= 2) throw new Error("Range request failed: HTTP " + res.status);
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
+    };
+    const inflight = [];
+    let next = 0;
+    try {
+      // the rest starts downloading now, in parallel with the first chunk
+      while (next < ranges.length && inflight.length < this.RANGE_PARALLEL) inflight.push(getRange(ranges[next++]));
+      feed(await first.arrayBuffer());
+      await this._afterFirst();
+      while (inflight.length) {
+        const buf = await inflight.shift();
+        if (this.removed || !this.worker) {
+          inflight.forEach((p) => p.catch(() => {}));
+          return false;
+        }
+        if (next < ranges.length) inflight.push(getRange(ranges[next++]));
+        feed(buf);
+      }
+    } catch (error) {
+      inflight.forEach((p) => p.catch(() => {}));
+      if (this._iasCancelled || this.removed) return false;
+      throw error;
+    }
+    this._finishLoad();
+    return true;
+  },
+  _finishLoad: function () {
+    this._loading = false;
+    this._lastSortKey = null; // sort once more with everything
+    this._lastSortAt = 0;
+    if (!this._isLod) {
+      if (this._iasProg) this._iasProg.done();
+      this._iasProg = null;
+      this._detail(false);
+    }
+    const ms = Math.round(performance.now() - (this._t0 || 0));
+    this._iasBounds = null; // new data: getLocalBounds() measures again
+    try { this.el.emit("splat-loaded", { ms, count: this.loadedVertexCount, lod: this._isLod, src: this._curSrc }, false); } catch (err) {}
+    this._iasCheckReady();
+  },
+  // "splat-data-ready": the file is read AND the worker has unpacked every splat, so
+  // centerAndScaleData (and getLocalBounds) is complete ("splat-loaded" comes before that).
+  _iasCheckReady: function () {
+    if (this._loading || !this.loadedVertexCount || this._iasReadyFor === this._curSrc + "|" + this.loadedVertexCount) return;
+    if ((this._iasProcessed || 0) < this.loadedVertexCount) return;
+    this._iasReadyFor = this._curSrc + "|" + this.loadedVertexCount;
+    this._iasBounds = null;
+    try { this.el.emit("splat-data-ready", { count: this.loadedVertexCount, lod: this._isLod, src: this._curSrc }, false); } catch (err) {}
+  },
+  // Visual bounding box of the loaded splats in this entity's local space (metres), or null.
+  // The shader draws a splat stored at (x, y, z) at local (x, -y, z) (see getModelViewMatrix),
+  // so y is flipped here. Robust: the 0.5 % / 99.5 % percentile on each axis, so a few stray
+  // floaters far away don't drag the centre; splats hidden by displayRadius are left out.
+  // Used by the editor to centre a placed splat over its origin and to aim the orbit camera.
+  getLocalBounds: function () {
+    const n = Math.min(this.loadedVertexCount || 0, this._iasProcessed || 0, this.centerAndScaleData ? this.centerAndScaleData.length / 4 : 0);
+    if (!n) return null;
+    if (this._iasBounds && this._iasBounds.n === n) return this._iasBounds;
+    const d = this.centerAndScaleData;
+    const r = this.data.displayRadius || { x: 10, y: 10, z: 10 };
+    const step = Math.max(1, Math.floor(n / 200000)); // a sample is plenty for percentiles
+    const xs = [], ys = [], zs = [];
+    for (let i = 0; i < n; i += step) {
+      const x = d[i * 4], y = d[i * 4 + 1], z = d[i * 4 + 2];
+      if (!isFinite(x) || !isFinite(y) || !isFinite(z)) continue;
+      if (Math.abs(x) > r.x || Math.abs(y) > r.y || Math.abs(z) > r.z) continue;
+      xs.push(x); ys.push(-y); zs.push(z);
+    }
+    if (!xs.length) return null;
+    const pick = (arr) => {
+      const a = Float32Array.from(arr).sort();
+      const lo = a[Math.floor(0.005 * (a.length - 1))], hi = a[Math.ceil(0.995 * (a.length - 1))];
+      return [lo, hi];
+    };
+    const bx = pick(xs), by = pick(ys), bz = pick(zs);
+    this._iasBounds = { n: n, min: { x: bx[0], y: by[0], z: bz[0] }, max: { x: bx[1], y: by[1], z: bz[1] } };
+    return this._iasBounds;
+  },
+  // Subtle "Loading detail…" note for readers (exported pages have no progress stack).
+  _detail: function (show, frac) {
+    if (window.IAS && IAS.progress && typeof IAS.progress.start === "function") return;
+    let n = this._detailEl;
+    if (!show) {
+      if (n) n.remove();
+      this._detailEl = null;
+      return;
+    }
+    if (this._firstFrameMs == null && !this._prev) return; // nothing drawn yet: keep the screen calm
+    if (!n) {
+      n = this._detailEl = document.createElement("div");
+      n.setAttribute("role", "status");
+      n.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483000;pointer-events:none;" +
+        "font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:999px;opacity:.85";
+      document.body.appendChild(n);
+    }
+    n.textContent = "Loading detail… " + (frac > 0 ? Math.min(99, Math.round(frac * 100)) + "%" : "");
+  },
+  _stashPrev: function () {
+    this._dropPrev();
+    this._prev = {
+      count: this.loadedVertexCount,
+      worker: this.worker, workerUrl: this.workerUrl, mesh: this.mesh,
+      t1: this.centerAndScaleTexture, t2: this.covAndColorTexture,
+    };
+    this.worker = null; this.workerUrl = null; this.mesh = null;
+    this.centerAndScaleTexture = null; this.covAndColorTexture = null;
+  },
+  _dropPrev: function () {
+    const p = this._prev;
+    if (!p) return;
+    this._prev = null;
+    if (p.worker) p.worker.terminate();
+    if (p.workerUrl) URL.revokeObjectURL(p.workerUrl);
+    if (p.mesh) {
+      if (p.mesh.parent) p.mesh.parent.remove(p.mesh);
+      p.mesh.geometry.dispose();
+      p.mesh.material.dispose();
+    }
+    if (p.t1) p.t1.dispose();
+    if (p.t2) p.t2.dispose();
+    if (this.mesh) this.mesh.visible = true;
   },
   parseData: async function (data, src) {
     const reader = data.body.getReader();
@@ -434,7 +750,12 @@ void main () {
     let totalDownloadBytes = _totalDownloadBytes
       ? parseInt(_totalDownloadBytes)
       : undefined;
+    // A gzip-encoded response reports the compressed length: don't size buffers from it.
+    if (data.headers.get("Content-Encoding")) totalDownloadBytes = undefined;
 
+    if (totalDownloadBytes && window.IAS_PERF && IAS_PERF.checkLoad) {
+      IAS_PERF.checkLoad("splat", totalDownloadBytes, src);
+    }
     if (totalDownloadBytes != undefined) {
       let numVertexes = Math.floor(totalDownloadBytes / this.rowLength);
       await this.initGL(numVertexes);
@@ -442,35 +763,32 @@ void main () {
     }
 
     const chunks = [];
-    const start = Date.now();
-    let lastReportedProgress = 0;
-    let isPly = src.endsWith(".ply");
+    let isPly = /\.ply$/i.test(src);
+    let processed = 0; // pushes so far: the first one is small so it shows quickly
 
     while (true) {
       try {
         const { value, done } = await reader.read();
+        if (this.removed || !this.worker) {
+          reader.cancel();
+          return false;
+        }
         if (done) {
-          console.log("Completed download.");
           break;
         }
         bytesDownloaded += value.length;
-        if (totalDownloadBytes != undefined) {
-          const mbps =
-            bytesDownloaded / 1024 / 1024 / ((Date.now() - start) / 1000);
-          const percent = (bytesDownloaded / totalDownloadBytes) * 100;
-        }
+        if (this._iasProg) this._iasProg.update(bytesDownloaded, totalDownloadBytes);
+        if (totalDownloadBytes) this._detail(true, bytesDownloaded / totalDownloadBytes);
         chunks.push(value);
 
         const bytesRemains = bytesDownloaded - bytesProcesses;
-        // if (
-        //   !isPly &&
-        //   totalDownloadBytes != undefined &&
-        //   bytesRemains > this.rowLength
-        // ) {
-        //   let vertexCount = Math.floor(bytesRemains / this.rowLength);
-        const PROCESS_THRESHOLD = 1024 * 256; // 256 KB — adjust 128–512 KB
+        // First push at 256 KB (~8k splats) so a frame appears almost at once,
+        // later ones at 2 MB (fewer messages and texture uploads).
+        const PROCESS_THRESHOLD = processed === 0 ? 1024 * 256 : 1024 * 1024 * 2;
         if (!isPly && totalDownloadBytes && bytesRemains > PROCESS_THRESHOLD) {
           let vertexCount = Math.floor(bytesRemains / this.rowLength);
+          // the first push stays small even when the stream hands over a huge chunk
+          if (processed === 0) vertexCount = Math.min(vertexCount, this.FIRST_SPLATS);
           const concatenatedChunksbuffer = new Uint8Array(bytesRemains);
           let offset = 0;
           for (const chunk of chunks) {
@@ -497,11 +815,18 @@ void main () {
             0
           );
           this.pushDataBuffer(buffer.buffer, vertexCount);
+          processed++;
           bytesProcesses += vertexCount * this.rowLength;
+          if (processed === 1) await this._afterFirst();
         }
       } catch (error) {
+        if (this._iasCancelled) return false;
         console.error(error);
-        break;
+        if (this._iasProg) this._iasProg.fail("Splat download interrupted");
+        this._iasProg = null;
+        this._detail(false);
+        this._loading = false;
+        return false;
       }
     }
 
@@ -528,10 +853,46 @@ void main () {
         await this.initGL(numVertexes);
         glInitialized = true;
       }
+      if (numVertexes * this.rowLength !== concatenatedChunks.byteLength) {
+        concatenatedChunks = concatenatedChunks.slice(0, numVertexes * this.rowLength);
+      }
+      // Nothing drawn yet (small file, unknown size or .ply): show a first slice, then the rest.
+      if (processed === 0 && numVertexes > this.FIRST_SPLATS * 2) {
+        const head = concatenatedChunks.slice(0, this.FIRST_SPLATS * this.rowLength);
+        this.pushDataBuffer(head.buffer, this.FIRST_SPLATS);
+        await this._afterFirst();
+        if (this.removed || !this.worker) return false;
+        concatenatedChunks = concatenatedChunks.slice(this.FIRST_SPLATS * this.rowLength);
+        numVertexes -= this.FIRST_SPLATS;
+      }
       this.pushDataBuffer(concatenatedChunks.buffer, numVertexes);
     }
+    this._finishLoad();
+    return true;
+  },
+  // Shows download progress in the editor's IAS.progress stack, if present.
+  _iasStartProgress: function (src) {
+    if (this._iasProg) this._iasProg.done();
+    this._iasProg = null;
+    this._iasCancelled = false;
+    this._iasAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const ias = typeof window !== "undefined" ? window.IAS : null;
+    if (!ias || !ias.progress || typeof ias.progress.start !== "function") return;
+    const self = this;
+    const name = /^blob:|^data:/.test(String(src)) ? "uploaded splat" : String(src).split(/[?#]/)[0].split("/").pop();
+    this._iasProg = ias.progress.start({
+      id: "splat-" + (this.el && this.el.id ? this.el.id : Math.random().toString(36).slice(2)),
+      label: "Loading splat: " + name,
+      cancellable: !!this._iasAbort,
+      onCancel: function () {
+        self._iasCancelled = true;
+        self._iasProg = null;
+        if (self._iasAbort) self._iasAbort.abort();
+      },
+    });
   },
   pushDataBuffer: function (buffer, vertexCount) {
+    if (!this.worker) return;
     if (this.loadedVertexCount + vertexCount > this.maxVertexes) {
       vertexCount = this.maxVertexes - this.loadedVertexCount;
     }
@@ -550,6 +911,12 @@ void main () {
   },
   tick: function (time, timeDelta) {
     if (this.sortReady) {
+      // ias-perf.js: sort less often on slower tiers.
+      let sortMs = window.IAS_PERF && IAS_PERF.splat ? IAS_PERF.splat.sortIntervalMs : 0;
+      // While streaming, new splats arrive many times a second: re-sort at most ~5x/s
+      // (the first sort is immediate so the first chunk shows at once).
+      if (this._loading && this._lastSortCount > 0) sortMs = Math.max(sortMs, 200);
+      if (sortMs > 0 && this._lastSortAt && this._lastSortCount > 0 && time - this._lastSortAt < sortMs) return;
       this.sortReady = false;
 
       // Always use the active camera from the scene
@@ -574,6 +941,22 @@ void main () {
         worldToCutout.copy(this.cutout.matrixWorld);
         worldToCutout.invert();
         worldToCutout.multiply(this.object.matrixWorld);
+      }
+      // Skip a sort that would give the same order (same view, cutout and splat
+      // count): saves CPU and lets the editor go idle while nothing moves.
+      const sortKey = view.join(",") + "|" + this.loadedVertexCount + "|" + (this.cutout ? worldToCutout.elements.join(",") : "");
+      if (sortKey === this._lastSortKey) {
+        this.sortReady = true;
+        return;
+      }
+      this._lastSortKey = sortKey;
+      this._lastSortAt = time;
+      this._lastSortCount = this.loadedVertexCount;
+      // keep the LOD preview that is still on screen in the right order too
+      const prev = this._prev;
+      if (prev && prev.worker && prev.sortReady !== false) {
+        prev.sortReady = false;
+        prev.worker.postMessage({ method: "sort", view: view.slice().buffer, cutout: this.cutout ? new Float32Array(worldToCutout.elements) : undefined });
       }
       this.worker.postMessage(
         {
@@ -620,7 +1003,16 @@ void main () {
     return mtx;
   },
   createWorker: function (self) {
-    let matrices = undefined;
+    // Sort data: x, y, z, importance per splat (4 floats), indexed like the textures.
+    let centers = undefined;
+    let count = 0;
+    const ensure = function (n) {
+      if (centers && centers.length >= n * 4) return;
+      const cap = Math.max(n, centers ? (centers.length / 4) * 2 : 0, 65536);
+      const next = new Float32Array(cap * 4);
+      if (centers) next.set(centers.subarray(0, count * 4));
+      centers = next;
+    };
 
     // multiply: matrix4x4 * vector3
     const mul = function mul(e, x, y, z) {
@@ -638,8 +1030,7 @@ void main () {
       return vec1[0] * vec2[0] + vec1[1] * vec2[1] + vec1[2] * vec2[2];
     };
 
-    const sortSplats = function (matrices, view, cutout = undefined) {
-      const vertexCount = matrices.length / 16;
+    const sortSplats = function (matrices, vertexCount, view, cutout = undefined) {
       const threshold = -0.0001;
 
       let maxDepth = -Infinity,
@@ -649,17 +1040,17 @@ void main () {
       let validCount = 0;
 
       for (let i = 0; i < vertexCount; i++) {
-        const base = i * 16;
+        const base = i * 4;
         const depth =
-          view[0] * matrices[base + 12] +
-          view[1] * matrices[base + 13] +
-          view[2] * matrices[base + 14] +
+          view[0] * matrices[base] +
+          view[1] * matrices[base + 1] +
+          view[2] * matrices[base + 2] +
           view[3];
 
         if (cutout !== undefined) {
-          const posX = matrices[base + 12],
-            posY = matrices[base + 13],
-            posZ = matrices[base + 14];
+          const posX = matrices[base],
+            posY = matrices[base + 1],
+            posZ = matrices[base + 2];
           const cutoutSpacePos = mul(cutout, posX, -posY, posZ);
 
           if (
@@ -673,7 +1064,7 @@ void main () {
             continue;
         }
 
-        if (depth < 0 && matrices[base + 15] > threshold * depth) {
+        if (depth < 0 && matrices[base + 3] > threshold * depth) {
           depthList[validCount] = depth;
           validIndexList[validCount++] = i;
           if (depth > maxDepth) maxDepth = depth;
@@ -709,7 +1100,8 @@ void main () {
         
         const centerAndScaleChunk = new Float32Array(vertexCount * 4);
         const covAndColorChunk = new Uint32Array(vertexCount * 4);
-        const new_matrices = new Float32Array(vertexCount * 16);
+        ensure(loadedVertexCount + vertexCount);
+        const new_matrices = centers;
 
         const covAndColorChunk_uint8 = new Uint8ClampedArray(covAndColorChunk.buffer);
         const covAndColorChunk_int16 = new Int16Array(covAndColorChunk.buffer);
@@ -776,32 +1168,14 @@ void main () {
           covAndColorChunk_uint8[i * 16 + 14] = u_buffer[32 * i + 24 + 2];
           covAndColorChunk_uint8[i * 16 + 15] = u_buffer[32 * i + 24 + 3];
 
-          // Store for sorting
-          const base = i * 16;
-          new_matrices[base + 0] = r0;
-          new_matrices[base + 1] = r1;
-          new_matrices[base + 2] = r2;
-          new_matrices[base + 4] = r4;
-          new_matrices[base + 5] = r5;
-          new_matrices[base + 6] = r6;
-          new_matrices[base + 8] = r8;
-          new_matrices[base + 9] = r9;
-          new_matrices[base + 10] = r10;
-          new_matrices[base + 12] = cx;
-          new_matrices[base + 13] = cy;
-          new_matrices[base + 14] = cz;
-          new_matrices[base + 15] = Math.max(sx, sy, sz) * opac;
+          // Store for sorting (at the same index as in the textures)
+          const base = (loadedVertexCount + i) * 4;
+          new_matrices[base + 0] = cx;
+          new_matrices[base + 1] = cy;
+          new_matrices[base + 2] = cz;
+          new_matrices[base + 3] = Math.max(sx, sy, sz) * opac;
         }
-
-        // Add to worker's internal matrices list
-        if (matrices === undefined) {
-          matrices = new_matrices;
-        } else {
-          const resized = new Float32Array(matrices.length + new_matrices.length);
-          resized.set(matrices);
-          resized.set(new_matrices, matrices.length);
-          matrices = resized;
-        }
+        count = Math.max(count, loadedVertexCount + vertexCount);
 
         self.postMessage({
           method: "preprocessed",
@@ -813,31 +1187,34 @@ void main () {
         return;
       }
       if (e.data.method == "clear") {
-        matrices = undefined;
+        centers = undefined;
+        count = 0;
       }
       if (e.data.method == "push") {
-        const new_matrices = new Float32Array(e.data.matrices);
-        if (matrices === undefined) {
-          matrices = new_matrices;
-        } else {
-          const resized = new Float32Array(matrices.length + new_matrices.length);
-          resized.set(matrices);
-          resized.set(new_matrices, matrices.length);
-          matrices = resized;
+        // legacy: 4x4 matrices per splat (translation in 12..14, importance in 15)
+        const m = new Float32Array(e.data.matrices);
+        const n = m.length / 16;
+        ensure(count + n);
+        for (let i = 0; i < n; i++) {
+          centers[(count + i) * 4] = m[i * 16 + 12];
+          centers[(count + i) * 4 + 1] = m[i * 16 + 13];
+          centers[(count + i) * 4 + 2] = m[i * 16 + 14];
+          centers[(count + i) * 4 + 3] = m[i * 16 + 15];
         }
+        count += n;
       }
       if (e.data.method == "sort") {
-        if (matrices === undefined) {
+        if (centers === undefined || count === 0) {
           const sortedIndexes = new Uint32Array(1);
-          self.postMessage({ sortedIndexes }, [sortedIndexes.buffer]);
+          self.postMessage({ sortedIndexes, count: 0 }, [sortedIndexes.buffer]);
         } else {
           const view = new Float32Array(e.data.view);
           const cutout =
             e.data.cutout !== undefined
               ? new Float32Array(e.data.cutout)
               : undefined;
-          const sortedIndexes = sortSplats(matrices, view, cutout);
-          self.postMessage({ sortedIndexes }, [sortedIndexes.buffer]);
+          const sortedIndexes = sortSplats(centers, count, view, cutout);
+          self.postMessage({ sortedIndexes, count }, [sortedIndexes.buffer]);
         }
       }
     };
@@ -1046,6 +1423,41 @@ void main () {
     console.timeEnd("build buffer");
     return buffer;
   },
+  disposeSplat: function () {
+    if (this.worker) {
+      this.worker.terminate();
+      this.worker = null;
+    }
+    if (this.workerUrl) {
+      URL.revokeObjectURL(this.workerUrl);
+      this.workerUrl = null;
+    }
+    if (this.mesh) {
+      if (this.mesh.parent) this.mesh.parent.remove(this.mesh);
+      if (this.mesh.geometry) this.mesh.geometry.dispose();
+      if (this.mesh.material) this.mesh.material.dispose();
+      this.mesh = null;
+    }
+    if (this.centerAndScaleTexture) {
+      this.centerAndScaleTexture.dispose();
+      this.centerAndScaleTexture = null;
+    }
+    if (this.covAndColorTexture) {
+      this.covAndColorTexture.dispose();
+      this.covAndColorTexture = null;
+    }
+    this.sortReady = false;
+  },
+  remove: function () {
+    this.removed = true;
+    this._loadToken = (this._loadToken || 0) + 1;
+    this._loading = false;
+    this._detail(false);
+    this._dropPrev();
+    if (this._iasProg) this._iasProg.fail("Splat removed before it finished loading");
+    this._iasProg = null;
+    this.disposeSplat();
+  },
   setColorEffect: function (effect) {
     this.data.colorEffect = effect;
     if (this.mesh && this.mesh.material) {
@@ -1073,3 +1485,57 @@ void main () {
     }
   },
 });
+
+/* LOD preview files for big .splat uploads (editor). A "lod0" file keeps every
+ * EVERY-th splat (antimatter15 rows: 32 bytes = position f32x3, scale f32x3,
+ * rgba u8x4, rotation u8x4) with its scale multiplied by SCALE so the thinner
+ * cloud still covers the surfaces. It is uploaded next to the original
+ * (IAS.upload -> /uploads/…lod0.splat) and the entity's src becomes
+ * "<full>#lod0=<preview>", which the component above loads first. */
+(function () {
+  if (window.IAS_SPLAT_LOD) return;
+  const ROW = 32;
+  const api = {
+    THRESHOLD: 30 * 1024 * 1024,
+    EVERY: 10,
+    SCALE: 1.58, // ~EVERY^0.2: fills most gaps without visibly blobbing
+    make: function (buffer, every, scale) {
+      every = every || api.EVERY;
+      scale = scale || api.SCALE;
+      const n = Math.floor(buffer.byteLength / ROW);
+      const m = Math.ceil(n / every);
+      const src = new Uint8Array(buffer, 0, n * ROW);
+      const out = new Uint8Array(m * ROW);
+      const f = new Float32Array(out.buffer);
+      for (let i = 0, j = 0; i < n; i += every, j++) {
+        out.set(src.subarray(i * ROW, i * ROW + ROW), j * ROW);
+        f[j * 8 + 3] *= scale;
+        f[j * 8 + 4] *= scale;
+        f[j * 8 + 5] *= scale;
+      }
+      return out.buffer;
+    },
+    // file: the original File/Blob; url: its /uploads/ URL; splatEl: the entity with gaussian-splatting.
+    attach: async function (file, url, splatEl) {
+      try {
+        if (!file || file.size < api.THRESHOLD || !/\.splat$/i.test(file.name || "")) return null;
+        if (!window.IAS || typeof IAS.upload !== "function" || !/^\/?uploads\//.test(String(url))) return null;
+        const lod = api.make(await file.arrayBuffer());
+        const name = String(file.name).replace(/\.splat$/i, "") + ".lod0.splat";
+        const res = await IAS.upload(new File([lod], name, { type: "application/octet-stream" }), { label: "Saving preview of" });
+        if (!res || !res.uploaded) return null;
+        const full = String(url).split("#lod0=")[0];
+        const src = full + "#lod0=" + res.url;
+        if (splatEl && splatEl.isConnected) {
+          const cur = splatEl.getAttribute("gaussian-splatting");
+          if (cur && String(cur.src).split("#lod0=")[0] === full) splatEl.setAttribute("gaussian-splatting", "src", src);
+        }
+        return src;
+      } catch (e) {
+        console.warn("[splat] could not make a preview file:", e);
+        return null;
+      }
+    },
+  };
+  window.IAS_SPLAT_LOD = api;
+})();

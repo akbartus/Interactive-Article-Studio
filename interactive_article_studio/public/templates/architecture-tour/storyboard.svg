@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter Tight, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D6452F"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#F4EFE6"/>
+
+  <!-- Panel 1: the house from across the street -->
+  <g transform="translate(20,20)">
+    <rect width="290" height="220" rx="10" fill="#fffdf8" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="26" cy="26" r="14" fill="#1B1A17"/>
+    <text x="26" y="31" fill="#F4EFE6" font-size="15" font-weight="700" text-anchor="middle">1</text>
+    <rect x="0" y="160" width="290" height="22" fill="#9aa874"/>
+    <rect x="0" y="182" width="290" height="10" fill="#d9d1c1"/>
+    <rect x="0" y="192" width="290" height="28" fill="#4a4a48"/>
+    <line x1="10" y1="206" x2="280" y2="206" stroke="#F4EFE6" stroke-width="2" stroke-dasharray="14 10"/>
+    <!-- white day wing -->
+    <rect x="150" y="112" width="96" height="48" fill="#ffffff" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="160" y="122" width="76" height="28" fill="#9cc7cf" stroke="#1B1A17" stroke-width="1"/>
+    <!-- glass stair tower with timber fins -->
+    <rect x="108" y="66" width="44" height="94" fill="#56636b" stroke="#1B1A17" stroke-width="1.5"/>
+    <g stroke="#a8573a" stroke-width="4">
+      <line x1="116" y1="72" x2="116" y2="156"/><line x1="126" y1="72" x2="126" y2="156"/>
+      <line x1="136" y1="72" x2="136" y2="156"/><line x1="146" y1="72" x2="146" y2="156"/>
+    </g>
+    <!-- night wing -->
+    <rect x="62" y="98" width="46" height="62" fill="#f1ede6" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="70" y="108" width="12" height="18" fill="#9cc7cf"/><rect x="88" y="108" width="12" height="18" fill="#9cc7cf"/>
+    <!-- trees + people -->
+    <circle cx="34" cy="132" r="18" fill="#3f8a55"/><rect x="32" y="146" width="4" height="16" fill="#6b4a32"/>
+    <circle cx="268" cy="136" r="14" fill="#3f8a55"/><rect x="266" y="146" width="4" height="14" fill="#6b4a32"/>
+    <g fill="#2E8C99"><rect x="88" y="170" width="5" height="14" rx="2"/><circle cx="90.5" cy="167" r="3"/></g>
+    <g fill="#D6452F"><rect x="200" y="168" width="5" height="16" rx="2"/><circle cx="202.5" cy="165" r="3"/></g>
+  </g>
+  <text x="165" y="270" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">From the street</text>
+
+  <!-- Panel 2: camera path round the house and onto the roof (plan view) -->
+  <g transform="translate(335,20)">
+    <rect width="290" height="220" rx="10" fill="#fffdf8" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="26" cy="26" r="14" fill="#1B1A17"/>
+    <text x="26" y="31" fill="#F4EFE6" font-size="15" font-weight="700" text-anchor="middle">2</text>
+    <rect x="0" y="168" width="290" height="30" fill="#4a4a48"/>
+    <rect x="0" y="158" width="290" height="10" fill="#d9d1c1"/>
+    <rect x="60" y="70" width="170" height="84" fill="#9aa874"/>
+    <rect x="96" y="86" width="40" height="52" fill="#56636b"/>
+    <rect x="136" y="86" width="66" height="52" fill="#ffffff" stroke="#1B1A17" stroke-width="1.5"/>
+    <g stroke="#a8573a" stroke-width="2.5"><line x1="140" y1="94" x2="198" y2="94"/><line x1="140" y1="102" x2="198" y2="102"/><line x1="140" y1="110" x2="198" y2="110"/></g>
+    <!-- dashed red camera path -->
+    <path d="M36 186 C 90 182, 150 176, 236 170 C 262 160, 264 120, 246 96 C 232 78, 200 70, 172 96" fill="none" stroke="#D6452F" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+    <circle cx="36" cy="186" r="5" fill="#1B1A17"/>
+    <text x="46" y="210" font-size="12" fill="#1B1A17">far pavement</text>
+    <text x="214" y="62" font-size="12" fill="#1B1A17">roof terrace</text>
+    <text x="70" y="58" font-size="12" fill="#2E8C99">scroll ↓</text>
+  </g>
+  <text x="480" y="270" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">Circle it, climb to the roof</text>
+
+  <!-- Panel 3: cut-away ground floor + verdict -->
+  <g transform="translate(650,20)">
+    <rect width="290" height="220" rx="10" fill="#fffdf8" stroke="#1B1A17" stroke-width="2"/>
+    <circle cx="26" cy="26" r="14" fill="#1B1A17"/>
+    <text x="26" y="31" fill="#F4EFE6" font-size="15" font-weight="700" text-anchor="middle">3</text>
+    <!-- isometric cut-away -->
+    <polygon points="145,190 265,130 145,70 25,130" fill="#e9e1d2" stroke="#1B1A17" stroke-width="1.5"/>
+    <polygon points="145,170 235,125 145,80 55,125" fill="#e8a560"/>
+    <g stroke="#ffffff" stroke-width="4" fill="none">
+      <polyline points="55,125 145,170 235,125"/>
+      <line x1="100" y1="102" x2="190" y2="147"/>
+      <line x1="145" y1="80" x2="100" y2="148"/>
+    </g>
+    <rect x="160" y="128" width="26" height="10" rx="2" fill="#2E8C99" transform="rotate(27 173 133)"/>
+    <rect x="92" y="112" width="20" height="12" rx="2" fill="#56636b" transform="rotate(27 102 118)"/>
+    <rect x="180" y="58" width="92" height="26" rx="13" fill="#1B1A17"/>
+    <text x="226" y="76" font-size="13" font-weight="700" fill="#F4EFE6" text-anchor="middle">★★★★☆</text>
+    <rect x="44" y="64" width="62" height="20" rx="4" fill="#F4EFE6" stroke="#1B1A17"/>
+    <text x="75" y="78" font-size="11" fill="#1B1A17" text-anchor="middle">Kitchen</text>
+  </g>
+  <text x="795" y="270" font-size="17" font-weight="700" fill="#1B1A17" text-anchor="middle">Lift the roof, give a verdict</text>
+</svg>

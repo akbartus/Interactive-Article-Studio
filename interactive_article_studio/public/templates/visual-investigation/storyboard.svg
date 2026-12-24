@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter Tight, Helvetica, Arial, sans-serif">
+  <rect width="960" height="300" fill="#F4EFE6"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D6452F"/>
+    </marker>
+  </defs>
+
+  <!-- Panel 1: top-down map -->
+  <g transform="translate(20,20)">
+    <rect width="290" height="220" rx="10" fill="#ffffff" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <rect x="20" y="20" width="250" height="180" fill="#cfc9bc"/>
+    <rect x="20" y="88" width="250" height="44" fill="#45484b"/>
+    <rect x="123" y="20" width="44" height="180" fill="#45484b"/>
+    <rect x="20" y="122" width="250" height="7" fill="#5f8a6b"/>
+    <g fill="#ece8de">
+      <rect x="108" y="92" width="10" height="3"/><rect x="108" y="100" width="10" height="3"/><rect x="108" y="108" width="10" height="3"/><rect x="108" y="116" width="10" height="3"/>
+    </g>
+    <rect x="62" y="104" width="38" height="12" fill="#ebe6da" stroke="#1B1A17" stroke-width="1"/>
+    <rect x="100" y="104" width="12" height="12" fill="#C99A2E"/>
+    <circle cx="40" cy="125" r="4" fill="#D6452F"/>
+    <path d="M110 30 L80 80 L140 80 z" fill="#2E8C99" fill-opacity="0.25"/>
+    <circle cx="110" cy="30" r="5" fill="#1B1A17"/>
+    <circle cx="96" cy="150" r="5" fill="#2E8C99"/>
+    <circle cx="225" cy="70" r="5" fill="#2E8C99"/>
+    <circle cx="40" cy="250" r="16" fill="#D6452F"/>
+    <text x="40" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text>
+    <text x="66" y="256" font-size="16" font-weight="600" fill="#1B1A17">Top-down: the scene</text>
+  </g>
+
+  <!-- Panel 2: camera follows the timeline -->
+  <g transform="translate(335,20)">
+    <rect width="290" height="220" rx="10" fill="#ffffff" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <path d="M20 170 L270 120 L270 200 L20 200 z" fill="#45484b"/>
+    <path d="M20 182 L270 150 L270 160 L20 192 z" fill="#5f8a6b"/>
+    <rect x="70" y="120" width="70" height="40" fill="#ebe6da" fill-opacity="0.45" stroke="#1B1A17" stroke-opacity="0.3"/>
+    <rect x="160" y="105" width="80" height="46" fill="#ebe6da" stroke="#1B1A17" stroke-width="1"/>
+    <rect x="240" y="115" width="24" height="36" fill="#C99A2E"/>
+    <circle cx="60" cy="180" r="6" fill="#D6452F" fill-opacity="0.45"/>
+    <circle cx="150" cy="170" r="6" fill="#D6452F"/>
+    <path d="M40 60 C 110 30, 180 40, 240 75" fill="none" stroke="#D6452F" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+    <rect x="22" y="78" width="96" height="26" rx="4" fill="#1B1A17"/>
+    <text x="70" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#F4EFE6">14:02:10</text>
+    <circle cx="40" cy="250" r="16" fill="#D6452F"/>
+    <text x="40" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2</text>
+    <text x="66" y="256" font-size="16" font-weight="600" fill="#1B1A17">Scroll the timeline</text>
+  </g>
+
+  <!-- Panel 3: payoff -->
+  <g transform="translate(650,20)">
+    <rect width="290" height="220" rx="10" fill="#ffffff" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <path d="M30 40 L150 150 L60 170 z" fill="#2E8C99" fill-opacity="0.22"/>
+    <path d="M260 40 L150 150 L240 175 z" fill="#C99A2E" fill-opacity="0.25"/>
+    <rect x="95" y="128" width="50" height="30" fill="#ebe6da" stroke="#1B1A17" stroke-width="1" transform="rotate(-22 120 143)"/>
+    <circle cx="170" cy="155" r="18" fill="none" stroke="#D6452F" stroke-width="3"/>
+    <circle cx="170" cy="155" r="5" fill="#D6452F"/>
+    <rect x="150" y="60" width="118" height="28" rx="4" fill="#D6452F"/>
+    <text x="209" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">≈ 0.5 m gap</text>
+    <rect x="20" y="186" width="250" height="22" rx="3" fill="#F4EFE6"/>
+    <text x="30" y="201" font-size="11" fill="#1B1A17">Known · Unclear · How we did this</text>
+    <circle cx="40" cy="250" r="16" fill="#D6452F"/>
+    <text x="40" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">3</text>
+    <text x="66" y="256" font-size="16" font-weight="600" fill="#1B1A17">Sightlines and findings</text>
+  </g>
+</svg>

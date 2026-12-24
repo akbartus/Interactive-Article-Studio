@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WebSplat — Verify GPU vs CPU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="brand/websplat-favicon.svg?v=2.6.0">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="ias-theme.css">
+<script src="ias-embed.js"></script>
+<script src="js/version.js?v=2.6.0"></script>
+<script src="js/icons.js?v=2.6.0"></script>
+<script src="js/device.js?v=2.6.0"></script>
+<style>
+  html,body{height:auto;overflow:auto}
+  #topbar{position:sticky;top:0;z-index:5}
+  #par{max-width:1100px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:16px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .spacer{flex:1}
+  table.res{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  table.res th,table.res td{padding:7px 10px;border-bottom:1px solid var(--line-soft);text-align:left}
+  table.res th{font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--ink-3);font-weight:500}
+  table.res td:not(:first-child){font-family:var(--mono);text-align:right}
+  .verdict{font:500 11px/1 var(--mono);letter-spacing:.3px;text-transform:uppercase;
+    padding:4px 8px;border-radius:99px;background:var(--surface-3);color:var(--ink-3)}
+  .verdict.good{background:#e6f4ea;color:#137333}
+  .verdict.warn{background:#fef7e0;color:#9a6800}
+  .verdict.bad{background:#fce8e6;color:#a50e0e}
+  pre.log{font:11.5px/1.55 var(--mono);white-space:pre-wrap;background:#202124;color:#c8ccd0;
+    border-radius:8px;padding:10px;margin-top:12px;max-height:280px;overflow:auto;border:1px solid var(--line-soft)}
+  pre.log:empty{display:none}
+  canvas.cmp{width:100%;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line-soft);background:#202124}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .grid3 figcaption{font-size:12px;color:var(--ink-2);margin-top:5px;text-align:center}
+  code{font:.85em var(--mono);background:var(--surface-3);padding:.1em .35em;border-radius:4px}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <a class="backlink" href="index.html" title="Back to WebSplat" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  </a>
+  <a class="wordmark" href="index.html"><img class="mark" src="brand/websplat-mark.svg?v=2.6.0" alt="" width="40" height="22"><span class="wm"><b>Web</b>Splat</span></a>
+  <span class="verbadge" data-version>v—</span>
+  <div class="pagehead">
+    <span class="ico" data-icon="parity" data-icon-size="22"></span>
+    <span class="pagename">Verify GPU vs CPU</span>
+  </div>
+  <span class="topspacer"></span>
+</header>
+
+<main id="par">
+  <section class="card">
+    <h2>What this checks</h2>
+    <p class="hint">WebSplat has two training backends: a WebGPU compute path and a pure-JS CPU path, used as a
+    fallback when WebGPU is unavailable and selectable under <b>Advanced → Compute backend</b>. They implement the
+    same maths in two very different ways — WGSL kernels with tiled rasterisation and fixed-point atomics on one
+    side, plain loops on the other — so they can drift apart without anything failing.</p>
+    <p class="hint">This runs the <em>same</em> scene through both, for the same number of iterations, and compares
+    what comes out: the rendered image, the loss, and the gradients that drive training. A disagreement here is a
+    bug in one of them, and it is the kind that shows up as "training works but the result is subtly wrong".</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="runBtn">Run comparison</button>
+      <span class="spacer"></span>
+      <span style="font-size:12px;color:var(--ink-2)" id="status">Ready.</span>
+    </div>
+    <div id="bar" style="height:4px;background:var(--line-soft);border-radius:99px;overflow:hidden;margin-top:10px">
+      <div style="height:100%;width:0;background:var(--blue);transition:width .2s"></div></div>
+  </section>
+
+  <section class="card" id="resCard" hidden>
+    <h2>Results<span class="verdict" id="verdict" style="margin-left:auto">—</span></h2>
+    <table class="res">
+      <thead><tr><th>Quantity</th><th>GPU</th><th>CPU</th><th>Relative difference</th><th></th></tr></thead>
+      <tbody id="resBody"></tbody>
+    </table>
+    <p class="hint" style="margin-top:12px">Relative difference is <code>‖a−b‖ / max(‖a‖,‖b‖)</code>. The two paths use
+    different summation orders and the GPU accumulates gradients in fixed point, so exact equality is not expected —
+    but anything above about 1% is a real disagreement, not rounding.</p>
+    <div class="grid3">
+      <figure style="margin:0"><canvas class="cmp" id="cvGpu"></canvas><figcaption>GPU render</figcaption></figure>
+      <figure style="margin:0"><canvas class="cmp" id="cvCpu"></canvas><figcaption>CPU render</figcaption></figure>
+      <figure style="margin:0"><canvas class="cmp" id="cvDif"></canvas><figcaption>|difference| ×20</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Log</h2>
+    <pre class="log" id="log"></pre>
+  </section>
+</main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const log = (s) => { $('log').textContent += s + '\n'; $('log').scrollTop = 1e9; };
+const setStatus = (s, f) => { $('status').textContent = s; if (f !== undefined) $('bar').firstElementChild.style.width = (f * 100) + '%'; };
+
+/* A small deterministic scene — a ring of cameras around a cloud of coloured
+ * points. Deterministic matters: the two runs must see identical input, or the
+ * comparison measures the scene generator instead of the backends. */
+function makeScene(nCams = 6, nPts = 900, W = 96, H = 96) {
+  let s = 12345;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const points = new Float32Array(nPts * 3), colors = new Float32Array(nPts * 3);
+  for (let i = 0; i < nPts; i++) {
+    // a hollow-ish blob so there is depth structure to get wrong
+    const th = Math.acos(2 * rnd() - 1), ph = rnd() * 2 * Math.PI, r = 0.55 + 0.45 * rnd();
+    points[3 * i] = r * Math.sin(th) * Math.cos(ph);
+    points[3 * i + 1] = r * Math.cos(th) * 0.7;
+    points[3 * i + 2] = r * Math.sin(th) * Math.sin(ph);
+    colors[3 * i] = 0.2 + 0.8 * rnd(); colors[3 * i + 1] = 0.2 + 0.8 * rnd(); colors[3 * i + 2] = 0.2 + 0.8 * rnd();
+  }
+  const cameras = [];
+  for (let i = 0; i < nCams; i++) {
+    const a = (i / nCams) * 2 * Math.PI, d = 3.2;
+    const eye = [d * Math.cos(a), 0.45 * Math.sin(a * 2), d * Math.sin(a)];
+    // look at the origin: forward +z in this convention, y down
+    const f = eye.map((v) => -v), fl = Math.hypot(...f), fw = f.map((v) => v / fl);
+    const wd = [0, 1, 0];
+    let rt = [wd[1] * fw[2] - wd[2] * fw[1], wd[2] * fw[0] - wd[0] * fw[2], wd[0] * fw[1] - wd[1] * fw[0]];
+    const rl = Math.hypot(...rt); rt = rt.map((v) => v / rl);
+    const dn = [fw[1] * rt[2] - fw[2] * rt[1], fw[2] * rt[0] - fw[0] * rt[2], fw[0] * rt[1] - fw[1] * rt[0]];
+    const R = [rt[0], dn[0], fw[0], rt[1], dn[1], fw[1], rt[2], dn[2], fw[2]];   // rows
+    const t = [-(R[0] * eye[0] + R[1] * eye[1] + R[2] * eye[2]),
+               -(R[3] * eye[0] + R[4] * eye[1] + R[5] * eye[2]),
+               -(R[6] * eye[0] + R[7] * eye[1] + R[8] * eye[2])];
+    // a synthetic target image: the same points splatted crudely, so the loss
+    // has structure without needing photographs
+    const image = new Float32Array(W * H * 3);
+    const f2 = 0.9 * W;
+    for (let p = 0; p < nPts; p++) {
+      const x = points[3 * p], y = points[3 * p + 1], z = points[3 * p + 2];
+      const cx = R[0] * x + R[1] * y + R[2] * z + t[0];
+      const cy = R[3] * x + R[4] * y + R[5] * z + t[1];
+      const cz = R[6] * x + R[7] * y + R[8] * z + t[2];
+      if (cz <= 0.05) continue;
+      const u = Math.round(f2 * cx / cz + W / 2), v = Math.round(f2 * cy / cz + H / 2);
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        const uu = u + dx, vv = v + dy;
+        if (uu < 0 || vv < 0 || uu >= W || vv >= H) continue;
+        const w = Math.exp(-(dx * dx + dy * dy) / 3), o = (vv * W + uu) * 3;
+        image[o] += w * colors[3 * p]; image[o + 1] += w * colors[3 * p + 1]; image[o + 2] += w * colors[3 * p + 2];
+      }
+    }
+    for (let i2 = 0; i2 < image.length; i2++) image[i2] = Math.min(1, image[i2] * 0.5);
+    cameras.push({ R, t, f: f2, cx: W / 2, cy: H / 2, W, H, image, name: `cam${i}` });
+  }
+  return { cameras, points, colors, W, H };
+}
+
+/* Run the REAL worker, once per backend, through its own message API. Nothing
+ * is reimplemented here — a parity test that duplicated the training loop
+ * would be comparing the copy, not the thing that ships. */
+function runBackend(backend, scene, iters, onProgress) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker(new URL('./js/worker.js', import.meta.url), { type: 'module' });
+    const done = (v) => { try { w.terminate(); } catch (e) {} resolve(v); };
+    w.addEventListener('error', (e) => { try { w.terminate(); } catch (_) {} reject(new Error(`worker failed to start: ${e.message || 'unknown'}`)); });
+    /* The worker's message types are: ready, progress, schedule, done, model,
+     * diag, trainError, atLimit, previewPose. An earlier version of this page
+     * also listened for 'iter' and 'exported', which do not exist — so it hung
+     * waiting for a reply that was never coming. */
+    let last = null, backendName = null, asked = false;
+    w.onmessage = (e) => {
+      const m = e.data;
+      if (m.type === 'ready') {
+        backendName = m.backend;
+        log(`  ${backend}: backend "${m.backend}"`);
+        w.postMessage({ type: 'start' });
+      } else if (m.type === 'progress') {
+        last = m;
+        onProgress(m.iter);
+      } else if (m.type === 'done') {
+        // training finished; now ask for the trained arrays
+        if (!asked) { asked = true; w.postMessage({ type: 'exportModel' }); }
+      } else if (m.type === 'model') {
+        done({ backend: backendName, last, model: m });
+      } else if (m.type === 'diag') {
+        log(`  ${backend}: ${m.msg}`);
+      } else if (m.type === 'trainError') {
+        reject(new Error(m.msg));
+      }
+    };
+    w.postMessage({
+      type: 'init',
+      cameras: scene.cameras,
+      points: scene.points,
+      colors: scene.colors,
+      /* These key names must match what the Trainer sends, not what reads well.
+       * The first version invented `densifyEnabled`, `residentTraining` and
+       * `coarseToFine`; the worker reads `densifyFrom`/`densifyUntil`,
+       * `residentGPU` and `progressive`, so every one of them was silently
+       * ignored — resident mode stayed ON and the run died binding a resident
+       * buffer that the non-resident setup never allocated. */
+      cfg: {
+        backend, totalIters: iters, shDegree: 0, lambdaSSIM: 0.2,
+        // densification off: both paths must see the SAME population, or this
+        // measures the schedule rather than the backends
+        densifyFrom: iters + 1, densifyUntil: iters + 1,
+        densifyTargetCount: 5000, maxGaussians: 20000,
+        // every optional fast path off, so the comparison is like-for-like
+        residentGPU: false, lossOnGPU: false, sparseAdam: false,
+        progressive: false, fastSort: false,
+        opacityResetInterval: 0, shWarmupEvery: 0,
+        viewsPerStep: 1, previewEvery: 1e9, initOpacity: 0.1,
+        recipe: 'original',
+        bg: [0, 0, 0],
+      },
+    });
+  });
+}
+
+const rel = (a, b) => {
+  if (!a || !b || a.length !== b.length) return NaN;
+  let d = 0, na = 0, nb = 0;
+  for (let i = 0; i < a.length; i++) { const x = a[i] - b[i]; d += x * x; na += a[i] * a[i]; nb += b[i] * b[i]; }
+  const n = Math.max(Math.sqrt(na), Math.sqrt(nb));
+  return n > 0 ? Math.sqrt(d) / n : 0;
+};
+const cls = (r) => (!isFinite(r) ? 'bad' : r < 0.01 ? 'good' : r < 0.05 ? 'warn' : 'bad');
+const word = (r) => (!isFinite(r) ? 'missing' : r < 0.01 ? 'agree' : r < 0.05 ? 'close' : 'DIFFER');
+
+function drawImage(cv, img, W, H, scale = 1) {
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d'), d = ctx.createImageData(W, H);
+  for (let i = 0; i < W * H; i++) {
+    d.data[4 * i] = Math.min(255, 255 * Math.abs(img[3 * i]) * scale);
+    d.data[4 * i + 1] = Math.min(255, 255 * Math.abs(img[3 * i + 1]) * scale);
+    d.data[4 * i + 2] = Math.min(255, 255 * Math.abs(img[3 * i + 2]) * scale);
+    d.data[4 * i + 3] = 255;
+  }
+  ctx.putImageData(d, 0, 0);
+}
+
+$('runBtn').addEventListener('click', async () => {
+  $('runBtn').disabled = true;
+  $('log').textContent = '';
+  $('resCard').hidden = true;
+  const ITERS = 120;
+  try {
+    if (!navigator.gpu) { log('This browser has no WebGPU — there is nothing to compare against.'); setStatus('WebGPU unavailable.'); return; }
+    const scene = makeScene();
+    log(`scene: ${scene.cameras.length} cameras, ${scene.points.length / 3} points, ${scene.W}x${scene.H}, ${ITERS} iterations`);
+    log('densification, sparse Adam, coarse-to-fine and GPU-resident mode are OFF: the two paths must see the same population.');
+
+    setStatus('Running on the GPU…', 0.05);
+    const gpu = await runBackend('auto', scene, ITERS, (i) => setStatus(`GPU ${i}/${ITERS}`, 0.05 + 0.45 * i / ITERS));
+    setStatus('Running on the CPU…', 0.5);
+    const cpu = await runBackend('cpu', scene, ITERS, (i) => setStatus(`CPU ${i}/${ITERS}`, 0.5 + 0.45 * i / ITERS));
+
+    if (gpu.backend !== 'webgpu') { log(`the "auto" run chose "${gpu.backend}" — both runs were on the CPU, so there is nothing to compare`); setStatus('No GPU backend available.'); return; }
+    log(`  compared: GPU "${gpu.backend}" vs CPU "${cpu.backend}"`);
+
+    const rows = [];
+    const add = (label, a, b, fmt) => {
+      const r = (typeof a === 'number' && typeof b === 'number')
+        ? (Math.max(Math.abs(a), Math.abs(b)) > 0 ? Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b)) : 0)
+        : rel(a, b);
+      rows.push([label, typeof a === 'number' ? fmt(a) : `${a ? a.length : 0} values`,
+                 typeof b === 'number' ? fmt(b) : `${b ? b.length : 0} values`, r]);
+      return r;
+    };
+    const gl = gpu.last || {}, cl = cpu.last || {};
+    const f4 = (v) => (+v).toFixed(4);
+    add('final loss', gl.loss, cl.loss, f4);
+    if (gl.psnr !== undefined) add('final PSNR (dB)', gl.psnr, cl.psnr, (v) => (+v).toFixed(2));
+    add('gaussian count', gl.count, cl.count, (v) => (+v).toLocaleString());
+    const gm = gpu.model, cm = cpu.model;
+    if (gm && cm) {
+      for (const k of ['xyz', 'logScale', 'quat', 'colorRaw', 'opacityRaw'])
+        if (gm[k] && cm[k]) add(`trained ${k}`, gm[k], cm[k], f4);
+    } else {
+      log('the worker returned no model arrays; comparing the reported scalars only');
+    }
+
+    const worst = Math.max(...rows.map((r) => (isFinite(r[3]) ? r[3] : 1)));
+    $('resBody').innerHTML = rows.map(([l, a, b, r]) =>
+      `<tr><td>${l}</td><td>${a}</td><td>${b}</td><td>${isFinite(r) ? (r * 100).toFixed(3) + '%' : '—'}</td>` +
+      `<td><span class="verdict ${cls(r)}">${word(r)}</span></td></tr>`).join('');
+    $('verdict').textContent = word(worst);
+    $('verdict').className = 'verdict ' + cls(worst);
+    $('resCard').hidden = false;
+
+    if (gl.image && cl.image && gl.image.length === cl.image.length) {
+      const W = scene.W, H = scene.H;
+      drawImage($('cvGpu'), gl.image, W, H);
+      drawImage($('cvCpu'), cl.image, W, H);
+      const d = new Float32Array(gl.image.length);
+      for (let i = 0; i < d.length; i++) d[i] = gl.image[i] - cl.image[i];
+      drawImage($('cvDif'), d, W, H, 20);
+    }
+    log(`worst relative difference: ${(worst * 100).toFixed(3)}% — ${word(worst)}`);
+    setStatus(worst < 0.01 ? 'The two backends agree.' : worst < 0.05 ? 'Close, but check the table.' : 'The backends DISAGREE.', 1);
+  } catch (e) {
+    log('failed: ' + (e.message || e));
+    setStatus('Failed — see the log.');
+  } finally {
+    $('runBtn').disabled = false;
+  }
+});
+</script>
+</body>
+</html>

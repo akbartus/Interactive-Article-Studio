@@ -1,0 +1,981 @@
+{
+  "_about": {
+    "what": "AI-drawn 2D pictures that replace copies of the 3D scene (and fake-looking placeholders) in the 2D versions of the templates. One entry per template; one key per picture slot.",
+    "made": "2026-12-19 with the owner's local ComfyUI (127.0.0.1:8188), models already installed, no downloads. Paper-cut drawings in the style of the template cards; they replace the photo-like set of 2026-11-26 (still in the 2d folders, used by articles saved before).",
+    "fields": "src (relative to public/), width, height, alt, credit, label (shown on the placeholder), block + section (where it goes in build2d), replaces (what it replaces), hotspots [{x,y,title,note}] or points [{x,y,scale,title}] (zoom steps) in 0..1 picture coordinates, top-left origin.",
+    "label_rule": "Every picture is a placeholder: its label says it is AI-generated and asks the editor to replace it with their own photo.",
+    "models": {
+      "Z-Image Turbo": "Tongyi-MAI/Z-Image-Turbo (z_image_turbo_bf16.safetensors), Apache-2.0; text encoder Qwen3-4B (qwen_3_4b.safetensors), Apache-2.0; VAE ae.safetensors = FLUX.1 autoencoder, its own metadata says Apache License 2.0. Settings: 9 steps, cfg 1.0, res_multistep / simple, ModelSamplingAuraFlow shift 3, empty negative (ConditioningZeroOut).",
+      "Qwen-Image-Edit-2509 + Lightning LoRA": "Qwen/Qwen-Image-Edit-2509 (fp8), Apache-2.0; lightx2v Qwen-Image-Lightning 4-step LoRA, Apache-2.0; text encoder Qwen2.5-VL-7B, Apache-2.0. Settings: 4 steps, cfg 1.0, euler / simple, shift 3, CFGNorm 1.0, input scaled to 1 MP."
+    },
+    "licence": "Apache-2.0 places no restriction on generated images: they may be used commercially and shipped in an open-source tool. Unclear: (1) the licence texts were not re-read online today; this is from the model cards as known and from the VAE's embedded metadata. (2) Purely AI-generated images may not be protected by copyright (US Copyright Office guidance), so they are effectively public-domain-like placeholders. (3) The models' training data is not documented, so a picture could resemble existing work. Treat them as replaceable placeholders, never as news photos."
+  },
+  "architecture-tour": {
+    "hero": {
+      "src": "templates/architecture-tour/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a white house with a tall timber stair tower in the middle, with an architect's plan and compass in front",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/architecture-tour/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/architecture-tour/2d/house-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of the house from above: two white wings, a tall timber stair tower, the front path and a railed roof terrace on the right",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "zoomPan",
+      "section": "The walkthrough",
+      "replaces": "templates/architecture-tour/2d/house.webp",
+      "points": [
+        {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1,
+          "title": "The whole house"
+        },
+        {
+          "x": 0.46,
+          "y": 0.4,
+          "scale": 2.2,
+          "title": "The tower"
+        },
+        {
+          "x": 0.46,
+          "y": 0.78,
+          "scale": 2.2,
+          "title": "The front path and entrance"
+        },
+        {
+          "x": 0.78,
+          "y": 0.52,
+          "scale": 2.0,
+          "title": "The roof terrace"
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/architecture-tour/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of the house at night with warm light in every window",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/architecture-tour/2d/closing.webp"
+    }
+  },
+  "article-data-brief": {
+    "hero": {
+      "src": "templates/article-data-brief/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of five houses with solar panels, each taller than the last like a bar chart, with a sun and a rising red arrow",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/article-data-brief/2d/hero.webp"
+    },
+    "closing": {
+      "src": "templates/article-data-brief/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a house with solar panels wired to a large battery, next to a garage with a car",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/article-data-brief/2d/closing.webp"
+    }
+  },
+  "article-product": {
+    "hero": {
+      "src": "templates/article-product/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a green portable speaker playing on a rock beside a lake",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/article-product/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/article-product/2d/parts-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the green speaker close up: buttons on the top, woven body, brown carry strap and dark rubber base",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "hotspots",
+      "section": "What to look for",
+      "replaces": "templates/article-product/2d/parts.webp",
+      "hotspots": [
+        {
+          "x": 0.5,
+          "y": 0.76,
+          "title": "Size"
+        },
+        {
+          "x": 0.48,
+          "y": 0.55,
+          "title": "[Feature]"
+        },
+        {
+          "x": 0.5,
+          "y": 0.26,
+          "title": "[Feature]"
+        },
+        {
+          "x": 0.745,
+          "y": 0.46,
+          "title": "[Feature]"
+        }
+      ]
+    },
+    "before": {
+      "src": "templates/article-product/2d/before-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the old model: a boxy dark speaker with a power cable",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo and Qwen-Image-Edit)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "beforeAfter (before)",
+      "section": "[Old model] vs [new model]",
+      "replaces": "templates/article-product/2d/before.webp"
+    },
+    "after": {
+      "src": "templates/article-product/2d/after-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the new model: a round green speaker with a carry strap and no cable",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "beforeAfter (after)",
+      "section": "[Old model] vs [new model]",
+      "replaces": "templates/article-product/2d/after.webp"
+    },
+    "closing": {
+      "src": "templates/article-product/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of two people dancing beside the green speaker on a picnic blanket",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/article-product/2d/closing.webp"
+    }
+  },
+  "brand-launch": {
+    "hero": {
+      "src": "templates/brand-launch/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of headphones on a white stage under a spotlight, red curtains open",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/brand-launch/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/brand-launch/2d/parts-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the headphones close up: soft ear cushions, round touch panel, two microphone holes and the metal hinge",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "hotspots",
+      "section": "Up close",
+      "replaces": "templates/brand-launch/2d/parts.webp",
+      "hotspots": [
+        {
+          "x": 0.62,
+          "y": 0.74,
+          "title": "Cushions"
+        },
+        {
+          "x": 0.425,
+          "y": 0.855,
+          "title": "Microphones"
+        },
+        {
+          "x": 0.33,
+          "y": 0.63,
+          "title": "Battery"
+        },
+        {
+          "x": 0.36,
+          "y": 0.75,
+          "title": "Touch controls"
+        },
+        {
+          "x": 0.725,
+          "y": 0.455,
+          "title": "Hinge"
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/brand-launch/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a train passenger in headphones: red noise stops at a calm teal bubble around the head",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/brand-launch/2d/closing.webp"
+    }
+  },
+  "civic-development": {
+    "hero": {
+      "src": "templates/civic-development/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a parking lot between two red shops, with the planned apartment building shown in white behind it",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/civic-development/2d/hero.webp"
+    },
+    "before": {
+      "src": "templates/civic-development/2d/before-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the site today: a parking lot between two red shops",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo and Qwen-Image-Edit)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "beforeAfter (before)",
+      "section": "The site today and as planned",
+      "replaces": "templates/civic-development/2d/before.webp"
+    },
+    "after": {
+      "src": "templates/civic-development/2d/after-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the same spot as planned: an apartment building with balconies and shops between the two red shops",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "beforeAfter (after)",
+      "section": "The site today and as planned",
+      "replaces": "templates/civic-development/2d/after.webp"
+    },
+    "closing": {
+      "src": "templates/civic-development/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a public hearing: a resident speaks at a lectern beside a picture of the building, council members and neighbours listen",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/civic-development/2d/closing.webp"
+    }
+  },
+  "data-story": {
+    "hero": {
+      "src": "templates/data-story/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a bar chart: a car on the tallest bar, a bus on the middle one and a cyclist on the shortest, with an arrow pointing up",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/data-story/2d/hero.webp"
+    },
+    "closing": {
+      "src": "templates/data-story/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a bike lane full of cyclists next to a nearly empty car lane",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/data-story/2d/closing.webp"
+    }
+  },
+  "civic-flood-risk": {
+    "hero": {
+      "src": "templates/civic-flood-risk/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a swollen river reaching the houses, with a red water gauge in the river and rain clouds above",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/civic-flood-risk/2d/hero.webp"
+    },
+    "closing": {
+      "src": "templates/civic-flood-risk/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a wall of sandbags holding back a river while families with suitcases walk to a shelter",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/civic-flood-risk/2d/closing.webp"
+    }
+  },
+  "history-timeline": {
+    "hero": {
+      "src": "templates/history-timeline/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of one harbour through time, left to right: fishing boats, steam train, factories, container crane, glass towers",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/history-timeline/2d/hero.webp"
+    },
+    "event1": {
+      "src": "templates/history-timeline/2d/y1825-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the bay in 1825: a fishing village of stone cottages with rowing boats (reconstruction)",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo and Qwen-Image-Edit)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "timeline event",
+      "section": "[Number] years, one [place]",
+      "replaces": "templates/history-timeline/2d/y1825.webp",
+      "when": "1825"
+    },
+    "event2": {
+      "src": "templates/history-timeline/2d/y1870-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the bay in 1870: a steam train runs along the quay and herring boats fill the bay (reconstruction)",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo and Qwen-Image-Edit)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "timeline event",
+      "section": "[Number] years, one [place]",
+      "replaces": "templates/history-timeline/2d/y1870.webp",
+      "when": "1870"
+    },
+    "event3": {
+      "src": "templates/history-timeline/2d/y1910-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the bay in 1910: red brick factories with smoking chimneys and a steamship (reconstruction)",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo and Qwen-Image-Edit)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "timeline event",
+      "section": "[Number] years, one [place]",
+      "replaces": "templates/history-timeline/2d/y1910.webp",
+      "when": "1910"
+    },
+    "event4": {
+      "src": "templates/history-timeline/2d/y1965-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the bay in 1965: a container crane, stacked containers and a cargo ship (reconstruction)",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo and Qwen-Image-Edit)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "timeline event",
+      "section": "[Number] years, one [place]",
+      "replaces": "templates/history-timeline/2d/y1965.webp",
+      "when": "1965"
+    },
+    "event5": {
+      "src": "templates/history-timeline/2d/y2025-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the bay today: glass towers, a wind turbine, cafés and yachts (reconstruction)",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "timeline event",
+      "section": "[Number] years, one [place]",
+      "replaces": "templates/history-timeline/2d/y2025.webp",
+      "when": "2025"
+    },
+    "before": {
+      "src": "templates/history-timeline/2d/y1825-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the bay in 1825 (reconstruction)",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo and Qwen-Image-Edit)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "beforeAfter (before)",
+      "section": "Then and now",
+      "replaces": "templates/history-timeline/2d/y1825.webp"
+    },
+    "after": {
+      "src": "templates/history-timeline/2d/y2025-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the same bay today (reconstruction)",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "beforeAfter (after)",
+      "section": "Then and now",
+      "replaces": "templates/history-timeline/2d/y2025.webp"
+    },
+    "closing": {
+      "src": "templates/history-timeline/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of an old iron mooring post on the quay, with a modern yacht behind it",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/history-timeline/2d/closing.webp"
+    }
+  },
+  "museum-object": {
+    "hero": {
+      "src": "templates/museum-object/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of two visitors looking at a painted jug in a lit museum case",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/museum-object/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/museum-object/2d/parts-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the jug: wavy rim, one handle, cream band with a wave pattern, a dark repair crack and a round foot",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "hotspots",
+      "section": "Look closer",
+      "replaces": "templates/museum-object/2d/parts.webp",
+      "hotspots": [
+        {
+          "x": 0.5,
+          "y": 0.18,
+          "title": "Rim"
+        },
+        {
+          "x": 0.655,
+          "y": 0.3,
+          "title": "Handle"
+        },
+        {
+          "x": 0.43,
+          "y": 0.46,
+          "title": "Painted bands"
+        },
+        {
+          "x": 0.6,
+          "y": 0.64,
+          "title": "Old repair"
+        },
+        {
+          "x": 0.5,
+          "y": 0.91,
+          "title": "Foot"
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/museum-object/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of the jug with a hole in its side and the missing piece beside it, with a brush, glue and a magnifying glass",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/museum-object/2d/closing.webp"
+    }
+  },
+  "infographics": {
+    "hero": {
+      "src": "templates/infographics/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a city as charts: a pie chart, rising bars and a line graph above small houses",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/infographics/2d/hero.webp"
+    },
+    "closing": {
+      "src": "templates/infographics/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a year in a city: a ring of four seasons around houses, a tram and people",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/infographics/2d/closing.webp"
+    }
+  },
+  "science-explainer": {
+    "hero": {
+      "src": "templates/science-explainer/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut diagram of a heat pump: blue arrows bring cold air in, a red arrow carries heat to the radiator inside the house",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/science-explainer/2d/hero.webp"
+    },
+    "closing": {
+      "src": "templates/science-explainer/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a warm house in the snow: a red arrow runs from the heat pump to the family inside",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/science-explainer/2d/closing.webp"
+    }
+  },
+  "landscape-flyover": {
+    "hero": {
+      "src": "templates/landscape-flyover/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a small glacier behind a meltwater lake, with a dashed red line on the bare rock where the ice used to reach",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/landscape-flyover/2d/hero.webp"
+    },
+    "closing": {
+      "src": "templates/landscape-flyover/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of meltwater flowing from the mountain past fields and a village to a dam",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/landscape-flyover/2d/closing.webp"
+    }
+  },
+  "place-story": {
+    "hero": {
+      "src": "templates/place-story/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a hiker on the trail up to a mountain hut with a smoking chimney",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/place-story/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/place-story/2d/valley-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of the valley: mountains and a river behind, a pale trail leading to a hut with a red roof",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "zoomPan",
+      "section": "The way in",
+      "replaces": "templates/place-story/2d/valley.webp",
+      "points": [
+        {
+          "x": 0.5,
+          "y": 0.42,
+          "scale": 1.8,
+          "title": "The valley"
+        },
+        {
+          "x": 0.57,
+          "y": 0.76,
+          "scale": 2.0,
+          "title": "The trail"
+        },
+        {
+          "x": 0.73,
+          "y": 0.6,
+          "scale": 2.4,
+          "title": "The hut"
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/place-story/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a hiker walking away from the hut at night, its windows still lit",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/place-story/2d/closing.webp"
+    }
+  },
+  "product-teardown": {
+    "hero": {
+      "src": "templates/product-teardown/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a smart speaker on a shelf, cut open to show the circuit board, battery and loudspeaker inside",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/product-teardown/2d/hero.webp"
+    },
+    "parts": {
+      "src": "templates/product-teardown/2d/parts-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the speaker's six parts in a row: cabinet, battery, logic board, woofer, tweeter and microphone board, fabric grille",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "hotspots",
+      "section": "The parts, one by one",
+      "replaces": "templates/product-teardown/2d/parts.webp",
+      "hotspots": [
+        {
+          "x": 0.155,
+          "y": 0.62,
+          "title": "Cabinet"
+        },
+        {
+          "x": 0.3,
+          "y": 0.62,
+          "title": "Battery"
+        },
+        {
+          "x": 0.41,
+          "y": 0.6,
+          "title": "Logic board"
+        },
+        {
+          "x": 0.56,
+          "y": 0.6,
+          "title": "Woofer"
+        },
+        {
+          "x": 0.7,
+          "y": 0.67,
+          "title": "Tweeter and mics"
+        },
+        {
+          "x": 0.845,
+          "y": 0.62,
+          "title": "Front grille"
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/product-teardown/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of the speaker back together and playing, with a screwdriver and screws beside it",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/product-teardown/2d/closing.webp"
+    }
+  },
+  "visual-investigation": {
+    "hero": {
+      "src": "templates/visual-investigation/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a near-miss: a truck and a cyclist at a junction, dashed lines show their paths crossing",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/visual-investigation/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/visual-investigation/2d/junction-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of the junction from above: a truck and a cyclist in a red ring, a camera on a roof, a traffic light, a camera on a pole and a waiting red car",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "hotspots",
+      "section": "The evidence",
+      "replaces": "templates/visual-investigation/2d/junction.webp",
+      "hotspots": [
+        {
+          "x": 0.245,
+          "y": 0.19,
+          "title": "Evidence 1"
+        },
+        {
+          "x": 0.59,
+          "y": 0.3,
+          "title": "Evidence 2"
+        },
+        {
+          "x": 0.6,
+          "y": 0.68,
+          "title": "Closest approach"
+        },
+        {
+          "x": 0.395,
+          "y": 0.35,
+          "title": "Evidence 3"
+        },
+        {
+          "x": 0.31,
+          "y": 0.77,
+          "title": "Evidence 4"
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/visual-investigation/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of the evidence: a map of the junction under a magnifying glass, pinned cards and a stopwatch",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/visual-investigation/2d/closing.webp"
+    }
+  },
+  "property-tour": {
+    "hero": {
+      "src": "templates/property-tour/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a red brick house with a bay window and a green door, a sign and a big key in front",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/property-tour/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/property-tour/2d/rooms-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut drawing of a house opened like a doll's house: living room, kitchen, dining room, study, bedroom and stairs",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "hotspots",
+      "section": "Room by room",
+      "replaces": "templates/property-tour/2d/rooms.webp",
+      "hotspots": [
+        {
+          "x": 0.31,
+          "y": 0.67,
+          "title": "Living room"
+        },
+        {
+          "x": 0.33,
+          "y": 0.43,
+          "title": "Kitchen"
+        },
+        {
+          "x": 0.475,
+          "y": 0.72,
+          "title": "Dining"
+        },
+        {
+          "x": 0.48,
+          "y": 0.48,
+          "title": "Hall and study"
+        },
+        {
+          "x": 0.6,
+          "y": 0.78,
+          "title": "Main bedroom"
+        },
+        {
+          "x": 0.7,
+          "y": 0.8,
+          "title": "Upstairs"
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/property-tour/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of the back garden: a fruit tree, a table under a parasol and an open door to the kitchen",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/property-tour/2d/closing.webp"
+    }
+  },
+  "sports-breakdown": {
+    "hero": {
+      "src": "templates/sports-breakdown/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of the goal as a tactics board: dashed lines show the passes and the shot into the net",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/sports-breakdown/2d/hero.webp"
+    },
+    "closing": {
+      "src": "templates/sports-breakdown/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of three players celebrating in front of the goal, the ball in the net",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/sports-breakdown/2d/closing.webp"
+    }
+  },
+  "space-explainer": {
+    "hero": {
+      "src": "templates/space-explainer/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a rocket on Earth and a dashed path towards the Moon",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/space-explainer/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/space-explainer/2d/route-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut diagram of the route: the rocket leaves Earth, a dashed red line crosses space, the lander arrives on the Moon",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "hotspots",
+      "section": "The spacecraft",
+      "replaces": "templates/space-explainer/2d/rover.webp",
+      "hotspots": [
+        {
+          "title": "Launch and first orbit",
+          "x": 0.3,
+          "y": 0.4
+        },
+        {
+          "title": "The long coast",
+          "x": 0.52,
+          "y": 0.43
+        },
+        {
+          "title": "Arrival",
+          "x": 0.725,
+          "y": 0.7
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/space-explainer/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of two astronauts and a rover on the Moon, with Earth rising behind them",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/space-explainer/2d/closing.webp"
+    }
+  },
+  "travel-guide": {
+    "hero": {
+      "src": "templates/travel-guide/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a walk through an old town: a visitor with a backpack, a dotted route with red pins and a windmill at the end",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/travel-guide/2d/hero.webp"
+    },
+    "closing": {
+      "src": "templates/travel-guide/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of two walkers on a bench by the windmill, looking over the old town at sunset",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/travel-guide/2d/closing.webp"
+    }
+  },
+  "wildlife-habitat": {
+    "hero": {
+      "src": "templates/wildlife-habitat/2d/hero-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of a bear, a wolf, a deer and a fox on the banks of a valley river",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "title card (iasTitleCard)",
+      "section": "",
+      "replaces": "templates/wildlife-habitat/2d/hero.webp"
+    },
+    "main": {
+      "src": "templates/wildlife-habitat/2d/valley-drawn.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Paper-cut habitat map: a bear in the forest, a wolf at the forest edge, a deer in the meadow and a fox by the fields",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "hotspots",
+      "section": "Who lives where",
+      "replaces": "templates/wildlife-habitat/2d/valley.webp",
+      "hotspots": [
+        {
+          "x": 0.28,
+          "y": 0.3,
+          "title": "Species 1"
+        },
+        {
+          "x": 0.43,
+          "y": 0.44,
+          "title": "Species 2"
+        },
+        {
+          "x": 0.77,
+          "y": 0.54,
+          "title": "Species 3"
+        },
+        {
+          "x": 0.37,
+          "y": 0.7,
+          "title": "Species 4"
+        }
+      ]
+    },
+    "closing": {
+      "src": "templates/wildlife-habitat/2d/closing-drawn.webp",
+      "width": 1600,
+      "height": 896,
+      "alt": "Paper-cut drawing of deer drinking and herons wading at the lake while a person watches with binoculars",
+      "credit": "Illustration made with local AI (ComfyUI, Z-Image Turbo)",
+      "label": "AI-generated illustration. Replace this picture with your own photo or drawing.",
+      "block": "closing (iasClosing)",
+      "section": "",
+      "replaces": "templates/wildlife-habitat/2d/closing.webp"
+    }
+  }
+}

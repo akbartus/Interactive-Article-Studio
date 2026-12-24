@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splat editor stub</title>
+<!-- Test stub of the editor page's side of the postMessage protocol (API.md), used to test
+     ias-splat-editor.js before / without the real page. Open the studio with
+     ?splatEditorPage=stub (see ias-splat-editor.js) or set IAS.splatEditor.page. -->
+<style>
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #1b1a17; color: #f4efe6; padding: 16px; }
+  button { font: inherit; margin: 4px 4px 0 0; padding: 6px 12px; }
+  pre { background: #000; padding: 8px; max-height: 50vh; overflow: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Splat editor stub</h1>
+<p id="info">Waiting for splat-editor:open…</p>
+<button id="dirty">Make an edit (delete half)</button>
+<button id="save">Save to article</button>
+<button id="close">Close</button>
+<pre id="log"></pre>
+<script>
+(function () {
+  "use strict";
+  var data = null, name = "", kept = 0, dirty = false;
+  var log = function (t) { document.getElementById("log").textContent += t + "\n"; };
+  var parentWin = window.parent !== window ? window.parent : null;
+  window.__stub = { log: [], get count() { return kept; }, get dirty() { return dirty; } };
+  function post(m) {
+    window.__stub.log.push("out " + m.type);
+    log("→ " + m.type + (m.blob ? " (" + m.blob.size + " bytes)" : "") + (m.dirty != null ? " dirty=" + m.dirty : ""));
+    if (parentWin) parentWin.postMessage(m, location.origin);
+  }
+  function setDirty(v) { dirty = v; post({ type: "splat-editor:dirty", dirty: v }); }
+  function show() { document.getElementById("info").textContent = name + ": " + kept + " splats" + (dirty ? " (edited)" : ""); }
+  function load(m) {
+    var p = m.blob ? m.blob.arrayBuffer() : fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+    return p.then(function (buf) { data = buf; name = m.name || "splat.splat"; kept = Math.floor(buf.byteLength / 32); show(); window.__stub.loaded = { name: name, count: kept, from: m.blob ? "blob" : m.url }; log("loaded " + kept); })
+      .catch(function (e) { log("load failed " + e); window.__stub.error = String(e); });
+  }
+  function save() {
+    if (!data) return;
+    var blob = new Blob([data.slice(0, kept * 32)], { type: "application/octet-stream" });
+    post({ type: "splat-editor:save", blob: blob, name: name, count: kept, format: "splat" });
+  }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || e.source !== parentWin || !e.data || typeof e.data !== "object") return;
+    window.__stub.log.push("in " + e.data.type);
+    log("← " + e.data.type);
+    if (e.data.type === "splat-editor:open") { dirty = false; load(e.data); }
+    if (e.data.type === "splat-editor:request-save") save();
+  });
+  document.getElementById("dirty").onclick = function () { kept = Math.max(1, Math.floor(kept / 2)); setDirty(true); show(); };
+  document.getElementById("save").onclick = save;
+  document.getElementById("close").onclick = function () { post({ type: "splat-editor:close", dirty: dirty }); };
+  window.__stub.edit = document.getElementById("dirty").onclick;
+  post({ type: "splat-editor:ready" });
+})();
+</script>
+</body>
+</html>

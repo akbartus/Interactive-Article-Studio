@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WebSplat — FreeSplatter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="brand/websplat-favicon.svg?v=2.6.0">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="ias-theme.css">
+<script src="ias-embed.js"></script>
+<script src="js/version.js?v=2.6.0"></script>
+<script src="js/icons.js?v=2.6.0"></script>
+<script src="js/device.js?v=2.6.0"></script>
+<script src="js/columns.js?v=2.6.0"></script>
+<style>
+  /* css/style.css pins html/body to the viewport for Simple GS's fixed app
+     shell; this is an ordinary scrolling document, so that has to be undone. */
+  html,body{height:auto;overflow:auto}
+  #topbar{position:sticky;top:0;z-index:5}
+  @media (max-width:1000px){}
+  .field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+  .field>label{font-size:12px;color:var(--ink-2);font-weight:500}
+  select,input[type=file]{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);
+    border:1px solid var(--line);border-radius:8px;padding:0 10px;height:40px;width:100%}
+  input[type=file]{padding-top:8px}
+  input[type=file]:disabled{opacity:.5}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .state{font:500 11px/1 var(--mono);letter-spacing:.3px;text-transform:uppercase;
+    padding:4px 8px;border-radius:99px;background:var(--surface-3);color:var(--ink-3)}
+  .state.good{background:#e6f4ea;color:#137333}
+  .state.bad{background:#fce8e6;color:#a50e0e}
+  .card h2{display:flex;align-items:center;gap:10px}
+  .card h2 .state{margin-left:auto}
+  pre.out{font:11.5px/1.55 var(--mono);white-space:pre-wrap;margin:10px 0 0;
+    background:#202124;color:#c8ccd0;border-radius:8px;padding:10px;
+    border:1px solid var(--line-soft);max-height:260px;overflow:auto}
+  pre.out:empty{display:none}
+  pre.out.bad{color:#f28b82}
+  pre.out.good{color:#81c995}
+  #thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  #thumbs img,#thumbs canvas{width:72px;height:72px;object-fit:cover;border-radius:8px;
+    border:1px solid var(--line-soft);background:#202124}
+  #thumbs img:first-child,#thumbs canvas:first-child{outline:2px solid var(--blue);outline-offset:1px}
+  .viewer-card{padding:0;overflow:hidden;position:relative}
+  #view{width:100%;height:min(58vh,520px);min-height:280px;display:block;
+    background:#202124;touch-action:none}
+  .hud{padding:12px 14px;border-top:1px solid var(--line-soft);display:flex;
+    align-items:center;gap:10px;flex-wrap:wrap}
+  .spacer{flex:1}
+  #errBanner{margin:12px 16px 0;padding:10px 14px;border-radius:8px;font-size:13px;
+    background:#fce8e6;color:#a50e0e;border:1px solid #f5c2c0;max-width:1320px}
+  #errBanner[hidden]{display:none}
+  code{font:.85em var(--mono);background:var(--surface-3);padding:.1em .35em;border-radius:4px}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <a class="backlink" href="index.html" title="Back to WebSplat" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  </a>
+  <a class="wordmark" href="index.html"><img class="mark" src="brand/websplat-mark.svg?v=2.6.0" alt="" width="40" height="22"><span class="wm"><b>Web</b>Splat</span></a>
+  <span class="verbadge" data-version>v—</span>
+  <div class="pagehead">
+    <span class="ico" data-icon="free" data-icon-size="22"></span>
+    <span class="pagename">FreeSplatter</span>
+  </div>
+  <span class="topspacer"></span>
+  <div class="backend-badge">Device: <b id="devBadge">checking…</b></div>
+</header>
+
+<div id="errBanner" hidden></div>
+<main id="app" class="stage-layout">
+  <aside id="rail">
+    <section class="card">
+      <h2><span class="step">1</span>Model<span class="state" id="modelState">no file</span></h2>
+      <p class="hint">A <b>FreeSplatter</b> GGUF, such as <code>freesplatter-scene-f16.gguf</code>.
+      This is a reconstruction network, not a language model — the loader checks the architecture
+      and refuses anything else.</p>
+      <div class="field">
+        <label for="modelFile">FreeSplatter .gguf</label>
+        <input type="file" id="modelFile" accept=".gguf" disabled>
+      </div>
+      <pre class="out" id="modelInfo"></pre>
+    </section>
+    <section class="card">
+      <h2><span class="step">2</span>Views<span class="state" id="viewState">none</span></h2>
+      <p class="hint">Two to four photographs of the same subject from different angles.
+      <b>The first is the reference</b> — the result comes back in its camera frame — so it is
+      outlined below. Attention spans every view at once, so cost grows with the <em>square</em> of the
+      count: start with two. The ceiling is 32, but FreeSplatter is trained for <em>sparse</em> input —
+      past about eight views you are outside what it learned, and more photographs often make the
+      reconstruction worse rather than better. Memory is not what stops you (43&nbsp;MiB of activations
+      at 16 views); compute time and the training distribution are.</p>
+      <div class="field">
+        <label for="imageFiles">Photographs</label>
+        <input type="file" id="imageFiles" accept="image/*" multiple disabled>
+      </div>
+
+      <div id="thumbs"></div>
+    </section>
+    <section class="card">
+      <h2><span class="step">3</span>Reconstruct</h2>
+
+      <details class="adv">
+        <summary>Advanced <span class="advnote">centre crop, 250 ms submissions</span></summary>
+      <div class="field">
+        <label for="fitSel">Framing</label>
+        <select id="fitSel">
+          <option value="crop" selected>Centre crop — largest square, sides discarded</option>
+          <option value="contain">Fit whole frame — keeps the edges, pads to square</option>
+        </select>
+        <p class="hint" style="margin:2px 0 0">The network's input is a fixed square whose size is set by the model
+        file (<code>vision.image_size</code>), so there is no resolution to raise here — the only question is what
+        part of your photo reaches it. <b>Centre crop</b> is right when the subject is centred and matches a real
+        camera's geometry. <b>Fit whole frame</b> keeps everything at the cost of resolution on the subject; use it
+        when the subject fills a wide frame and a square would cut it off.</p>
+      </div>
+      <div class="field">
+        <label for="targetMs">GPU submission budget</label>
+        <select id="targetMs">
+          <option value="120">120 ms per submission — safest on slow machines</option>
+          <option value="250" selected>250 ms per submission — balanced</option>
+          <option value="450">450 ms per submission — least overhead</option>
+        </select>
+        <p class="hint" style="margin:2px 0 0">Each GPU submission is sized from measured speed to
+        take about this long. Smaller is gentler on a machine that struggles; larger wastes less
+        time on per-submission overhead.</p>
+      </div>
+      </details>
+      <button class="btn primary" id="runBtn" style="width:100%;margin-top:14px" disabled>Reconstruct</button>
+
+    </section>
+  </aside>
+  <div id="stage">
+    <section class="card viewer-card">
+      <canvas id="view"></canvas>
+      <div class="hud">
+        <span style="font-size:12px;color:var(--ink-2)" id="resultLine">No reconstruction yet.</span>
+        <span class="spacer"></span>
+        <label style="font-size:12px;color:var(--ink-2)" for="trimSel">Background</label>
+        <select id="trimSel" style="height:30px;font-size:12px;width:auto;padding:0 8px" disabled>
+          <option value="auto" selected>Auto — detect the background shell</option>
+          <option value="0.75">Keep nearest 75%</option>
+          <option value="0.5">Keep nearest 50%</option>
+          <option value="0.3">Keep nearest 30%</option>
+          <option value="off">Keep everything</option>
+        </select>
+        <button class="btn ghost small" id="resetCamBtn" type="button" disabled>Reset camera</button>
+        <button class="btn ghost small" id="saveSplatBtn" type="button" disabled>Download .splat</button>
+        <button class="btn primary small" id="toViewerBtn" type="button" disabled>Open in Viewer</button>
+      </div>
+    </section>
+  </div>
+  <aside id="telemetry">
+    <section class="card">
+      <h2>Diagnostics</h2>
+
+      <details>
+        <summary style="font-size:13px;font-weight:500;color:var(--blue);cursor:pointer">Diagnostics</summary>
+        <div class="field">
+          <label for="stopAfter">Stop after</label>
+          <select id="stopAfter">
+            <option value="0" selected>no limit — run the whole network</option>
+            <option value="1">1 stage</option>
+            <option value="2">2 stages</option>
+            <option value="5">5 stages</option>
+            <option value="10">10 stages</option>
+            <option value="20">20 stages</option>
+            <option value="35">35 stages</option>
+            <option value="50">50 stages</option>
+          </select>
+        </div>
+        <button class="btn ghost small" id="probeBtn" style="width:100%;margin-top:10px" disabled>Probe: repeat attention ×100</button>
+        <p class="hint" style="margin-top:8px">If a run dies with "device hung", these separate the two
+        causes that look identical in a stage log. <b>Stop after</b> bisects the network to find which
+        stage kills it. <b>Probe</b> repeats one attention dispatch — the cheap one that was fine early
+        on — many times with nothing else running: if that survives, the kernel is not the problem at
+        that size and something about the specific chunk, or the work alongside it, is.</p>
+      </details>
+      <pre class="out" id="runInfo"></pre>
+    </section>
+  </aside>
+</main>
+
+<script type="module">
+import { SplatterEngine } from './js/splatter/splat_engine.js';
+import { loadViews } from './js/splatter/splat_images.js';
+import { SplatViewer } from './js/splatter/splat_viewer.js';
+
+const $ = (id) => document.getElementById(id);
+const setState = (id, text, cls) => { const e = $(id); e.textContent = text; e.className = 'state' + (cls ? ' ' + cls : ''); };
+/* The Device card was removed in 2.1.0, so `devInfo` no longer exists —
+ * but the WebGPU init still reports into it. A missing target is not an
+ * error here; silently skipping is right, and it keeps the rest of the
+ * init from throwing halfway through. */
+const setOut = (id, text, cls) => { const e = $(id); if (!e) return; e.textContent = text; e.className = 'out' + (cls ? ' ' + cls : ''); };
+const showError = (m) => { const b = $('errBanner'); b.textContent = m; b.hidden = false; };
+const hideError = () => { $('errBanner').hidden = true; };
+
+let device = null, engine = null, viewer = null, images = null, nViews = 0, splat = null;
+let lastGaussians = null;
+
+/* FreeSplatter emits one gaussian per pixel per view, so every background pixel
+ * becomes a splat — and background DEPTH is the least reliable thing it
+ * predicts. Those land far behind the subject and form a dark shell around it,
+ * which is what made the result look like a black box you had to fly inside.
+ * The trim drops the farthest tail of the cloud; the raw gaussians stay in
+ * memory so changing it is instant rather than another run. */
+function rebuildSplat() {
+  const raw = $('trimSel') ? $('trimSel').value : 'auto';
+  const trim = (raw === 'auto' || raw === 'off') ? raw : Number(raw);
+  return engine.toSplat(lastGaussians, { trimPercentile: trim });
+}
+
+/* Run and probe share the GPU and the engine's fence. Overlapping them wedges
+ * the fence ("buffer already has an outstanding map pending") and interleaves
+ * two stage logs, so one locks the other out. */
+const setBusy = (busy) => {
+  $('runBtn').disabled = busy || !images;
+  $('probeBtn').disabled = busy || !images;
+  $('modelFile').disabled = busy;
+  $('imageFiles').disabled = busy || !engine;
+};
+
+/* ---------------------------------------------------------------- device */
+try {
+  if (!navigator.gpu) throw new Error('this browser has no WebGPU');
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  if (!adapter) throw new Error('no WebGPU adapter is available');
+  const want = ['maxStorageBufferBindingSize', 'maxBufferSize',
+                'maxComputeWorkgroupStorageSize', 'maxComputeWorkgroupsPerDimension'];
+  const limits = {};
+  for (const k of want) if (adapter.limits[k] !== undefined) limits[k] = adapter.limits[k];
+  device = await adapter.requestDevice({ requiredLimits: limits });
+  device.addEventListener?.('uncapturederror', (e) => setOut('runInfo', `GPU error: ${e.error.message}`, 'bad'));
+  device.lost.then((info) => {
+    $('devBadge').textContent = 'lost';
+    setOut('devInfo', `device lost (${info.reason}): ${info.message}\n` +
+      `A lost device cannot be revived — reload the page to get a new one.`, 'bad');
+    showError('The GPU device was lost. Reload the page to continue.');
+  });
+  const info = adapter.info ?? {};
+  setOut('devInfo',
+    `vendor           ${info.vendor ?? 'unknown'}\n` +
+    `architecture     ${info.architecture ?? 'unknown'}\n` +
+    `max buffer       ${(device.limits.maxStorageBufferBindingSize / 1e6).toFixed(0)} MB\n` +
+    `workgroup mem    ${device.limits.maxComputeWorkgroupStorageSize} B`);
+  $('devBadge').textContent = 'WebGPU ready';
+  $('modelFile').disabled = false;
+} catch (err) {
+  $('devBadge').textContent = 'unavailable';
+  setOut('devInfo', err.message, 'bad');
+  showError('WebGPU is not available: ' + err.message + ' — this stage cannot run without it.');
+}
+
+/* ----------------------------------------------------------------- model */
+$('modelFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file || !device) return;
+  hideError();
+  setState('modelState', 'loading');
+  setOut('modelInfo', '');
+  try {
+    engine?.destroy();
+    engine = new SplatterEngine(device);
+    const cfg = await engine.load(file, (stage, done, total) => setState('modelState', `${stage} ${done}/${total}`));
+    const mb = (n) => `${(n / 1e6).toFixed(0)} MB`;
+    setOut('modelInfo',
+      `blocks            ${cfg.nLayer}\n` +
+      `width             ${cfg.nEmbd} (${cfg.nHead} heads x ${cfg.headDim})\n` +
+      `image             ${cfg.imageSize} px, ${cfg.patchSize}-pixel patches\n` +
+      `tokens per view   ${cfg.tokensPerView}\n` +
+      `gaussian channels ${cfg.gaussianChannels}\n` +
+      `sh residual       ${cfg.shResidual}\n` +
+      `weights           ${mb(engine.memory.weightBytes)}`);
+    setState('modelState', 'loaded', 'good');
+    $('imageFiles').disabled = false;
+  } catch (err) {
+    setState('modelState', 'failed', 'bad');
+    setOut('modelInfo', err.message, 'bad');
+    showError('Could not load that model: ' + err.message);
+  }
+});
+
+/* ----------------------------------------------------------------- views */
+$('fitSel').addEventListener('change', () => {
+  // re-ingest with the new framing so the thumbnails and the packed views agree
+  const inp = $('imageFiles');
+  if (inp && inp.files && inp.files.length) inp.dispatchEvent(new Event('change'));
+});
+$('imageFiles').addEventListener('change', async (e) => {
+  const files = [...e.target.files];
+  $('thumbs').replaceChildren();
+  if (!files.length || !engine) return;
+  hideError();
+  setState('viewState', 'decoding');
+  try {
+    const fit = $('fitSel') ? $('fitSel').value : 'crop';
+    images = await loadViews(files, engine.cfg, (stage, done, total) => setState('viewState', `${stage} ${done}/${total}`), { fit });
+    nViews = files.length;
+    /* Thumbnails show what the NETWORK receives, not the original file. With
+     * centre-crop a wide photo loses its sides, and seeing that before a
+     * multi-minute run is worth more than seeing the photo you already have. */
+    for (let i = 0; i < files.length; i++) {
+      const bmp = await createImageBitmap(files[i]);
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = 96;
+      const c = cv.getContext('2d');
+      if (fit === 'crop') {
+        const side = Math.min(bmp.width, bmp.height);
+        c.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 96, 96);
+      } else {
+        c.fillStyle = '#202124'; c.fillRect(0, 0, 96, 96);
+        const k = Math.min(96 / bmp.width, 96 / bmp.height);
+        const w = bmp.width * k, hgt = bmp.height * k;
+        c.drawImage(bmp, (96 - w) / 2, (96 - hgt) / 2, w, hgt);
+      }
+      if (bmp.close) bmp.close();
+      cv.title = (i === 0 ? 'reference view — the result lands in this camera frame' : `view ${i + 1}`) +
+        ` · ${fit === 'crop' ? 'centre-cropped' : 'whole frame, padded'} to ${engine.cfg.imageSize}px`;
+      $('thumbs').append(cv);
+    }
+    const S = nViews * engine.cfg.tokensPerView;
+    const tflop = S * S * engine.cfg.nHead * engine.cfg.headDim * 2 * engine.cfg.nLayer / 1e12;
+    setState('viewState', `${nViews} view${nViews > 1 ? 's' : ''}`, 'good');
+    const px = files.reduce((a, f) => a, 0);
+    const warn = nViews > 8
+      ? `\n\n! ${nViews} views is past the ~8 FreeSplatter is trained for. Cost is ${(tflop / 1.5).toFixed(0)}x a 4-view run,\n` +
+        `and the extra photographs may make the result worse rather than better. Try 4 first.`
+      : '';
+    setOut('runInfo',
+      `input: ${engine.cfg.imageSize}x${engine.cfg.imageSize} per view (fixed by the model), ${fit === 'crop' ? 'centre-cropped' : 'whole frame, padded'}.\n` +
+      `Photos are downsampled in halving steps, so every pixel contributes — a single resize\n` +
+      `from a large photo reads only a few percent of it and aliases the rest.\n\n` +
+      `${S} tokens in total. Attention compares every token with every other, so this run does\n` +
+      `about ${tflop.toFixed(1)} TFLOP. On integrated graphics expect minutes rather than seconds.` + warn,
+      warn ? 'bad' : undefined);
+    $('runBtn').disabled = false;
+    $('probeBtn').disabled = false;
+  } catch (err) {
+    setState('viewState', 'failed', 'bad');
+    setOut('runInfo', err.message, 'bad');
+    showError('Could not read those images: ' + err.message);
+  }
+});
+
+/* ----------------------------------------------------------- reconstruct */
+$('runBtn').addEventListener('click', async () => {
+  if (!engine || !images) return;
+  hideError();
+  setBusy(true);
+  $('saveSplatBtn').disabled = true;
+  $('toViewerBtn').disabled = true;
+  const started = performance.now();
+  try {
+    /* A device reset destroys the context and reports only "device hung", so
+     * every stage is logged as it completes: the last line printed is the one
+     * that was running when it died. */
+    engine.stopAfter = Number($('stopAfter').value);
+    engine.targetMs = Number($('targetMs').value);
+    const log = [];
+    engine.onStage = (name, ms) => { log.push(`${name.padEnd(18)} ${ms.toFixed(0)} ms`); setOut('runInfo', log.slice(-30).join('\n')); };
+    engine.onStageStart = (name) => setOut('runInfo', log.slice(-29).join('\n') + `\nrunning ${name} ...`);
+
+    const gaussians = await engine.reconstruct(images, nViews, () => {});
+    lastGaussians = gaussians;            // kept so the trim can be re-applied
+    splat = rebuildSplat();
+    const kept = splat.byteLength / 32;
+    const total = gaussians.length / engine.cfg.gaussianChannels;
+
+    viewer = viewer ?? new SplatViewer($('view'));
+    viewer.load(splat);
+    $('trimSel').disabled = false;
+    const secs = ((performance.now() - started) / 1000).toFixed(1);
+    setOut('runInfo',
+      `${kept.toLocaleString()} of ${total.toLocaleString()} gaussians kept in ${secs}s\n` +
+      `(the rest were transparent background, or far-shell splats trimmed by the Background setting)`, 'good');
+    $('resultLine').textContent = `${kept.toLocaleString()} gaussians · ${(splat.byteLength / 1048576).toFixed(2)} MB · ${secs}s`;
+    $('saveSplatBtn').disabled = false;
+    $('toViewerBtn').disabled = false;
+    $('resetCamBtn').disabled = false;
+  } catch (err) {
+    const done = engine.timings ?? [];
+    const last = done.length ? done[done.length - 1] : null;
+    /* The full log, not just the tail: a trend across many chunks (steadily
+     * slower) means something different from one chunk being an outlier, and
+     * only the complete sequence shows which. */
+    const full = done.map((t) => `${t.name.padEnd(20)} ${t.ms.toFixed(0)} ms`).join('\n');
+    setOut('runInfo',
+      `${err.message}\n\n` +
+      (last
+        ? `${done.length} stages completed; the last was ${last.name} (${last.ms.toFixed(0)} ms). ` +
+          `Whatever ran next is the problem.\nSlowest completed: ` +
+          done.slice().sort((a, b) => b.ms - a.ms).slice(0, 3).map((t) => `${t.name} ${t.ms.toFixed(0)}ms`).join(', ') +
+          `\n\nfull log:\n${full}`
+        : 'no stage completed, so the very first dispatch is at fault'), 'bad');
+    showError('Reconstruction failed: ' + err.message);
+    console.log('[splatter] full stage log:\n' + full);
+  } finally {
+    setBusy(false);
+  }
+});
+
+$('probeBtn').addEventListener('click', async () => {
+  if (!engine || !images) { setOut('runInfo', 'load a model and views first', 'bad'); return; }
+  hideError();
+  setBusy(true);
+  setOut('runInfo', 'probing…');
+  const target = 100;
+  engine.targetMs = Number($('targetMs').value);
+  /* A device about to be lost gives no warning through normal control flow, so
+   * every repeat is logged as it happens: a partial run still shows how far it got. */
+  const log = [];
+  engine.onStage = (name, ms) => { log.push(`${name.padEnd(12)} ${ms.toFixed(0)} ms`); setOut('runInfo', log.slice(-25).join('\n')); };
+  engine.onStageStart = (name) => setOut('runInfo', log.slice(-24).join('\n') + `\nrunning ${name} ...`);
+  try {
+    const n = await engine.probeRepeat(images, nViews, target);
+    setOut('runInfo',
+      (n >= target
+        ? `All ${target} repeats of the same attention dispatch completed with nothing else running.\n` +
+          `The kernel is not the problem at this size; whatever failed in the full run depends on\n` +
+          `which chunk, or on something else running alongside it.`
+        : `Completed ${n} of ${target} identical repeats before the device was lost, with no other\n` +
+          `work in between. That points at something accumulating across dispatch/wait cycles\n` +
+          `themselves, not at the attention kernel's arithmetic.`) +
+      `\n\nfull log:\n${log.join('\n')}`, n >= target ? 'good' : 'bad');
+  } catch (err) {
+    setOut('runInfo', `probe failed after ${log.length} repeat(s): ${err.message}\n\nfull log:\n${log.join('\n')}`, 'bad');
+    console.log('[splatter] probe full log:\n' + log.join('\n'));
+  } finally {
+    setBusy(false);
+  }
+});
+
+/* ---------------------------------------------------------------- output */
+$('saveSplatBtn').addEventListener('click', () => {
+  if (!splat) return;
+  const url = URL.createObjectURL(new Blob([splat], { type: 'application/octet-stream' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'reconstruction.splat';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+});
+
+$('resetCamBtn').addEventListener('click', () => viewer?.resetCamera?.());
+
+$('trimSel').addEventListener('change', () => {
+  if (!lastGaussians || !engine) return;
+  splat = rebuildSplat();
+  const kept = splat.byteLength / 32;
+  const total = lastGaussians.length / engine.cfg.gaussianChannels;
+  viewer.load(splat);                       // reframes on the trimmed cloud
+  $('resultLine').textContent = `${kept.toLocaleString()} gaussians · ${(splat.byteLength / 1048576).toFixed(2)} MB`;
+  setOut('runInfo', `${kept.toLocaleString()} of ${total.toLocaleString()} gaussians kept.`, 'good');
+});
+
+/* Hand the reconstruction straight to the bundled Viewer tab rather than making
+ * the user round-trip through the filesystem. sessionStorage cannot hold binary,
+ * and a data: URL of a multi-megabyte splat is unwieldy, so the bytes go into an
+ * object URL that the Viewer fetches on arrival. Object URLs are scoped to the
+ * origin and survive same-tab navigation. */
+$('toViewerBtn').addEventListener('click', () => {
+  if (!splat) return;
+  const url = URL.createObjectURL(new Blob([splat], { type: 'application/octet-stream' }));
+  sessionStorage.setItem('websplat:handoff', JSON.stringify({ url, name: 'reconstruction.splat' }));
+  location.href = 'splatv.html';
+});
+</script>
+</body>
+</html>

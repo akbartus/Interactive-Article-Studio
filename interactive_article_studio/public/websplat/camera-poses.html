@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WebSplat — Simple GS · 1 camera poses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="brand/websplat-favicon.svg?v=2.6.0">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="ias-theme.css">
+<script src="ias-embed.js"></script>
+<script src="js/version.js?v=2.6.0"></script>
+<script src="js/icons.js?v=2.6.0"></script>
+<script src="js/device.js?v=2.6.0"></script>
+<script src="js/columns.js?v=2.6.0"></script>
+<!-- Self-hosted OpenCV.js for the optional OpenCV ORB feature engine. Drop a 4.5+
+     opencv.js (with the features2d module) in the app root, next to this file.
+     Loaded on the MAIN thread here — this is where opencv.js initialises
+     reliably. If the file is absent, SfM falls back to the built-in detector. -->
+<script async src="opencv.js"></script>
+<style id="swcap-style">
+/* ===== WebSplat camera capture (self-contained) ===== */
+#swcapOverlay{position:fixed; inset:0; z-index:120; display:flex; flex-direction:column;
+  background:#0d0f12; color:#e8eaed; font-family:var(--sans,system-ui);}
+#swcapOverlay[hidden]{display:none}
+.swcap-head{display:flex; align-items:center; gap:12px; padding:14px 16px;
+  padding-top:max(14px, env(safe-area-inset-top)); border-bottom:1px solid rgba(255,255,255,.08)}
+.swcap-head h3{font-size:16px; font-weight:500; margin:0; flex:1; letter-spacing:.2px}
+.swcap-x{width:38px; height:38px; border:none; border-radius:50%; background:rgba(255,255,255,.08);
+  color:#e8eaed; font-size:22px; line-height:1; cursor:pointer; display:grid; place-items:center}
+.swcap-x:hover{background:rgba(255,255,255,.16)}
+.swcap-tabs{display:flex; gap:6px; padding:10px 16px 0}
+.swcap-tab{flex:1; padding:9px 6px; font:inherit; font-size:13px; font-weight:500; color:#9aa0a6;
+  background:rgba(255,255,255,.05); border:1px solid transparent; border-radius:999px; cursor:pointer}
+.swcap-tab.on{color:#fff; background:var(--blue,#1a73e8)}
+.swcap-stage{position:relative; flex:1; min-height:0; margin:12px 16px; border-radius:16px;
+  overflow:hidden; background:#000; display:flex; align-items:center; justify-content:center}
+#swcapVideo{width:100%; height:100%; object-fit:cover; background:#000}
+.swcap-msg{position:absolute; inset:0; display:none; flex-direction:column; gap:6px;
+  align-items:center; justify-content:center; text-align:center; padding:24px;
+  font-size:14px; color:#bdc1c6; line-height:1.6}
+.swcap-stage.msg #swcapVideo{visibility:hidden}
+.swcap-stage.msg .swcap-msg{display:flex}
+.swcap-flash{position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none}
+.swcap-flash.go{animation:swcapFlash .32s ease-out}
+@keyframes swcapFlash{0%{opacity:.85}100%{opacity:0}}
+.swcap-badge{position:absolute; top:10px; left:10px; background:rgba(0,0,0,.55);
+  color:#fff; font-size:12px; font-weight:500; padding:5px 10px; border-radius:999px;
+  font-family:var(--mono,monospace)}
+.swcap-rec{position:absolute; top:10px; right:10px; display:none; align-items:center; gap:7px;
+  background:rgba(0,0,0,.55); color:#fff; font-size:12px; padding:5px 10px; border-radius:999px;
+  font-family:var(--mono,monospace)}
+.swcap-rec.on{display:flex}
+.swcap-rec i{width:9px; height:9px; border-radius:50%; background:#ea4335; animation:swcapPulse 1s infinite}
+@keyframes swcapPulse{50%{opacity:.3}}
+.swcap-controls{padding:4px 16px 6px; display:flex; flex-direction:column; gap:12px}
+.swcap-photorow,.swcap-videorow{display:flex; align-items:center; justify-content:center; gap:22px}
+.swcap-shutter{width:66px; height:66px; border-radius:50%; border:4px solid rgba(255,255,255,.85);
+  background:#fff; cursor:pointer; box-shadow:0 0 0 4px rgba(255,255,255,.15); transition:transform .1s}
+.swcap-shutter:active{transform:scale(.92)}
+.swcap-recbtn{width:66px; height:66px; border-radius:50%; border:4px solid rgba(255,255,255,.85);
+  background:#ea4335; cursor:pointer; transition:transform .1s; display:grid; place-items:center}
+.swcap-recbtn:active{transform:scale(.92)}
+.swcap-recbtn.recording{background:#fff}
+.swcap-recbtn .sq{width:22px; height:22px; border-radius:4px; background:#ea4335; opacity:0; transition:opacity .1s}
+.swcap-recbtn.recording .sq{opacity:1}
+.swcap-round{width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08); color:#e8eaed; cursor:pointer; display:grid; place-items:center; flex:none}
+.swcap-round:hover{background:rgba(255,255,255,.16)}
+.swcap-round svg{width:22px; height:22px}
+.swcap-round.wide{width:auto; border-radius:999px; padding:0 16px; gap:8px; font-size:13px; font-weight:500}
+.swcap-extract{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+  border-radius:12px; padding:12px 14px; display:none; flex-direction:column; gap:10px}
+.swcap-extract.on{display:flex}
+.swcap-extract .row{display:flex; align-items:center; gap:12px}
+.swcap-extract label{font-size:12px; color:#9aa0a6; flex:none}
+.swcap-extract b{font-family:var(--mono,monospace); color:#fff; font-size:13px; min-width:26px; text-align:right}
+.swcap-extract input[type=range]{flex:1; accent-color:var(--blue,#1a73e8)}
+.swcap-tip{font-size:11px; color:#80868b; line-height:1.5}
+.swcap-strip{display:flex; gap:8px; overflow-x:auto; padding:4px 16px 2px; min-height:64px; scrollbar-width:thin}
+.swcap-strip:empty::after{content:"No shots yet"; color:#5f6368; font-size:12.5px; align-self:center; padding:20px 2px}
+.swcap-thumb{position:relative; flex:none; width:64px; height:64px; border-radius:8px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.12); background:#000}
+.swcap-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.swcap-thumb button{position:absolute; top:2px; right:2px; width:20px; height:20px; border:none;
+  border-radius:50%; background:rgba(0,0,0,.6); color:#fff; font-size:13px; line-height:1; cursor:pointer;
+  display:grid; place-items:center}
+.swcap-thumb button:hover{background:#ea4335}
+.swcap-foot{display:flex; align-items:center; gap:10px; padding:10px 16px;
+  padding-bottom:max(12px, env(safe-area-inset-bottom)); border-top:1px solid rgba(255,255,255,.08)}
+.swcap-foot .count{flex:1; font-size:13px; color:#bdc1c6; font-family:var(--mono,monospace)}
+.swcap-btn{font:inherit; font-size:14px; font-weight:500; border-radius:999px; padding:10px 18px;
+  cursor:pointer; border:1px solid transparent}
+.swcap-btn.ghost{background:transparent; color:#e8eaed; border-color:rgba(255,255,255,.2)}
+.swcap-btn.ghost:hover{background:rgba(255,255,255,.08)}
+.swcap-btn.primary{background:var(--blue,#1a73e8); color:#fff}
+.swcap-btn.primary:hover:not(:disabled){background:var(--blue-hover,#1b66c9)}
+.swcap-btn:disabled{opacity:.45; cursor:not-allowed}
+.swcap-hide{display:none!important}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <a class="backlink" href="index.html" title="Back to WebSplat" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  </a>
+  <a class="wordmark" href="index.html"><img class="mark" src="brand/websplat-mark.svg?v=2.6.0" alt="" width="40" height="22"><span class="wm"><b>Web</b>Splat</span></a>
+  <span class="verbadge" data-version>v—</span>
+  <div class="pagehead">
+    <span class="ico" data-icon="simple" data-icon-size="22"></span>
+    <span class="pagename">Simple GS · Camera poses</span>
+  </div>
+  <span class="topspacer"></span>
+  <div class="backend-badge" id="backendBadge">Idle</div>
+</header>
+<div class="stepband">
+  <span class="steplabel">Simple GS</span>
+  <nav class="stepnav" aria-label="Simple GS steps">
+    <a href="camera-poses.html" class="step on"><b>1</b> Camera poses</a>
+    <span class="arrow">→</span>
+    <a href="train.html" class="step"><b>2</b> Train</a>
+  </nav>
+</div>
+
+<main id="app" class="poses-layout">
+  <!-- ── control rail ─────────────────────────────────────── -->
+  <aside id="rail">
+    <section class="card">
+      <h2><span class="step">A</span>Source</h2>
+      <p class="hint">Choose where camera poses come from. Importing is the reliable path; in-browser SfM is experimental and works best with many overlapping, textured photos.</p>
+      <button class="btn primary" id="demoBtn">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5 10.1 10.9 5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
+        Generate synthetic demo
+      </button>
+
+      <div class="divider">in-browser SfM · experimental</div>
+
+      <label class="btn ghost" id="imagesLabel">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Upload photos &amp; run SfM<input type="file" id="imagesInput" accept="image/*,.json" multiple hidden></label>
+      <button class="btn ghost" id="captureBtn" type="button" style="margin-top:10px">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        Capture with phone camera</button>
+      <p class="hint">Take a burst of photos, or record / pick a video and turn it into an image sequence — right in the browser. Needs a camera and a secure (https) page; both feed straight into SfM.</p>
+
+
+      <div class="divider">import poses</div>
+      <label class="btn ghost small" style="margin-bottom:10px">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        COLMAP folder (.txt)<input type="file" id="colmapInput" accept=".txt" multiple hidden></label>
+      <label class="btn ghost small">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+        Bundle .json<input type="file" id="bundleInput" accept=".json" hidden></label>
+          <details class="adv">
+        <summary>Advanced <span class="advnote">defaults suit most photo sets</span></summary>
+      <div class="param"><label>Feature engine</label>
+        <select id="featEngine">
+          <option value="builtin-sift" selected>Built-in SIFT · RootSIFT (offline · default)</option>
+          <option value="builtin">Built-in ORB-style (offline · faster, weaker on repeats)</option>
+          <option value="orb">OpenCV ORB (needs opencv.js)</option>
+        </select></div>
+      <p class="hint">Both built-in engines are pure JS and fully offline. SIFT (gradient-histogram descriptors) matches more reliably on smooth or low-texture scenes than the ORB-style binary descriptors, at a slower detect+match step. OpenCV ORB needs a self-hosted <code>opencv.js</code> next to the app; if it's missing, SfM falls back to the built-in detector. (There is no OpenCV SIFT option — most prebuilt opencv.js binaries ship without SIFT; the built-in DoG+SIFT is the same algorithm and needs nothing.)</p>
+      <div class="param" style="margin-top:16px"><label>Field of view (horizontal)<b id="vHfov">60°</b></label>
+        <input type="range" id="pHfov" min="35" max="140" step="1" value="60"></div>
+      </details>
+</section>
+
+    <section class="card actions">
+      <h2><span class="step">C</span>Hand off</h2>
+      <div class="row"><label for="pTrainRes">Training resolution</label>
+        <select id="pTrainRes">
+          <option value="512" selected>512 px (fast)</option>
+          <option value="768">768 px (sharper · ~2× slower steps)</option>
+          <option value="1024">1024 px (sharpest · ~4× slower · PC)</option>
+        </select></div>
+      <button class="btn primary" id="toTrainerBtn" disabled>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h16"/><path d="M13 5l7 7-7 7"/></svg>
+        Send to Trainer
+      </button>
+      <button class="btn ghost small" id="downloadBtn" disabled style="margin-top:10px">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>
+        Download bundle.json
+      </button>
+    </section>
+  </aside>
+
+  <!-- ── viewport: recovered cameras + sparse cloud ───────── -->
+  <section id="stage">
+    <figure class="viewcell wide full">
+      <figcaption>Recovered cameras &amp; sparse cloud<span class="tag" id="orbitTag">drag · scroll</span></figcaption>
+      <canvas id="sceneCanvas" width="720" height="520"></canvas>
+    </figure>
+  </section>
+
+  <!-- ── telemetry / log ──────────────────────────────────── -->
+  <aside id="telemetry">
+    <section class="card">
+      <h2><span class="step">B</span>Reconstruction</h2>
+      <div class="stat-grid">
+        <div><span class="k">cameras</span><span class="v" id="stCams">0</span></div>
+        <div><span class="k">points</span><span class="v" id="stPoints">0</span></div>
+        <div><span class="k">source</span><span class="v" id="stSource">—</span></div>
+      </div>
+      <div class="progress" id="progressWrap" hidden>
+        <div class="progress-label" id="progressLabel">Working…</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </section>
+    <div class="readout single">
+      <div class="metric big"><span class="label">status</span><span class="value" id="mStatus">ready</span></div>
+    </div>
+    <div class="logwrap"><pre id="log"></pre></div>
+  </aside>
+</main>
+
+<div id="swcapOverlay" hidden role="dialog" aria-modal="true" aria-label="Camera capture">
+  <div class="swcap-head">
+    <h3>Camera capture</h3>
+    <button class="swcap-x" id="swcapClose" title="Close" aria-label="Close">&times;</button>
+  </div>
+  <div class="swcap-tabs">
+    <button class="swcap-tab on" id="swcapTabPhotos" type="button">Photo burst</button>
+    <button class="swcap-tab" id="swcapTabVideo" type="button">Video &rarr; frames</button>
+  </div>
+  <div class="swcap-stage" id="swcapStage">
+    <video id="swcapVideo" playsinline autoplay muted></video>
+    <div class="swcap-badge" id="swcapBadge" hidden>0</div>
+    <div class="swcap-rec" id="swcapRecInd"><i></i><span id="swcapTimer">0:00</span></div>
+    <div class="swcap-flash" id="swcapFlash"></div>
+    <div class="swcap-msg" id="swcapMsg"></div>
+  </div>
+
+  <div class="swcap-controls">
+    <div class="swcap-photorow" id="swcapPhotoRow">
+      <button class="swcap-round" id="swcapFlip" type="button" title="Switch camera" aria-label="Switch camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><path d="M15 13a3 3 0 1 1-3-3"/><path d="M15 10v3h-3"/></svg>
+      </button>
+      <button class="swcap-shutter" id="swcapShutter" type="button" title="Take photo" aria-label="Take photo"></button>
+      <div style="width:46px"></div>
+    </div>
+
+    <div class="swcap-videorow swcap-hide" id="swcapVideoRow">
+      <button class="swcap-round wide" id="swcapPickVideo" type="button" title="Choose or record a video file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h12v12H3z"/><path d="m15 10 6-3v10l-6-3z"/></svg>
+        Video file</button>
+      <input type="file" accept="video/*" capture="environment" id="swcapVideoInput" hidden>
+      <button class="swcap-recbtn" id="swcapRecBtn" type="button" title="Record video"><span class="sq"></span></button>
+      <button class="swcap-round" id="swcapFlip2" type="button" title="Switch camera" aria-label="Switch camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><path d="M15 13a3 3 0 1 1-3-3"/><path d="M15 10v3h-3"/></svg>
+      </button>
+    </div>
+
+    <div class="swcap-extract" id="swcapExtract">
+      <div class="row">
+        <label>Frames to extract</label>
+        <input type="range" id="swcapFrames" min="6" max="120" step="1" value="40">
+        <b id="swcapFramesVal">40</b>
+      </div>
+      <div class="row" style="gap:8px">
+        <span id="swcapVidInfo" style="flex:1; font-size:12px; color:#9aa0a6"></span>
+        <button class="swcap-btn primary" id="swcapExtractBtn" type="button" style="padding:8px 16px; font-size:13px">Extract frames</button>
+      </div>
+      <div class="swcap-tip">Tip: 20&ndash;50 evenly-spaced frames is the sweet spot. Many more make SfM's pairwise matching much slower.</div>
+    </div>
+  </div>
+
+  <div class="swcap-strip" id="swcapStrip"></div>
+
+  <div class="swcap-foot">
+    <span class="count" id="swcapCount">0 images</span>
+    <button class="swcap-btn ghost" id="swcapClear" type="button">Clear</button>
+    <button class="swcap-btn primary" id="swcapUse" type="button" disabled>Use images</button>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<script type="module" src="js/camera-poses.js?v=2.6.0"></script>
+<script type="module">
+/* WebSplat — in-browser camera capture (photo burst + video->frames).
+   Self-contained: captures images and hands them to the existing #imagesInput,
+   which drives the same 'Upload photos & run SfM' pipeline. No external deps. */
+(() => {
+  if (window.__swCapInit) return; window.__swCapInit = true;
+  const $ = id => document.getElementById(id);
+  const overlay = $('swcapOverlay'), openBtn = $('captureBtn');
+  if (!overlay || !openBtn) return;
+
+  const video = $('swcapVideo'), stage = $('swcapStage'), msgEl = $('swcapMsg');
+  const badge = $('swcapBadge'), flash = $('swcapFlash'), strip = $('swcapStrip');
+  const countEl = $('swcapCount'), useBtn = $('swcapUse'), clearBtn = $('swcapClear');
+  const recInd = $('swcapRecInd'), timerEl = $('swcapTimer');
+  const tabPhotos = $('swcapTabPhotos'), tabVideo = $('swcapTabVideo');
+  const photoRow = $('swcapPhotoRow'), videoRow = $('swcapVideoRow');
+  const shutter = $('swcapShutter'), recBtn = $('swcapRecBtn');
+  const flip1 = $('swcapFlip'), flip2 = $('swcapFlip2');
+  const pickVideoBtn = $('swcapPickVideo'), videoInput = $('swcapVideoInput');
+  const extractPanel = $('swcapExtract'), framesRange = $('swcapFrames');
+  const framesVal = $('swcapFramesVal'), extractBtn = $('swcapExtractBtn'), vidInfo = $('swcapVidInfo');
+  const imagesInput = $('imagesInput');
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const exVid = document.createElement('video');
+  exVid.muted = true; exVid.playsInline = true; exVid.preload = 'auto';
+  exVid.setAttribute('playsinline',''); exVid.style.display = 'none';
+  document.body.appendChild(exVid);
+
+  let stream = null, facing = 'environment', mode = 'photos';
+  let shots = [], seq = 0;
+  let mediaRecorder = null, recChunks = [], recording = false, recStart = 0, recTimer = null;
+  let pendingURL = null;
+
+  if (!('MediaRecorder' in window) && recBtn) recBtn.classList.add('swcap-hide');
+
+  function toast(m, err){
+    const t = $('toast');
+    if (t){ t.textContent = m; t.hidden = false; t.classList.toggle('err', !!err);
+      clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3200); }
+    else (err ? console.error : console.log)(m);
+  }
+  const showMsg = html => { msgEl.innerHTML = html; stage.classList.add('msg'); };
+  const clearMsg = () => stage.classList.remove('msg');
+
+  async function startCamera(){
+    stopCamera();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      showMsg('Camera API unavailable here.<br>You can still pick a video file below.'); return; }
+    if (!window.isSecureContext){
+      showMsg('The camera needs a secure page (https:// or localhost).<br>You can still pick a video file below.'); return; }
+    try{
+      clearMsg();
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+      video.srcObject = stream;
+      await video.play().catch(() => {});
+    }catch(e){
+      showMsg('Couldn&rsquo;t access the camera.<br><span style="color:#9aa0a6">' +
+        (e && e.message ? e.message : e) + '</span><br><br>Grant camera permission, or pick a video file.');
+    }
+  }
+  function stopCamera(){
+    if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+    if (video) video.srcObject = null;
+  }
+
+  function setMode(m){
+    mode = m;
+    tabPhotos.classList.toggle('on', m === 'photos');
+    tabVideo.classList.toggle('on', m === 'video');
+    photoRow.classList.toggle('swcap-hide', m !== 'photos');
+    videoRow.classList.toggle('swcap-hide', m !== 'video');
+    if (m !== 'video') extractPanel.classList.remove('on');
+    badge.hidden = m !== 'photos' || shots.length === 0;
+  }
+
+  function addShot(blob){ shots.push({ id: ++seq, blob, url: URL.createObjectURL(blob) }); renderStrip(); }
+  function removeShot(id){
+    const i = shots.findIndex(s => s.id === id);
+    if (i >= 0){ URL.revokeObjectURL(shots[i].url); shots.splice(i, 1); renderStrip(); }
+  }
+  function clearShots(){ shots.forEach(s => URL.revokeObjectURL(s.url)); shots = []; renderStrip(); }
+  function renderStrip(){
+    strip.innerHTML = '';
+    for (const s of shots){
+      const d = document.createElement('div'); d.className = 'swcap-thumb';
+      const img = document.createElement('img'); img.src = s.url; d.appendChild(img);
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = '\u00d7';
+      b.title = 'Remove'; b.onclick = () => removeShot(s.id); d.appendChild(b);
+      strip.appendChild(d);
+    }
+    const n = shots.length;
+    countEl.textContent = n === 0 ? '0 images' : (n === 1 ? '1 image \u2014 need at least 2' : n + ' images');
+    useBtn.disabled = n < 2;
+    useBtn.textContent = n >= 2 ? ('Use ' + n + ' images') : 'Use images';
+    badge.hidden = mode !== 'photos' || n === 0; badge.textContent = String(n);
+    strip.scrollLeft = strip.scrollWidth;
+  }
+
+  function capturePhoto(){
+    if (!stream || !video.videoWidth){ toast('Camera not ready yet', true); return; }
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+    canvas.toBlob(b => { if (b) addShot(b); }, 'image/jpeg', 0.92);
+  }
+  async function flipCamera(){ facing = facing === 'environment' ? 'user' : 'environment'; await startCamera(); }
+
+  function pickRecMime(){
+    for (const m of ['video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'])
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+    return '';
+  }
+  function startRec(){
+    if (!stream){ toast('Camera not ready', true); return; }
+    recChunks = []; const mime = pickRecMime();
+    try{ mediaRecorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); }
+    catch(e){ toast('Recording unsupported here \u2014 pick a video file instead', true); return; }
+    mediaRecorder.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+    mediaRecorder.onstop = () => loadExtractionVideo(new Blob(recChunks, { type: mediaRecorder.mimeType || 'video/webm' }), 'recording');
+    mediaRecorder.start();
+    recording = true; recBtn.classList.add('recording'); recInd.classList.add('on');
+    recStart = Date.now(); tick(); recTimer = setInterval(tick, 250);
+  }
+  function tick(){
+    const s = Math.floor((Date.now() - recStart) / 1000);
+    timerEl.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function stopRec(){
+    if (mediaRecorder && recording) mediaRecorder.stop();
+    recording = false; recBtn.classList.remove('recording'); recInd.classList.remove('on');
+    clearInterval(recTimer);
+  }
+  const toggleRec = () => recording ? stopRec() : startRec();
+
+  function finalizeMeta(source){
+    const dur = exVid.duration;
+    const durTxt = isFinite(dur) ? dur.toFixed(1) + 's' : 'unknown length';
+    vidInfo.textContent = (source === 'recording' ? 'Recorded clip \u00b7 ' : 'Loaded video \u00b7 ') + durTxt +
+      (exVid.videoWidth ? ' \u00b7 ' + exVid.videoWidth + '\u00d7' + exVid.videoHeight : '');
+    extractPanel.classList.add('on'); extractBtn.disabled = false;
+  }
+  function loadExtractionVideo(blobOrFile, source){
+    if (pendingURL) URL.revokeObjectURL(pendingURL);
+    pendingURL = URL.createObjectURL(blobOrFile);
+    exVid.src = pendingURL;
+    exVid.onloadedmetadata = () => {
+      // Blobs from MediaRecorder often report Infinity duration until seeked.
+      if (exVid.duration === Infinity || isNaN(exVid.duration)){
+        exVid.currentTime = 1e101;
+        exVid.ontimeupdate = () => { exVid.ontimeupdate = null; exVid.currentTime = 0; finalizeMeta(source); };
+      } else finalizeMeta(source);
+    };
+    exVid.onerror = () => toast('Could not read that video', true);
+  }
+
+  function seekTo(t){
+    return new Promise(res => {
+      let done = false;
+      const on = () => { if (done) return; done = true; exVid.removeEventListener('seeked', on); res(); };
+      exVid.addEventListener('seeked', on);
+      try{ exVid.currentTime = t; }catch(e){ on(); }
+      setTimeout(on, 1500);
+    });
+  }
+  async function extractFrames(){
+    const dur = exVid.duration;
+    if (!isFinite(dur) || dur <= 0){ toast('Video length unknown \u2014 try another file', true); return; }
+    const n = Math.max(2, parseInt(framesRange.value, 10) || 40);
+    const w = exVid.videoWidth || 1280, h = exVid.videoHeight || 720;
+    canvas.width = w; canvas.height = h;
+    extractBtn.disabled = true; const old = extractBtn.textContent;
+    for (let i = 0; i < n; i++){
+      extractBtn.textContent = 'Extracting ' + (i + 1) + '/' + n + '\u2026';
+      await seekTo(Math.min(dur * (i + 0.5) / n, Math.max(0, dur - 0.03)));
+      try{ ctx.drawImage(exVid, 0, 0, w, h); }catch(e){}
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.9));
+      if (blob) addShot(blob);
+    }
+    extractBtn.textContent = old; extractBtn.disabled = false;
+    toast(n + ' frames added');
+  }
+
+  function useImages(){
+    if (shots.length < 2){ toast('Add at least two images', true); return; }
+    const files = shots.map((s, i) => new File([s.blob], 'capture_' + String(i + 1).padStart(4, '0') + '.jpg', { type: 'image/jpeg' }));
+    if (imagesInput){
+      try{ const dt = new DataTransfer(); files.forEach(f => dt.items.add(f)); imagesInput.files = dt.files; }
+      catch(e){ /* older browsers: fall back to the custom event below */ }
+      imagesInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    document.dispatchEvent(new CustomEvent('sw:capturedimages', { detail: { files } }));
+    window.WebSplatCapturedFiles = files;
+    toast(files.length + ' images sent \u2014 running SfM\u2026');
+    close(true);
+  }
+
+  function open(){
+    overlay.hidden = false; document.body.style.overflow = 'hidden';
+    setMode('photos'); renderStrip(); startCamera();
+  }
+  function close(discard){
+    stopRec(); stopCamera();
+    overlay.hidden = true; document.body.style.overflow = '';
+    if (pendingURL){ URL.revokeObjectURL(pendingURL); pendingURL = null; }
+    exVid.removeAttribute('src'); extractPanel.classList.remove('on');
+    if (discard) clearShots();
+  }
+
+  openBtn.addEventListener('click', open);
+  $('swcapClose').addEventListener('click', () => {
+    if (shots.length && !confirm('Discard ' + shots.length + ' captured image(s)?')) return;
+    close(true);
+  });
+  tabPhotos.addEventListener('click', () => setMode('photos'));
+  tabVideo.addEventListener('click', () => setMode('video'));
+  shutter.addEventListener('click', capturePhoto);
+  flip1.addEventListener('click', flipCamera);
+  if (flip2) flip2.addEventListener('click', flipCamera);
+  recBtn.addEventListener('click', toggleRec);
+  pickVideoBtn.addEventListener('click', () => videoInput.click());
+  videoInput.addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (f) loadExtractionVideo(f, 'file'); e.target.value = '';
+  });
+  framesRange.addEventListener('input', () => framesVal.textContent = framesRange.value);
+  extractBtn.addEventListener('click', extractFrames);
+  clearBtn.addEventListener('click', clearShots);
+  useBtn.addEventListener('click', useImages);
+  document.addEventListener('keydown', e => {
+    if (overlay.hidden) return;
+    if (e.key === 'Escape'){ if (shots.length && !confirm('Discard ' + shots.length + ' captured image(s)?')) return; close(true); }
+    else if (e.code === 'Space' && mode === 'photos'){ e.preventDefault(); capturePhoto(); }
+  });
+})();
+</script>
+
+</body>
+</html>

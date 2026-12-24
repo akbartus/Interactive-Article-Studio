@@ -1,0 +1,104 @@
+/* Simplify pass 2026-12: area 3. Loaded after ias-studio.css. */
+
+/* ── 1. "Your sections" rows: ⠿ drag · title (click = Edit, ✎ on hover) · "⋯" menu ───────────── */
+#sections-list .project-list-item.ias-sr { padding: 10px 8px 10px 4px; margin: 10px 0; border-width: 1px; cursor: pointer; }
+#sections-list .project-list-item.ias-sr:hover { transform: none; background: var(--paper-2); border-color: var(--rule-strong); }
+#sections-list .project-list-item.ias-sr:focus-visible { outline: 3px solid var(--focus, #2e8c99); outline-offset: 1px; }
+#sections-list .project-list-item.ias-sr > .ias-sr-line { flex-wrap: nowrap; align-items: flex-start !important; gap: 4px; }
+#sections-list .project-list-item.ias-sr > .ias-sr-line > .ias-sr-info { flex: 1 1 auto; min-width: 0; padding-top: 1px; }
+#sections-list .project-list-item.ias-sr > .ias-sr-line > .ias-sr-acts { flex: 0 0 auto; display: flex; gap: 0 !important; }
+.ias-sr-drag {
+  flex: none; width: 18px; min-height: 30px; display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-size: 15px; line-height: 1; cursor: grab; touch-action: none; user-select: none;
+  opacity: .55; border-radius: 4px;
+}
+#sections-list .project-list-item.ias-sr:hover .ias-sr-drag,
+#sections-list .project-list-item.ias-sr:focus-within .ias-sr-drag { opacity: 1; }
+.ias-sr-drag:hover { background: var(--rule); }
+.ias-sr-dragmode, .ias-sr-dragmode * { cursor: grabbing !important; user-select: none; }
+/* the title card cannot move (it is hidden in the list anyway) */
+#sections-list .ias-fa-tcrow .ias-sr-drag { visibility: hidden; }
+.ias-sr-pen { flex: none; align-self: center; width: 18px; color: var(--text-muted); font-size: 14px; opacity: 0; transition: opacity .12s; }
+#sections-list .project-list-item.ias-sr:hover .ias-sr-pen,
+#sections-list .project-list-item.ias-sr:focus .ias-sr-pen { opacity: 1; }
+#sections-list .project-list-item.ias-sr > .ias-sr-line > .ias-sr-acts > button.ias-sr-more {
+  width: 30px !important; min-width: 30px; height: 30px; min-height: 30px; margin: 0; padding: 0 !important;
+  border: 1px solid transparent !important; border-radius: 6px; background: transparent !important; color: var(--text-2, #3d3830) !important;
+  font: 700 16px/1 var(--font-ui); letter-spacing: 0; box-shadow: none; transform: none;
+}
+#sections-list .project-list-item.ias-sr > .ias-sr-line > .ias-sr-acts > button.ias-sr-more:hover,
+#sections-list .project-list-item.ias-sr > .ias-sr-line > .ias-sr-acts > button.ias-sr-more[aria-expanded="true"] {
+  background: var(--surface) !important; border-color: var(--rule-strong) !important;
+}
+#sections-list .ias-sr-more:focus-visible { outline: 3px solid var(--focus, #2e8c99); outline-offset: 1px; }
+/* the menu (position set by ias-2d-editor.js; the row has no transform, so "fixed" is the window) */
+#sections-list .ias-sr-menu {
+  position: fixed; z-index: 10070; min-width: 150px; padding: 5px; display: flex; flex-direction: column; gap: 1px;
+  background: var(--paper, #FBF8F2); color: var(--ink); border: 1px solid var(--rule); border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25); cursor: default;
+}
+#sections-list .ias-sr-menu[hidden] { display: none; }
+#sections-list .ias-sr-menu > button {
+  width: 100%; margin: 0; padding: 7px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink);
+  font: 500 13px/1.3 var(--font-ui); letter-spacing: 0; text-align: left; box-shadow: none; transform: none; cursor: pointer;
+}
+#sections-list .ias-sr-menu > button:hover,
+#sections-list .ias-sr-menu > button:focus { background: var(--paper-2); color: var(--ink); box-shadow: none; transform: none; outline: none; }
+#sections-list .ias-sr-menu > button:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: -2px; }
+/* (a generic "delete" button rule in ias-studio.css draws a red box: not inside this menu) */
+#sections-list .ias-sr-menu > button.ias-sec-del { margin-top: 4px; border: 0 !important; border-top: 1px solid var(--rule) !important; border-radius: 0 0 6px 6px; background: transparent !important; color: var(--danger, #b3261e) !important; }
+#sections-list .ias-sr-menu > button.ias-sec-del:hover,
+#sections-list .ias-sr-menu > button.ias-sec-del:focus { background: var(--paper-2) !important; color: var(--danger, #b3261e) !important; }
+/* drag feedback */
+#sections-list .project-list-item.ias-sr-dragging { opacity: .45; }
+#sections-list .project-list-item.ias-sr-drop-before { box-shadow: 0 -4px 0 -1px var(--accent); }
+#sections-list .project-list-item.ias-sr-drop-after { box-shadow: 0 4px 0 -1px var(--accent); }
+#sections-list.ias-sr-dragmode .ias-addins { display: none !important; }
+
+/* "Add a section here": a thin line with a "+" between rows, on hover / keyboard focus (ias-2d-blocks.js) */
+#article-structure-panel #sections-list .project-list-item > .ias-addins {
+  left: 0; right: 0; top: -11px; width: auto; height: 12px; transform: none; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none; padding: 0; margin: 0; z-index: 3;
+}
+#article-structure-panel #sections-list .project-list-item > .ias-addins::before {
+  content: ""; position: absolute; left: 6px; right: 6px; top: 5px; height: 2px; border-radius: 1px; background: var(--accent);
+}
+#article-structure-panel #sections-list .project-list-item > .ias-addins::after {
+  content: "+"; position: absolute; left: 50%; top: -4px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 700 14px/18px var(--font-ui); text-align: center;
+}
+#article-structure-panel #sections-list .project-list-item > .ias-addins:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 2px; opacity: 1; }
+
+/* ── 2. Visuals step: 6 tiles + "All visuals and interactives (N) ›" ─────────────────────────── */
+.ias-vis .ias-vis-all {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 8px 0 14px; min-height: 40px;
+  padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: transparent; color: var(--ink);
+  font: 600 13.5px/1.3 var(--font-ui); letter-spacing: 0; text-transform: none; text-align: left; box-shadow: none; transform: none; cursor: pointer;
+}
+.panel .ias-vis .ias-vis-all:hover { background: var(--paper-2); border-color: var(--ink); box-shadow: none; transform: none; color: var(--ink); }
+.ias-vis .ias-vis-all:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 2px; }
+.ias-vis .ias-vis-all .ias-vis-chev { flex: none; font-size: 16px; line-height: 1; transition: transform .15s; }
+.ias-vis .ias-vis-all[aria-expanded="true"] .ias-vis-chev { transform: rotate(90deg); }
+.ias-vis .ias-vis-allbox { margin-top: 10px; }
+.ias-vis .ias-vis-allbox[hidden] { display: none; }
+.ias-vis .ias-vis-find {
+  display: block; width: 100%; box-sizing: border-box; margin: 0 0 4px; padding: 8px 10px; min-height: 36px;
+  border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 13.5px/1.3 var(--font-ui);
+}
+.ias-vis .ias-vis-find:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 1px; }
+.ias-vis .ias-vis-g {
+  margin: 12px 2px 6px; font: 600 11.5px/1.3 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted);
+}
+.ias-vis .ias-vis-g[hidden], .ias-vis .ias-vis-card[hidden], .ias-vis .ias-vis-grid[hidden] { display: none; }
+.ias-vis .ias-vis-none { margin: 10px 2px 0; font-size: 13px; color: var(--text-muted); }
+
+/* the section list is not repeated under the Visuals grid: one line points to Write instead */
+body.ias-step-visuals #article-structure-panel > .content-block:has(> #sections-list) { display: none; }
+#ias-visuals-step .ias-vis-tolist { display: none; }
+body.ias-step-visuals #ias-visuals-step .ias-vis-tolist { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 12px 0 0; font-size: 13px; color: var(--text-muted); }
+.panel #ias-visuals-step .ias-vis-tolist button {
+  width: auto; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); box-shadow: none; transform: none;
+  font: 600 13px/1.3 var(--font-ui); letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.panel #ias-visuals-step .ias-vis-tolist button:hover { background: none; color: var(--accent); box-shadow: none; transform: none; }
+.panel #ias-visuals-step .ias-vis-tolist button:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 2px; }

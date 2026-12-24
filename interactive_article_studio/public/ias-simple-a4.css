@@ -1,0 +1,104 @@
+/* Simplify pass 2026-12: area 4. Loaded after ias-studio.css. */
+
+/* ── Preview toolbar: one row (Phone | Tablet | Desktop · Read like a reader · ⋯ More) ── */
+#ias-preview-pane .ias-pv-bar { flex-wrap: nowrap; position: relative; min-width: 0; }
+#ias-preview-pane .ias-pv-bar > * { flex-shrink: 0; }
+#ias-preview-pane .ias-pv-bar .ias-pv-group--device { flex-wrap: nowrap; }
+#ias-preview-pane .ias-pv-bar .ias-pv-more { margin-left: auto; }
+#ias-preview-pane .ias-pv-bar .ias-pv-more[aria-expanded="true"] { border-color: var(--ink, #1b1a17); background: var(--paper-2, #ebe4d7); }
+#ias-preview-pane .ias-pv-short { display: none; }
+#ias-preview-pane .ias-pv-bar.is-c1 .ias-pv-title-txt {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+#ias-preview-pane .ias-pv-bar.is-c2 { gap: 5px; padding-left: 8px; padding-right: 8px; }
+#ias-preview-pane .ias-pv-bar.is-c2 button { padding-left: 7px; padding-right: 7px; }
+#ias-preview-pane .ias-pv-bar.is-c3 .ias-pv-long { display: none; }
+#ias-preview-pane .ias-pv-bar.is-c3 .ias-pv-short { display: inline; }
+/* in reader mode the bar has the whole window */
+#ias-preview-pane.is-reader .ias-pv-more { display: none; }
+
+/* the More menu */
+#ias-preview-pane .ias-pv-menu {
+  position: absolute; z-index: 30; min-width: 230px; max-width: calc(100% - 12px);
+  max-height: calc(100% - 70px); overflow: auto;
+  padding: 6px; border: 1px solid var(--rule, #d9d1c3); border-radius: 10px;
+  background: var(--surface, #fbf8f2); box-shadow: 0 10px 28px rgba(27, 26, 23, 0.18);
+}
+#ias-preview-pane .ias-pv-menu[hidden] { display: none; }
+#ias-preview-pane .ias-pv-menu button.ias-pv-mi {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+  border: 0; border-radius: 6px; background: transparent; padding: 7px 10px 7px 30px;
+  position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 32px;
+}
+#ias-preview-pane .ias-pv-menu button.ias-pv-mi[hidden] { display: none; }
+#ias-preview-pane .ias-pv-menu button.ias-pv-mi:hover,
+#ias-preview-pane .ias-pv-menu button.ias-pv-mi:focus-visible { background: var(--paper-2, #ebe4d7); outline-offset: -2px; }
+#ias-preview-pane .ias-pv-menu button.ias-pv-mi[aria-checked="true"]::before { content: "✓"; position: absolute; left: 11px; font-weight: 700; }
+#ias-preview-pane .ias-pv-menu button.ias-pv-mi[role="menuitemradio"][aria-checked="true"]::before { content: "●"; font-size: 9px; left: 12px; }
+#ias-preview-pane .ias-pv-menu button.ias-pv-mi[aria-disabled="true"] { color: var(--text-muted, #6b665c); opacity: 0.6; cursor: default; }
+#ias-preview-pane .ias-pv-menu button.ias-pv-jump::after { content: "›"; margin-left: auto; padding-left: 10px; display: inline-block; }
+#ias-preview-pane .ias-pv-menu button.ias-pv-jump[aria-expanded="true"]::after { transform: rotate(90deg); padding: 0 0 10px; }
+#ias-preview-pane .ias-pv-jumplist { margin: 0 0 4px 18px; border-left: 2px solid var(--rule, #d9d1c3); max-height: 220px; overflow: auto; }
+#ias-preview-pane .ias-pv-jumplist[hidden] { display: none; }
+#ias-preview-pane .ias-pv-menu button.ias-pv-mi-sec { padding-left: 12px; font-size: 12.5px; }
+#ias-preview-pane .ias-pv-msep { height: 1px; margin: 5px 6px; background: var(--rule, #d9d1c3); }
+@media (pointer: coarse) { #ias-preview-pane .ias-pv-menu button.ias-pv-mi { min-height: 44px; } }
+
+/* ── Publish › Look: "Pick a look" cards first, every other setting in a collapsed section ── */
+body #ias-brand-panel .ib-looks h4 {
+  font: 600 17px/1.25 var(--font-serif, "Fraunces", Georgia, serif); letter-spacing: 0; text-transform: none;
+  color: var(--ink, #1b1a17); margin: 0 0 10px;
+}
+body #ias-brand-panel .ib-kits { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+body #ias-brand-panel .ib-kit { position: relative; gap: 6px; padding: 8px 9px 8px; min-height: 0; }
+body #ias-brand-panel .ib-kit .ib-kit-name {
+  font-size: 14px; font-weight: 600; line-height: 1.2; color: var(--ink, #1b1a17); padding-right: 18px;
+}
+body #ias-brand-panel .ib-kit .ib-kit-check {
+  position: absolute; top: 7px; right: 8px; width: 18px; height: 18px; border-radius: 50%;
+  font-size: 11px; line-height: 18px; text-align: center; font-weight: 700;
+}
+body #ias-brand-panel .ib-kit[aria-pressed="true"] .ib-kit-check { background: var(--accent, #d6452f); color: #fff; }
+body #ias-brand-panel .ib-kit .ib-sw i { width: 18px; height: 12px; }
+body #ias-brand-panel .ib-empty { margin: 10px 0 0; }
+body #ias-brand-panel .ib-linkbtn, body #ias-brand-panel .idg-link {
+  display: inline; width: auto; margin: 0; padding: 0; border: 0; background: none; font: inherit;
+  color: var(--accent-2-ink, #1f6e79); text-decoration: underline; cursor: pointer;
+}
+body #ias-brand-panel .ib-manage { margin: 10px 0 0; }
+body #ias-brand-panel .ib-manage > summary {
+  display: inline-block; cursor: pointer; font-size: 12.5px; color: var(--text-muted, #6b6358); list-style: none;
+}
+body #ias-brand-panel .ib-manage > summary::-webkit-details-marker { display: none; }
+body #ias-brand-panel .ib-manage > summary::after { content: " ›"; }
+body #ias-brand-panel .ib-manage[open] > summary::after { content: " ⌄"; }
+body #ias-brand-panel .ib-manage .ib-mine { align-items: center; }
+body #ias-brand-panel .ib-manage .ib-mine .ib-hint { font-family: inherit; margin: 0; }
+body #ias-brand-panel .ib-manage .ib-del { color: var(--danger, #b3261e); }
+body #ias-brand-panel .ib-looks { margin-bottom: 6px; }
+
+body #ias-brand-panel #ias-design-ui { margin: 0; padding: 0; border-bottom: 0; }
+body #ias-brand-panel .ias-look-sec { border-top: 1px solid var(--rule, #d9d1c3); }
+body #ias-brand-panel > .ias-look-sec:last-child { border-bottom: 1px solid var(--rule, #d9d1c3); }
+body #ias-brand-panel .ias-look-sec > summary {
+  display: flex; align-items: baseline; gap: 6px; padding: 11px 2px; cursor: pointer; list-style: none;
+  font-size: 14px; min-height: 22px;
+}
+body #ias-brand-panel .ias-look-sec > summary::-webkit-details-marker { display: none; }
+body #ias-brand-panel .ias-look-sec > summary::before {
+  content: "›"; display: inline-block; width: 10px; flex: none; color: var(--text-muted, #6b6358); transition: transform .12s;
+}
+body #ias-brand-panel .ias-look-sec[open] > summary::before { transform: rotate(90deg); }
+body #ias-brand-panel .ias-look-sec > summary:hover .ias-look-name { text-decoration: underline; }
+body #ias-brand-panel .ias-look-sec > summary:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 1px; border-radius: 4px; }
+body #ias-brand-panel .ias-look-name { font-weight: 600; color: var(--ink, #1b1a17); flex: none; }
+body #ias-brand-panel .ias-look-val {
+  color: var(--text-muted, #6b6358); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+body #ias-brand-panel .ias-look-val:not(:empty)::before { content: "· "; }
+body #ias-brand-panel .ias-look-body { padding: 0 2px 14px 16px; }
+body #ias-brand-panel .ias-look-body .ib-sub-h { font-size: 12px; font-weight: 600; color: var(--text-2, #3d3830); margin: 12px 0 6px; }
+body #ias-brand-panel .ias-look-body .idg-lead { font-size: 12.5px; margin: 0 0 6px; }
+/* the motion cards sit in the "Motion" section: its summary already names it */
+body #ias-brand-panel .ias-look-motion-slot #ias-an-style-ui { margin: 0; padding: 0; border: 0; }
+body #ias-brand-panel .ias-look-motion-slot #ias-an-style-ui > h4 { display: none; }

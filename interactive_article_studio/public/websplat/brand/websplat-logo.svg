@@ -1,0 +1,17 @@
+<svg width="1100" height="290" viewBox="0 0 1100 290" xmlns="http://www.w3.org/2000/svg" font-family="Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>WebSplat</title>
+  <defs><linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#12245b"/><stop offset="1" stop-color="#4d97f7"/>
+  </linearGradient></defs>
+  <g transform="translate(24 78)">
+    <ellipse cx="113" cy="62" rx="116.0" ry="46.4" transform="rotate(-20 113 62)" fill="#dbe7fb"/>
+    <ellipse cx="113" cy="62" rx="85.8" ry="34.3" transform="rotate(-20 113 62)" fill="#9cc2f8"/>
+    <ellipse cx="113" cy="62" rx="58.0" ry="23.2" transform="rotate(-20 113 62)" fill="#3f86ec"/>
+    <ellipse cx="113" cy="62" rx="31.3" ry="12.5" transform="rotate(-20 113 62)" fill="#12245b"/>
+  </g>
+  <g transform="translate(286 0)">
+    <text x="0" y="158" font-size="112" font-weight="700" letter-spacing="-3"><tspan fill="#12245b">Web</tspan><tspan fill="#1a73e8">Splat</tspan></text>
+    <text x="4" y="220" font-size="22" font-weight="500" letter-spacing="4.6" fill="#5b6b8c">GAUSSIAN SPLATS IN THE BROWSER</text>
+    <rect x="4" y="243" width="450" height="6" rx="3" fill="url(#bar)"/>
+  </g>
+</svg>

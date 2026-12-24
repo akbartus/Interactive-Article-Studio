@@ -1,0 +1,718 @@
+{
+ "_about": {
+  "what": "Drawings of the “How it works” strip in the template chooser (three steps). 3d: the 3D version; 2d: panels of the 2D version that have no picture of their own. nums: sample numbers shown on the picture, the same as in the template.",
+  "made": "2026-12, local AI (ComfyUI, Z-Image Turbo), paper-cut style as templates/*/2d/*-drawn.webp"
+ },
+ "product-teardown": {
+  "3d": [
+   {
+    "src": "templates/product-teardown/how/3d1.webp?v=2",
+    "label": "The product at home"
+   },
+   {
+    "src": "templates/product-teardown/how/3d2.webp?v=2",
+    "label": "Scroll: the camera goes part by part"
+   },
+   {
+    "src": "templates/product-teardown/how/3d3.webp?v=2",
+    "label": "What it costs to make"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/product-teardown/how/2d3.webp?v=2",
+    "n": 3
+   }
+  ]
+ },
+ "place-story": {
+  "3d": [
+   {
+    "src": "templates/place-story/how/3d1.webp?v=2",
+    "label": "High above: the whole valley"
+   },
+   {
+    "src": "templates/place-story/how/3d2.webp?v=2",
+    "label": "Scroll: fly down the trail"
+   },
+   {
+    "src": "templates/place-story/how/3d3.webp?v=2",
+    "label": "Four stops, each with a caption"
+   }
+  ]
+ },
+ "visual-investigation": {
+  "3d": [
+   {
+    "src": "templates/visual-investigation/how/3d1.webp?v=2",
+    "label": "The scene from straight above"
+   },
+   {
+    "src": "templates/visual-investigation/how/3d2.webp?v=2",
+    "label": "Scroll through the seconds before"
+   },
+   {
+    "src": "templates/visual-investigation/how/3d3.webp?v=2",
+    "label": "Who could see it: cameras and witnesses"
+   }
+  ]
+ },
+ "data-story": {
+  "3d": [
+   {
+    "src": "templates/data-story/how/3d1.webp?v=2",
+    "label": "The whole chart as a 3D scene"
+   },
+   {
+    "src": "templates/data-story/how/3d2.webp?v=2",
+    "label": "The camera visits each column"
+   },
+   {
+    "src": "templates/data-story/how/3d3.webp?v=2",
+    "label": "The surprise stands out"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/data-story/how/2d2.webp?v=2",
+    "n": 2
+   },
+   {
+    "src": "templates/data-story/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "58% → 41%"
+    ]
+   }
+  ]
+ },
+ "architecture-tour": {
+  "3d": [
+   {
+    "src": "templates/architecture-tour/how/3d1.webp?v=2",
+    "label": "From the street"
+   },
+   {
+    "src": "templates/architecture-tour/how/3d2.webp?v=2",
+    "label": "Circle the house, climb to the roof"
+   },
+   {
+    "src": "templates/architecture-tour/how/3d3.webp?v=2",
+    "label": "The house opens up: look inside"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/architecture-tour/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "210 m²",
+     "$1.1M"
+    ]
+   }
+  ]
+ },
+ "science-explainer": {
+  "3d": [
+   {
+    "src": "templates/science-explainer/how/3d1.webp?v=2",
+    "label": "The house, cut open"
+   },
+   {
+    "src": "templates/science-explainer/how/3d2.webp?v=2",
+    "label": "The camera stops at each stage"
+   },
+   {
+    "src": "templates/science-explainer/how/3d3.webp?v=2",
+    "label": "A close-up and one card per stage"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/science-explainer/how/2d2.webp?v=2",
+    "n": 2
+   },
+   {
+    "src": "templates/science-explainer/how/2d3.webp?v=2",
+    "n": 3
+   }
+  ]
+ },
+ "history-timeline": {
+  "3d": [
+   {
+    "src": "templates/history-timeline/how/3d1.webp?v=2",
+    "label": "Start in 1825"
+   },
+   {
+    "src": "templates/history-timeline/how/3d2.webp?v=2",
+    "label": "Glide from era to era"
+   },
+   {
+    "src": "templates/history-timeline/how/3d3.webp?v=2",
+    "label": "Then and now, and what remains"
+   }
+  ]
+ },
+ "landscape-flyover": {
+  "3d": [
+   {
+    "src": "templates/landscape-flyover/how/3d1.webp?v=2",
+    "label": "The valley from downstream"
+   },
+   {
+    "src": "templates/landscape-flyover/how/3d2.webp?v=2",
+    "label": "Fly over the old ice lines"
+   },
+   {
+    "src": "templates/landscape-flyover/how/3d3.webp?v=2",
+    "label": "Before and after, side by side"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/landscape-flyover/how/2d2.webp?v=2",
+    "n": 2
+   },
+   {
+    "src": "templates/landscape-flyover/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "3.5 km",
+     "50%",
+     "38 m"
+    ]
+   }
+  ]
+ },
+ "sports-breakdown": {
+  "3d": [
+   {
+    "src": "templates/sports-breakdown/how/3d1.webp?v=2",
+    "label": "The whole pitch"
+   },
+   {
+    "src": "templates/sports-breakdown/how/3d2.webp?v=2",
+    "label": "One stop per touch, behind the ball"
+   },
+   {
+    "src": "templates/sports-breakdown/how/3d3.webp?v=2",
+    "label": "The goal, seen from the goal line"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/sports-breakdown/how/2d2.webp?v=2",
+    "n": 2
+   },
+   {
+    "src": "templates/sports-breakdown/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "34 s",
+     "9.4 m",
+     "0.38 xG"
+    ]
+   }
+  ]
+ },
+ "museum-object": {
+  "3d": [
+   {
+    "src": "templates/museum-object/how/3d1.webp?v=2",
+    "label": "One object, one light"
+   },
+   {
+    "src": "templates/museum-object/how/3d2.webp?v=2",
+    "label": "Circle it, stop on the details"
+   },
+   {
+    "src": "templates/museum-object/how/3d3.webp?v=2",
+    "label": "Tap the pins to read its story"
+   }
+  ]
+ },
+ "travel-guide": {
+  "3d": [
+   {
+    "src": "templates/travel-guide/how/3d1.webp?v=2",
+    "label": "Drop in from above"
+   },
+   {
+    "src": "templates/travel-guide/how/3d2.webp?v=2",
+    "label": "Walk the street, stop by stop"
+   },
+   {
+    "src": "templates/travel-guide/how/3d3.webp?v=2",
+    "label": "Map, prices and tips"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/travel-guide/how/2d2.webp?v=2",
+    "n": 2
+   },
+   {
+    "src": "templates/travel-guide/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "€2.40",
+     "€15",
+     "12 min"
+    ]
+   }
+  ]
+ },
+ "property-tour": {
+  "3d": [
+   {
+    "src": "templates/property-tour/how/3d1.webp?v=2",
+    "label": "Sweep round the house"
+   },
+   {
+    "src": "templates/property-tour/how/3d2.webp?v=2",
+    "label": "Walk through every room"
+   },
+   {
+    "src": "templates/property-tour/how/3d3.webp?v=2",
+    "label": "Garden, key facts and a viewing"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/property-tour/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "4 beds",
+     "186 m²",
+     "€895,000"
+    ]
+   }
+  ]
+ },
+ "space-explainer": {
+  "3d": [
+   {
+    "src": "templates/space-explainer/how/3d1.webp?v=2",
+    "label": "Lift-off at the pad"
+   },
+   {
+    "src": "templates/space-explainer/how/3d2.webp?v=2",
+    "label": "Follow the route to the Moon"
+   },
+   {
+    "src": "templates/space-explainer/how/3d3.webp?v=2",
+    "label": "The rover at the south pole"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/space-explainer/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "384,400 km",
+     "3 days"
+    ]
+   }
+  ]
+ },
+ "brand-launch": {
+  "3d": [
+   {
+    "src": "templates/brand-launch/how/3d1.webp?v=2",
+    "label": "The reveal"
+   },
+   {
+    "src": "templates/brand-launch/how/3d2.webp?v=2",
+    "label": "Move round every feature"
+   },
+   {
+    "src": "templates/brand-launch/how/3d3.webp?v=2",
+    "label": "Colours, price and pre-order"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/brand-launch/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "60 h",
+     "250 g",
+     "$349"
+    ]
+   }
+  ]
+ },
+ "wildlife-habitat": {
+  "3d": [
+   {
+    "src": "templates/wildlife-habitat/how/3d1.webp?v=2",
+    "label": "High over the valley"
+   },
+   {
+    "src": "templates/wildlife-habitat/how/3d2.webp?v=2",
+    "label": "Follow the river, meet each animal"
+   },
+   {
+    "src": "templates/wildlife-habitat/how/3d3.webp?v=2",
+    "label": "Who eats whom"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/wildlife-habitat/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "7",
+     "420",
+     "60%"
+    ]
+   }
+  ]
+ },
+ "infographics": {
+  "3d": [
+   {
+    "src": "templates/infographics/how/3d1.webp?v=2",
+    "label": "A ring of 3D charts"
+   },
+   {
+    "src": "templates/infographics/how/3d2.webp?v=2",
+    "label": "The camera stops at each chart"
+   },
+   {
+    "src": "templates/infographics/how/3d3.webp?v=2",
+    "label": "One chart, one clear message"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/infographics/how/2d2.webp?v=2",
+    "n": 2,
+    "nums": [
+     "412,000",
+     "€1,240",
+     "5.2%"
+    ]
+   },
+   {
+    "src": "templates/infographics/how/2d3.webp?v=2",
+    "n": 3
+   }
+  ]
+ },
+ "article-product": {
+  "3d": [
+   {
+    "src": "templates/article-product/how/3d1.webp?v=2",
+    "label": "The product, big and first"
+   },
+   {
+    "src": "templates/article-product/how/3d2.webp?v=2",
+    "label": "Turn it and see each feature"
+   },
+   {
+    "src": "templates/article-product/how/3d3.webp?v=2",
+    "label": "Old and new compared"
+   }
+  ]
+ },
+ "article-data-brief": {
+  "3d": [
+   {
+    "src": "templates/article-data-brief/how/3d1.webp?v=2",
+    "label": "What the numbers are about"
+   },
+   {
+    "src": "templates/article-data-brief/how/3d2.webp?v=2",
+    "label": "Columns grow as readers scroll"
+   },
+   {
+    "src": "templates/article-data-brief/how/3d3.webp?v=2",
+    "label": "The key finding"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/article-data-brief/how/2d2.webp?v=2",
+    "n": 2
+   },
+   {
+    "src": "templates/article-data-brief/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "12,400",
+     "61 MW",
+     "18%"
+    ]
+   }
+  ]
+ },
+ "civic-flood-risk": {
+  "3d": [
+   {
+    "src": "templates/civic-flood-risk/how/3d1.webp?v=2",
+    "label": "The town and the river"
+   },
+   {
+    "src": "templates/civic-flood-risk/how/3d2.webp?v=2",
+    "label": "See how deep the water gets"
+   },
+   {
+    "src": "templates/civic-flood-risk/how/3d3.webp?v=2",
+    "label": "The way to the shelter"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/civic-flood-risk/how/2d2.webp?v=2",
+    "n": 2
+   },
+   {
+    "src": "templates/civic-flood-risk/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "26 in 100"
+    ]
+   }
+  ]
+ },
+ "civic-development": {
+  "3d": [
+   {
+    "src": "templates/civic-development/how/3d1.webp?v=2",
+    "label": "The site today"
+   },
+   {
+    "src": "templates/civic-development/how/3d2.webp?v=2",
+    "label": "The plan, at its real height"
+   },
+   {
+    "src": "templates/civic-development/how/3d3.webp?v=2",
+    "label": "How to have your say"
+   }
+  ],
+  "2d": [
+   {
+    "src": "templates/civic-development/how/2d3.webp?v=2",
+    "n": 3,
+    "nums": [
+     "142 homes",
+     "62 ft",
+     "$48M"
+    ]
+   }
+  ]
+ },
+ "article-longform": {
+  "2d": [
+   {
+    "src": "templates/article-longform/how/2d1.webp?v=2",
+    "label": "Big picture and opening text",
+    "n": 1
+   },
+   {
+    "src": "templates/article-longform/how/2d2.webp?v=2",
+    "label": "A picture stays while the text scrolls",
+    "n": 2
+   },
+   {
+    "src": "templates/article-longform/how/2d3.webp?v=2",
+    "label": "A pull quote and a quiet ending",
+    "n": 3
+   }
+  ]
+ },
+ "article-photo-essay": {
+  "2d": [
+   {
+    "src": "templates/article-photo-essay/how/2d1.webp?v=2",
+    "label": "One picture fills the screen",
+    "n": 1
+   },
+   {
+    "src": "templates/article-photo-essay/how/2d2.webp?v=2",
+    "label": "Short text passes over the picture",
+    "n": 2
+   },
+   {
+    "src": "templates/article-photo-essay/how/2d3.webp?v=2",
+    "label": "A strip of pictures to swipe",
+    "n": 3
+   }
+  ]
+ },
+ "article-listicle": {
+  "2d": [
+   {
+    "src": "templates/article-listicle/how/2d1.webp?v=2",
+    "label": "Title and what the list is about",
+    "n": 1
+   },
+   {
+    "src": "templates/article-listicle/how/2d2.webp?v=2",
+    "label": "Numbered cards slide in",
+    "n": 2,
+    "dots": [
+     [
+      0.12,
+      0.23
+     ]
+    ]
+   },
+   {
+    "src": "templates/article-listicle/how/2d3.webp?v=2",
+    "label": "A checklist to finish",
+    "n": 3
+   }
+  ]
+ },
+ "article-qa": {
+  "2d": [
+   {
+    "src": "templates/article-qa/how/2d1.webp?v=2",
+    "label": "A big portrait",
+    "n": 1
+   },
+   {
+    "src": "templates/article-qa/how/2d2.webp?v=2",
+    "label": "Question, then answer",
+    "n": 2
+   },
+   {
+    "src": "templates/article-qa/how/2d3.webp?v=2",
+    "label": "A pull quote and who they are",
+    "n": 3
+   }
+  ]
+ },
+ "article-timeline": {
+  "2d": [
+   {
+    "src": "templates/article-timeline/how/2d1.webp?v=2",
+    "label": "Dated cards, swipe through time",
+    "n": 1
+   },
+   {
+    "src": "templates/article-timeline/how/2d2.webp?v=2",
+    "label": "The picture changes with each date",
+    "n": 2
+   },
+   {
+    "src": "templates/article-timeline/how/2d3.webp?v=2",
+    "label": "Key numbers and what comes next",
+    "n": 3,
+    "nums": [
+     "130 years",
+     "80k riders"
+    ]
+   }
+  ]
+ },
+ "article-before-after": {
+  "2d": [
+   {
+    "src": "templates/article-before-after/how/2d1.webp?v=2",
+    "label": "The place as it was",
+    "n": 1
+   },
+   {
+    "src": "templates/article-before-after/how/2d2.webp?v=2",
+    "label": "Drag to compare before and after",
+    "n": 2
+   },
+   {
+    "src": "templates/article-before-after/how/2d3.webp?v=2",
+    "label": "The change in numbers",
+    "n": 3,
+    "nums": [
+     "−41% cars",
+     "+63% on foot"
+    ]
+   }
+  ]
+ },
+ "civic-city-budget": {
+  "2d": [
+   {
+    "src": "templates/civic-city-budget/how/2d1.webp?v=2",
+    "label": "Where the money comes from",
+    "n": 1
+   },
+   {
+    "src": "templates/civic-city-budget/how/2d2.webp?v=2",
+    "label": "Where it goes, part by part",
+    "n": 2
+   },
+   {
+    "src": "templates/civic-city-budget/how/2d3.webp?v=2",
+    "label": "What it costs you, then the vote",
+    "n": 3
+   }
+  ]
+ },
+ "civic-ballot-measure": {
+  "2d": [
+   {
+    "src": "templates/civic-ballot-measure/how/2d1.webp?v=2",
+    "label": "Yes and no, the same space for both",
+    "n": 1
+   },
+   {
+    "src": "templates/civic-ballot-measure/how/2d2.webp?v=2",
+    "label": "What it costs a household",
+    "n": 2,
+    "nums": [
+     "$1,410",
+     "$1,496"
+    ]
+   },
+   {
+    "src": "templates/civic-ballot-measure/how/2d3.webp?v=2",
+    "label": "Dates, and how to vote",
+    "n": 3
+   }
+  ]
+ },
+ "civic-council-decision": {
+  "2d": [
+   {
+    "src": "templates/civic-council-decision/how/2d1.webp?v=2",
+    "label": "What was decided",
+    "n": 1
+   },
+   {
+    "src": "templates/civic-council-decision/how/2d2.webp?v=2",
+    "label": "Who voted how",
+    "n": 2
+   },
+   {
+    "src": "templates/civic-council-decision/how/2d3.webp?v=2",
+    "label": "What changes for residents, and when",
+    "n": 3,
+    "nums": [
+     "$18.50 → $21.75"
+    ]
+   }
+  ]
+ },
+ "civic-election-results": {
+  "2d": [
+   {
+    "src": "templates/civic-election-results/how/2d1.webp?v=2",
+    "label": "Who won",
+    "n": 1
+   },
+   {
+    "src": "templates/civic-election-results/how/2d2.webp?v=2",
+    "label": "Race by race, the winner in red",
+    "n": 2
+   },
+   {
+    "src": "templates/civic-election-results/how/2d3.webp?v=2",
+    "label": "Every race, district by district",
+    "n": 3
+   }
+  ]
+ }
+}

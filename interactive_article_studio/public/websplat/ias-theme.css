@@ -1,0 +1,537 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WebSplat × Interactive Article Studio — "Editorial Darkroom" theme
+   websplat/ias-theme.css  (studio modification; plain CSS, no build)
+
+   Linked from every WebSplat page with ONE line, right after css/style.css:
+       <link rel="stylesheet" href="ias-theme.css">
+   ias-embed.js (one more line) sets html.ias-embedded / html.ias-standalone.
+
+   How it works
+     1. Studio tokens are declared here as --ias-* (values copied from
+        ../ias-ui.css; keep them in sync if the studio palette changes).
+     2. WebSplat's own custom properties (--blue, --navy, --surface, --ink, …)
+        are re-pointed at those tokens, so most of css/style.css follows.
+     3. Targeted selectors cover what WebSplat hard-codes (inline <style>
+        blocks in the pages, #202124 canvases, Google greys). Those inline
+        blocks come AFTER this file, so rules that must beat them are
+        prefixed with :root (+1 class of specificity) or, for a few
+        accent-color / colour props, use !important.
+
+   Token mapping
+     primary buttons (.btn.primary, capture "Use photos")  → press red
+     selected / progress / step badges / links / sliders' track fill → cyan
+     warnings / "amber" log lines                          → ochre
+     page / panels                                         → paper / paper-2
+     text                                                  → ink / text-2 / muted
+     borders                                               → rule / rule-strong
+     3D viewports, canvases, logs                          → dark stage #121214
+     headings  → Fraunces · UI → Inter Tight · numbers/logs → JetBrains Mono
+   ═══════════════════════════════════════════════════════════════════════ */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  /* ---- studio tokens (from ../ias-ui.css) ---- */
+  --ias-ink: #1b1a17;
+  --ias-stage: #121214;
+  --ias-stage-2: #1c1c20;
+  --ias-stage-rule: #2c2c31;
+  --ias-stage-text: #e9e4da;
+  --ias-stage-muted: #a39c90;
+  --ias-paper: #f4efe6;
+  --ias-paper-2: #eae3d6;
+  --ias-paper-3: #e1d8c8;
+  --ias-surface: #fbf8f2;
+  --ias-rule: #d9d1c3;
+  --ias-rule-strong: #c3b9a7;
+  --ias-text: #1b1a17;
+  --ias-text-2: #3d3830;
+  --ias-text-muted: #6b6358;
+  --ias-text-faint: #8a8172;
+  --ias-accent: #d6452f;          /* press red (identity, record, sliders) */
+  --ias-accent-fill: #c73e29;     /* red button fill: white text 5.1:1 (#d6452f is 4.4:1) */
+  --ias-accent-hover: #b8371f;    /* hover / red text on paper (5.1:1) */
+  --ias-accent-soft: #f7ddd5;
+  --ias-accent-2: #2e8c99;        /* cyan: selection, focus, progress */
+  --ias-accent-2-ink: #1f6e79;    /* cyan text on paper 5.1:1, white on it 5.9:1 */
+  --ias-accent-2-dark: #185861;
+  --ias-accent-2-soft: #dceef0;
+  --ias-accent-2-soft-2: #bfdfe3;
+  --ias-accent-2-light: #7cc4ce;  /* cyan text on the dark stage (8.6:1) */
+  --ias-focus: #2e8c99;
+  --ias-focus-ring: rgba(46, 140, 153, 0.28);
+  --ias-ochre: #c99a2e;
+  --ias-ochre-ink: #7a5b14;       /* ochre text on paper-2 4.9:1 */
+  --ias-ochre-soft: #f3e6c4;
+  --ias-ok: #3e7d4f;
+  --ias-ok-ink: #23472d;
+  --ias-ok-soft: #dcebdd;
+  --ias-danger: #b3261e;
+  --ias-danger-ink: #7a1a14;
+  --ias-danger-soft: #f6dad6;
+  --ias-font-ui: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ias-font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --ias-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ias-radius-sm: 4px;
+  --ias-radius: 8px;
+  --ias-radius-lg: 14px;
+  --ias-shadow-1: 0 1px 2px rgba(27, 26, 23, 0.08);
+  --ias-shadow-2: 0 6px 20px rgba(27, 26, 23, 0.18);
+  --ias-shadow-3: 0 24px 80px rgba(0, 0, 0, 0.45);
+  --ias-motion: 180ms ease-out;
+  --ias-topbar-h: 56px;
+
+  /* ---- WebSplat's own variables, re-pointed ---- */
+  --navy: var(--ias-ink);
+  --navy-2: var(--ias-text-2);
+  --blue: var(--ias-accent-2-ink);
+  --sky: var(--ias-accent-2);
+  --blue-press: var(--ias-accent-2-dark);
+  --blue-hover: var(--ias-accent-2-dark);
+  --blue-tint: var(--ias-accent-2-soft);
+  --blue-tint-2: var(--ias-accent-2-soft-2);
+  --bg: var(--ias-paper);
+  --surface: var(--ias-surface);
+  --surface-2: var(--ias-paper-2);
+  --surface-3: var(--ias-paper-3);
+  --line: var(--ias-rule-strong);
+  --line-soft: var(--ias-rule);
+  --ink: var(--ias-ink);
+  --ink-2: var(--ias-text-2);
+  --ink-3: var(--ias-text-muted);
+  --ink-disabled: #a79e8f;
+  --red: var(--ias-danger);
+  --yellow: var(--ias-ochre-ink);
+  --green: var(--ias-ok);
+  --focus: var(--ias-focus-ring);
+  --sans: var(--ias-font-ui);
+  --mono: var(--ias-font-mono);
+  --r-card: var(--ias-radius);
+  --r-ctrl: var(--ias-radius-sm);
+  --r-pill: 999px;
+  --r-dialog: var(--ias-radius-lg);
+  --e1: var(--ias-shadow-1);
+  --e2: var(--ias-shadow-2);
+  --e3: var(--ias-shadow-3);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ias-motion: 0ms linear; }
+}
+
+/* ── base ──────────────────────────────────────────────────────────── */
+body { background: var(--ias-paper); color: var(--ias-text); font-family: var(--ias-font-ui); }
+a { color: var(--ias-accent-2-ink); }
+::selection { background: var(--ias-accent-2-soft-2); color: var(--ias-ink); }
+:focus-visible {
+  outline: 2px solid var(--ias-focus) !important;
+  outline-offset: 2px;
+}
+:root code { font-family: var(--ias-font-mono); background: var(--ias-paper-2); color: var(--ias-text-2); }
+
+/* headings → Fraunces */
+.card h2,
+.empty h3,
+.modal-head h3,
+#topbar .pagename,
+#topbar .pagehead .pagename {
+  font-family: var(--ias-font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ias-ink);
+}
+.card h2 { font-size: 16px; }
+.empty h3 { font-size: 22px; }
+.modal-head h3 { font-size: 22px; }
+
+/* small uppercase labels → studio mono kicker */
+.stat-grid .k,
+.metric .label,
+.divider,
+.logwrap::before,
+.stepband .steplabel,
+:root table.res th {
+  font-family: var(--ias-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ias-text-muted);
+}
+
+/* numbers / values → JetBrains Mono, tabular */
+.metric .value,
+.stat-grid .v,
+.param label b,
+:root .val,
+:root .numfield,
+:root .numbox,
+:root input[type="number"],
+.iterset,
+.verbadge,
+.backend-badge {
+  font-family: var(--ias-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── panels ────────────────────────────────────────────────────────── */
+#app { background: var(--ias-rule); }
+#rail, #telemetry { background: var(--ias-paper); }
+#stage,
+.stage-layout #stage,
+.viewer-layout #stage { background: var(--ias-paper-2); }
+.card { border-bottom-color: var(--ias-rule); }
+.card h2 .step {
+  background: var(--ias-accent-2-ink);
+  color: #fff;
+}
+.metric, .stat-grid > div { background: var(--ias-surface); border-color: var(--ias-rule); }
+.metric.big { background: var(--ias-accent-2-soft); border-color: var(--ias-accent-2-soft-2); }
+.metric.big .value { color: var(--ias-accent-2-ink); }
+
+/* ── buttons ───────────────────────────────────────────────────────── */
+.btn {
+  font-family: var(--ias-font-ui);
+  font-weight: 600;
+  letter-spacing: 0;
+  border-radius: var(--ias-radius-sm);
+  transition: background var(--ias-motion), box-shadow var(--ias-motion),
+    border-color var(--ias-motion), color var(--ias-motion);
+}
+.btn.primary {
+  background: var(--ias-accent-fill);
+  color: #fff;
+  box-shadow: var(--ias-shadow-1);
+}
+.btn.primary:hover:not(:disabled) { background: var(--ias-accent-hover); box-shadow: var(--ias-shadow-2); }
+.btn.primary:active:not(:disabled) { background: #9e2e19; }
+.btn.primary:disabled { background: var(--ias-paper-2); color: var(--ias-text-faint); box-shadow: none; }
+/* ghost = studio .ias-btn-ghost */
+.btn.ghost,
+.btn:not(.primary):not(.tonal):not(.ghost) {
+  background: transparent;
+  color: var(--ias-text-2);
+  border-color: var(--ias-rule-strong);
+}
+.btn.ghost:hover:not(:disabled),
+.btn:not(.primary):not(.tonal):not(.ghost):hover:not(:disabled) {
+  background: var(--ias-paper-2);
+  color: var(--ias-ink);
+  border-color: var(--ias-rule-strong);
+  box-shadow: none;
+}
+.btn.ghost:disabled { background: transparent; border-color: var(--ias-rule); color: var(--ias-text-faint); }
+/* tonal = secondary, cyan */
+.btn.tonal { background: var(--ias-accent-2-soft); color: var(--ias-accent-2-ink); }
+.btn.tonal:hover:not(:disabled) { background: var(--ias-accent-2-soft-2); }
+.modal-foot .btn.ghost:hover { background: var(--ias-paper-2); }
+
+/* presets / iteration chips: segmented look */
+.preset { border-radius: var(--ias-radius-sm); border-color: var(--ias-rule-strong); background: var(--ias-surface); color: var(--ias-text-2); }
+.preset:hover { background: var(--ias-paper-3); box-shadow: none; }
+.preset-on { color: var(--ias-accent-2-ink); background: var(--ias-accent-2-soft); border-color: var(--ias-accent-2); }
+.iterset {
+  color: var(--ias-text-2);
+  background: var(--ias-paper-2);
+  border-radius: var(--ias-radius-sm);
+}
+.iterset:hover { background: var(--ias-paper-3); }
+.iterset:active { background: var(--ias-rule); }
+
+/* ── inputs ────────────────────────────────────────────────────────── */
+:root .numfield,
+:root .numbox,
+:root select,
+:root input[type="number"],
+:root input[type="file"] {
+  background-color: var(--ias-surface);
+  color: var(--ias-ink);
+  border-color: var(--ias-rule-strong);
+  border-radius: var(--ias-radius-sm);
+}
+:root .numfield:focus,
+:root select:focus,
+:root .numbox:focus,
+:root input[type="number"]:focus {
+  outline: none;
+  border-color: var(--ias-accent-2);
+  box-shadow: 0 0 0 3px var(--ias-focus-ring);
+}
+/* the chevron in WebSplat's select is a Google-grey data URI */
+select, .select, #rail select, .param select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b6358' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+}
+/* sliders: studio sliders are press red (like ias-ui.css) */
+input[type="range"] { accent-color: var(--ias-accent) !important; }
+input[type="range"]::-webkit-slider-runnable-track { background: var(--ias-rule-strong); }
+input[type="range"]::-webkit-slider-thumb { background: var(--ias-accent); box-shadow: 0 1px 3px rgba(27, 26, 23, 0.3); }
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px var(--ias-focus-ring); }
+input[type="range"]::-moz-range-track { background: var(--ias-rule-strong); }
+input[type="range"]::-moz-range-progress { background: var(--ias-accent); }
+input[type="range"]::-moz-range-thumb { background: var(--ias-accent); }
+input[type="range"]:focus-visible { outline-offset: 4px; }
+.check input, :root .chk input, :root .ov-tips input, input[type="checkbox"] { accent-color: var(--ias-accent-2-ink) !important; }
+
+/* ── progress / step indicators (cyan) ─────────────────────────────── */
+.progress-label { color: var(--ias-accent-2-ink); font-family: var(--ias-font-mono); font-size: 12px; }
+.progress-bar, .ex-bar { background: var(--ias-paper-3); }
+.progress-fill, .ex-bar span { background: var(--ias-accent-2); }
+:root #bar { background: var(--ias-paper-3); }
+:root #bar > div { background: var(--ias-accent-2); }
+:root #progress { background: var(--ias-accent-2); }
+.stepband { background: var(--ias-paper-2); border-bottom-color: var(--ias-rule); top: var(--ias-topbar-h); }
+.stepnav .step { color: var(--ias-text-2); }
+.stepnav .step b { background: var(--ias-paper-3); color: var(--ias-text-2); font-family: var(--ias-font-mono); }
+.stepnav .step.on { color: var(--ias-accent-2-ink); background: var(--ias-surface); border-color: var(--ias-accent-2); }
+.stepnav .step.on b { background: var(--ias-accent-2-ink); color: #fff; }
+.stepnav .step:hover:not(.on) { background: var(--ias-paper-3); }
+.stepnav .arrow { color: var(--ias-text-muted); }
+.adv > summary:hover { color: var(--ias-accent-2-ink); }
+:root summary { color: var(--ias-text-2); }
+:root .depth-overlay > summary { color: var(--ias-stage-text); }
+
+/* column splitters */
+.colsplit { background: var(--ias-rule); }
+.colsplit:hover, .colsplit:focus-visible { background: var(--ias-accent-2-soft-2); }
+.colsplit:hover::after, .colsplit:focus-visible::after { background: var(--ias-accent-2); }
+.colsplit.dragging { background: var(--ias-accent-2); }
+
+/* ── dark stage: 3D viewports, canvases, logs ──────────────────────── */
+.viewcell canvas,
+.viewcell.full canvas,
+.viewcell.wide canvas,
+:root #viewer,
+:root #view,
+:root #stagebox,
+:root #faceGrid canvas,
+:root canvas.cmp,
+:root #thumbs img,
+:root #thumbs canvas {
+  background: var(--ias-stage);
+  border-color: var(--ias-stage-rule);
+}
+.viewcell canvas, :root #stagebox { border-radius: var(--ias-radius); }
+:root #thumbs img:first-child, :root #thumbs canvas:first-child { outline-color: var(--ias-accent-2); }
+.scope canvas { background: var(--ias-surface); border-color: var(--ias-rule); }
+.empty { background: var(--ias-paper-2); }
+.empty .empty-badge { background: var(--ias-accent-2-soft); }
+.empty .empty-badge svg { color: var(--ias-accent-2-ink); }
+
+/* Simple GS activity log (telemetry column) stays on paper, like a studio panel */
+.logwrap #log { background: var(--ias-surface); border-color: var(--ias-rule); color: var(--ias-text-2); font-family: var(--ias-font-mono); }
+.logwrap #log .ph { color: var(--ias-accent-2-ink); }
+.logwrap #log .am { color: var(--ias-ochre-ink); }
+.logwrap #log .mg { color: var(--ias-danger); }
+/* page logs WebSplat already draws dark (360, FlipBook, FreeSplatter, parity) → studio stage */
+:root pre.log,
+:root pre.out,
+:root #log:not(.logwrap #log) {
+  background: var(--ias-stage);
+  color: var(--ias-stage-text);
+  border-color: var(--ias-stage-rule);
+}
+:root pre.out.bad { color: #f1998a; }
+:root pre.out.good { color: #8fcf9e; }
+
+/* splatv overlay text on the stage */
+:root #overlay { color: var(--ias-stage-muted); }
+:root #overlay b { color: var(--ias-stage-text); font-family: var(--ias-font-serif); font-weight: 600; }
+:root #overlay small, :root #spinner { color: var(--ias-stage-muted); }
+:root #quality, :root #caminfo { color: var(--ias-stage-muted); }
+:root .drop { outline-color: var(--ias-accent-2); }
+
+/* FlipBook: depth controls floating over the render */
+:root .depth-overlay {
+  background: rgba(28, 28, 32, 0.88);
+  border-color: var(--ias-stage-rule);
+  color: var(--ias-stage-text);
+  border-radius: var(--ias-radius);
+}
+:root .depth-overlay > summary { background: rgba(28, 28, 32, 0.96); border-bottom-color: var(--ias-stage-rule); font-family: var(--ias-font-ui); }
+:root .depth-overlay .ov-sub,
+:root .depth-overlay > summary::before,
+:root .ov-body .field > label i,
+:root .ov-tips,
+:root .ov-body.show-tips .hint { color: var(--ias-stage-muted); }
+:root .ov-body .field > label, :root .ov-body .chk { color: var(--ias-stage-text); }
+:root .ov-body .val { color: var(--ias-accent-2-light); }
+:root .ov-body .btn.ghost { background: rgba(255, 255, 255, 0.05); color: var(--ias-accent-2-light); border-color: var(--ias-stage-rule); }
+:root .ov-body .btn.ghost:hover:not(:disabled) { background: rgba(124, 196, 206, 0.14); }
+
+/* ── status chips / banners ────────────────────────────────────────── */
+.backend-badge { background: var(--ias-surface); border-color: var(--ias-rule); color: var(--ias-text-2); font-size: 11.5px; }
+.backend-badge::before { background: var(--ias-ok); box-shadow: 0 0 0 3px rgba(62, 125, 79, 0.18); }
+:root .verdict, :root .state { background: var(--ias-paper-3); color: var(--ias-text-muted); }
+:root .verdict.good, :root .state.good { background: var(--ias-ok-soft); color: var(--ias-ok-ink); }
+:root .verdict.warn { background: var(--ias-ochre-soft); color: #6b4e0f; }
+:root .verdict.bad, :root .state.bad { background: var(--ias-danger-soft); color: var(--ias-danger-ink); }
+:root #errBanner { background: var(--ias-danger-soft); color: var(--ias-danger-ink); border-color: #ecc3b8; border-radius: var(--ias-radius-sm); }
+.ex-reduce { color: var(--ias-ok); }
+
+/* toast = studio toast (ink on paper inverse) */
+#toast { background: var(--ias-ink); color: var(--ias-paper); border-radius: var(--ias-radius); font-family: var(--ias-font-ui); }
+#toast.err { background: var(--ias-danger-ink); }
+#toast.err::before { background: var(--ias-accent-soft); }
+
+/* export dialog = studio dialog */
+.modal { background: rgba(18, 18, 20, 0.78); backdrop-filter: blur(3px); }
+.modal-card { background: var(--ias-surface); border: 1px solid var(--ias-rule); border-radius: var(--ias-radius-lg); }
+.modal-head { border-bottom: 1px solid var(--ias-rule); padding-bottom: 12px; }
+.modal-x { border-radius: var(--ias-radius-sm); color: var(--ias-text-2); }
+.modal-x:hover { background: var(--ias-paper-2); }
+.ex-summary { background: var(--ias-paper-2); border-color: var(--ias-rule); }
+
+/* camera capture overlay (camera-poses): already dark → studio stage */
+:root #swcapOverlay { background: var(--ias-stage); color: var(--ias-stage-text); font-family: var(--ias-font-ui); }
+:root .swcap-head { border-bottom-color: var(--ias-stage-rule); }
+:root .swcap-head h3 { font-family: var(--ias-font-serif); font-weight: 600; font-size: 18px; }
+:root .swcap-tab { color: var(--ias-stage-muted); border-radius: var(--ias-radius-sm); }
+:root .swcap-tab.on { background: var(--ias-stage-2); color: var(--ias-stage-text); border-color: var(--ias-accent-2); box-shadow: inset 0 -2px 0 var(--ias-accent); }
+:root .swcap-rec i { background: var(--ias-accent); }
+:root .swcap-recbtn { background: var(--ias-accent); }
+:root .swcap-recbtn.recording { background: #fff; }
+:root .swcap-recbtn .sq { background: var(--ias-accent); }
+:root .swcap-thumb button:hover { background: var(--ias-accent); }
+:root .swcap-extract b, :root .swcap-foot .count, :root .swcap-badge, :root .swcap-rec { font-family: var(--ias-font-mono); }
+:root .swcap-extract label, :root .swcap-tip, :root .swcap-msg { color: var(--ias-stage-muted); }
+:root .swcap-foot { border-top-color: var(--ias-stage-rule); }
+:root .swcap-btn { border-radius: var(--ias-radius-sm); font-weight: 600; }
+:root .swcap-btn.primary { background: var(--ias-accent-fill); color: #fff; }
+:root .swcap-btn.primary:hover:not(:disabled) { background: var(--ias-accent-hover); }
+:root .swcap-btn.ghost { color: var(--ias-stage-text); border-color: var(--ias-stage-rule); }
+
+/* stage icons (js/icons.js draws them in WebSplat blue): shift to studio cyan */
+.ico svg { filter: hue-rotate(-28deg) saturate(0.6); }
+
+/* ── top bar (standalone): slim studio bar ─────────────────────────── */
+#topbar {
+  height: var(--ias-topbar-h);
+  background: var(--ias-paper);
+  border-bottom: 1px solid var(--ias-rule);
+  box-shadow: none;
+  gap: 12px;
+  padding: 0 16px;
+}
+#topbar::before { display: none; }
+#topbar .backlink { border-radius: var(--ias-radius-sm); border-color: var(--ias-rule-strong); background: transparent; color: var(--ias-text-2); }
+#topbar .backlink:hover { background: var(--ias-paper-2); color: var(--ias-ink); border-color: var(--ias-rule-strong); }
+#topbar .pagehead { border-left-color: var(--ias-rule); }
+#topbar .pagehead .pagename { font-size: 16px; }
+.verbadge { background: var(--ias-paper-2); border-color: var(--ias-rule); color: var(--ias-text-muted); }
+
+/* studio brand, injected by ias-embed.js when opened directly */
+.ias-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ias-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ias-brand:hover { text-decoration: none; }
+.ias-brand img { width: 28px; height: 28px; display: block; flex: none; }
+.ias-brand .ias-brand-name { font-family: var(--ias-font-serif); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.ias-brand .ias-brand-sub {
+  font-family: var(--ias-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ias-text-muted);
+}
+.ias-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ias-rule-strong);
+  border-radius: var(--ias-radius-sm);
+  color: var(--ias-text-2);
+  font: 600 13px/1 var(--ias-font-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+  transition: background var(--ias-motion), color var(--ias-motion);
+}
+.ias-back:hover { background: var(--ias-paper-2); color: var(--ias-ink); text-decoration: none; }
+.ias-back svg { width: 16px; height: 16px; }
+html.ias-standalone #topbar .wordmark { display: none; }
+html.ias-standalone #topbar .backend-badge { margin-left: 0; }
+@media (max-width: 820px) {
+  .ias-brand .ias-brand-sub { display: none; }
+}
+@media (max-width: 700px) {
+  .ias-back span { display: none; }
+}
+
+/* index.html (landing) has no #topbar: ias-embed.js adds .ias-topbar */
+.ias-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: var(--ias-topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--ias-paper);
+  border-bottom: 1px solid var(--ias-rule);
+  text-align: left;
+}
+.ias-topbar .ias-spacer { flex: 1; }
+
+/* ── landing page (index.html) ─────────────────────────────────────── */
+:root body:has(> .wrap > .menu) { background-color: var(--ias-paper); }
+:root body:has(> .wrap > .menu)::after { background: rgba(244, 239, 230, 0.86); }
+:root .rule { display: none; }
+:root .brand h1 { font-family: var(--ias-font-serif); font-weight: 600; letter-spacing: -0.02em; color: var(--ias-ink); }
+:root .brand h1 b { color: var(--ias-ink); font-weight: 600; }
+:root .brand h1 i { color: var(--ias-accent); font-style: italic; font-weight: 500; }
+:root .brand img { filter: hue-rotate(-28deg) saturate(0.6); }
+:root .brand .v { background: var(--ias-surface); border-color: var(--ias-rule); color: var(--ias-text-muted); }
+:root .item {
+  background: rgba(251, 248, 242, 0.94);
+  border-color: var(--ias-rule);
+  border-radius: var(--ias-radius);
+  box-shadow: var(--ias-shadow-1);
+  transition: transform var(--ias-motion), box-shadow var(--ias-motion), border-color var(--ias-motion);
+}
+:root .item:hover { box-shadow: var(--ias-shadow-2); border-color: var(--ias-rule-strong); }
+:root .item h2 { font-family: var(--ias-font-serif); font-weight: 600; font-size: 16px; color: var(--ias-ink); }
+:root .item p { color: var(--ias-text-muted); }
+html.ias-standalone body:has(> .wrap > .menu) { padding-top: var(--ias-topbar-h); }
+
+/* ── shell height: fill whatever is left under bars/banners ─────────
+   WebSplat sizes #app as calc(100vh - 64px). With a 56px bar, no bar
+   (embedded) or a step band above it, that leaves a gap or clips the
+   bottom, so on desktop the page becomes a column and #app takes the rest. */
+@media (min-width: 1081px) {
+  :root body:has(> #app) { display: flex; flex-direction: column; height: 100%; }
+  :root body > #app { flex: 1 1 auto; min-height: 0; height: auto; }
+  :root body:has(> #app) > #topbar,
+  :root body:has(> #app) > .stepband,
+  :root body:has(> #app) > #errBanner { flex: none; }
+}
+
+/* ═══ Embedded in the studio's Capture dialog ═══════════════════════
+   The dialog header already brands the tool and switches stages, so the
+   WebSplat brand, version and "back to WebSplat home" go. What stays is a
+   slim context strip: the page name and its live status badge
+   (backend / device / idle), which the page's JS updates. */
+html.ias-embedded #topbar {
+  height: 40px;
+  background: var(--ias-paper-2);
+  padding: 0 14px;
+}
+html.ias-embedded #topbar .backlink,
+html.ias-embedded #topbar .wordmark,
+html.ias-embedded #topbar .verbadge,
+html.ias-embedded #topbar .ias-brand,
+html.ias-embedded #topbar .ias-back,
+html.ias-embedded .ias-topbar { display: none !important; }
+html.ias-embedded #topbar .pagehead { border-left: 0; padding-left: 0; margin-left: 0; flex-direction: row; align-items: center; gap: 8px; }
+html.ias-embedded #topbar .pagehead .pagename { font-size: 15px; }
+html.ias-embedded .stepband { top: 40px; }
+/* landing inside the dialog: no WebSplat mark, smaller title */
+html.ias-embedded .brand img { display: none; }
+html.ias-embedded .brand { margin-bottom: 24px; }
+html.ias-embedded .brand h1 { font-size: 28px; }

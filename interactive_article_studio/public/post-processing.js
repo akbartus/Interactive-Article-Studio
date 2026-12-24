@@ -129,8 +129,13 @@ class ClearMaskPass extends Pass {
     e.state.buffers.stencil.setLocked(!1), e.state.buffers.stencil.setTest(!1);
   }
 }
-const Clock = THREE.Clock,
-  HalfFloatType = THREE.HalfFloatType,
+// THREE.Clock is deprecated since three r183 (A-Frame 1.8.0) and warns when constructed;
+// the composer only needs a frame delta, so use a tiny performance.now() clock instead.
+class Clock {
+  constructor() { this._t = performance.now(); }
+  getDelta() { const n = performance.now(), d = (n - this._t) / 1000; this._t = n; return d; }
+}
+const HalfFloatType = THREE.HalfFloatType,
   Vector2 = THREE.Vector2,
   WebGLRenderTarget = THREE.WebGLRenderTarget,
   size = new Vector2();
@@ -314,6 +319,48 @@ class RenderPass extends Pass {
       (e.autoClear = r);
   }
 }
+// ias-perf: base render pass that keeps the scene's depth. Used instead of the
+// separate normal/depth "gbuffer" scene pass when every gbuffer effect in the
+// stack only reads depth (depth fog, height fog, depth of field...) and the
+// computer is not "high" tier: one geometry pass per frame instead of two.
+// The sky writes no depth here, so depth 1.0 still means "sky" as before.
+class IASDepthRenderPass extends Pass {
+  constructor(scene, camera) {
+    super();
+    this.scene = scene; this.camera = camera; this.needsSwap = false; this.clear = true;
+    this.rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(1, 1) });
+    this.copy = new FullScreenQuad(new ShaderMaterial({
+      uniforms: UniformsUtils.clone(CopyShader.uniforms), vertexShader: CopyShader.vertexShader,
+      fragmentShader: CopyShader.fragmentShader, depthTest: false, depthWrite: false,
+    }));
+    this.gb = { texture: null, depthTexture: this.rt.depthTexture };
+    this.skies = []; this.scanAt = -1e9;
+  }
+  setSize(w, h) { this.rt.setSize(w, h); }
+  render(r, writeBuffer, readBuffer) {
+    const now = performance.now();
+    if (now - this.scanAt > 1000) {
+      this.scanAt = now; this.skies.length = 0;
+      this.scene.traverse((o) => { if (o.isMesh && iasIsSky(o)) this.skies.push(o); });
+    }
+    const off = [];
+    for (const o of this.skies) { const m = o.material; if (m && !Array.isArray(m) && m.depthWrite) { m.depthWrite = false; off.push(m); } }
+    const ac = r.autoClear;
+    r.autoClear = false;
+    try {
+      r.setRenderTarget(this.rt);
+      r.clear();
+      r.render(this.scene, this.camera);
+    } finally {
+      for (const m of off) m.depthWrite = true;
+      r.autoClear = ac;
+    }
+    this.copy.material.uniforms.tDiffuse.value = this.rt.texture;
+    r.setRenderTarget(this.renderToScreen ? null : readBuffer);
+    this.copy.render(r);
+  }
+  dispose() { this.rt.depthTexture.dispose(); this.rt.dispose(); this.copy.material.dispose(); }
+}
 const vertexShader =
     "\n    varying vec2 vUv;\n    void main() {\n        vUv = uv;\n        gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );\n    }\n    ",
   fragmentShader =
@@ -357,11 +404,18 @@ class PencilLinesPass extends Pass {
     );
   }
   dispose() {
-    this.material.dispose(), this.fsQuad.dispose();
+    this.material.dispose(),
+      this.fsQuad.dispose(),
+      this.normalBuffer.dispose(),
+      this.normalMaterial.dispose();
+  }
+  setSize(e, t) {
+    this.normalBuffer.setSize(e, t),
+      this.material.uniforms.uResolution.value.set(e, t);
   }
   render(e, t, n) {
-    e.setRenderTarget(this.normalBuffer);
-    this.scene.overrideMaterial;
+    // Fixed: the normal buffer used to be bound but never rendered into.
+    iasRenderOverride(e, this.scene, this.camera, this.normalMaterial, this.normalBuffer);
     (this.material.uniforms.uNormals.value = this.normalBuffer.texture),
       (this.material.uniforms.tDiffuse.value = n.texture),
       this.renderToScreen
@@ -536,11 +590,7 @@ class RenderPixelatedPass extends Pass {
       (n.depthEdgeStrength.value = this.depthEdgeStrength),
       e.setRenderTarget(this.beautyRenderTarget),
       e.render(this.scene, this.camera);
-    const r = this.scene.overrideMaterial;
-    e.setRenderTarget(this.normalRenderTarget),
-      (this.scene.overrideMaterial = this.normalMaterial),
-      e.render(this.scene, this.camera),
-      (this.scene.overrideMaterial = r),
+    iasRenderOverride(e, this.scene, this.camera, this.normalMaterial, this.normalRenderTarget),
       (n.tDiffuse.value = this.beautyRenderTarget.texture),
       (n.tDepth.value = this.beautyRenderTarget.depthTexture),
       (n.tNormal.value = this.normalRenderTarget.texture),
@@ -947,8 +997,11 @@ const OutputShader = {
 
 varying vec2 vUv;
 
+// exact sRGB transfer (same curve the renderer uses without effects, so a scene looks the
+// same with and without the effect stack)
 vec3 LinearTosRGB(vec3 color) {
-    return pow(color, vec3(1.0 / 2.2));
+    color = max(color, vec3(0.0));
+    return mix(color * 12.92, pow(color, vec3(0.41666)) * 1.055 - vec3(0.055), vec3(greaterThan(color, vec3(0.0031308))));
 }
 
 void main() {
@@ -996,7 +1049,7 @@ class OutputPass extends Pass {
   }
   render(e, t, n) {
     (this.uniforms.tDiffuse.value = n.texture),
-      (this.uniforms.toneMappingExposure.value = this.toneMappingExposure),
+      (this.uniforms.toneMappingExposure.value = this.followRenderer ? e.toneMappingExposure : this.toneMappingExposure),
       !0 === this.renderToScreen
         ? (e.setRenderTarget(null), this.fsQuad.render(e))
         : (e.setRenderTarget(t),
@@ -1189,14 +1242,15 @@ class AfterimagePass extends Pass {
       (this.shader = AfterimageShader),
       (this.uniforms = UniformsUtils.clone(this.shader.uniforms)),
       (this.uniforms.damp.value = e),
+      // Sized by setSize() from the composer (canvas size), not the window.
       (this.textureComp = new WebGLRenderTarget(
-        window.innerWidth,
-        window.innerHeight,
+        1,
+        1,
         { magFilter: NearestFilter, type: HalfFloatType }
       )),
       (this.textureOld = new WebGLRenderTarget(
-        window.innerWidth,
-        window.innerHeight,
+        1,
+        1,
         { magFilter: NearestFilter, type: HalfFloatType }
       )),
       (this.compFsMaterial = new ShaderMaterial({
@@ -1368,6 +1422,8 @@ class CustomOutlinePass extends Pass {
 
   dispose() {
     this.normalTarget.dispose();
+    this.fsQuad.material.dispose();
+    this.normalOverrideMaterial.dispose();
     this.fsQuad.dispose();
   }
 
@@ -1392,12 +1448,13 @@ class CustomOutlinePass extends Pass {
     // 1. Re-render the scene to capture all normals in texture.
     // Ideally we could capture this in the first render pass along with
     // the depth texture.
-    renderer.setRenderTarget(this.normalTarget);
-
-    const overrideMaterialValue = this.renderScene.overrideMaterial;
-    this.renderScene.overrideMaterial = this.normalOverrideMaterial;
-    renderer.render(this.renderScene, this.renderCamera);
-    this.renderScene.overrideMaterial = overrideMaterialValue;
+    iasRenderOverride(
+      renderer,
+      this.renderScene,
+      this.renderCamera,
+      this.normalOverrideMaterial,
+      this.normalTarget
+    );
 
     this.fsQuad.material.uniforms["depthBuffer"].value =
       readBuffer.depthTexture;
@@ -1925,17 +1982,26 @@ class PencilLinesPass2 extends Pass {
   dispose() {
     this.material.dispose();
     this.fsQuad.dispose();
+    this.normalBuffer.dispose();
+    this.normalMaterial.dispose();
+  }
+
+  setSize(width, height) {
+    this.normalBuffer.setSize(width, height);
+    this.resize(width, height);
   }
 
   render(renderer, writeBuffer, readBuffer) {
-    renderer.setRenderTarget(this.normalBuffer);
-    const overrideMaterialBefore = this.scene.overrideMaterial;
-
-    this.normalMaterial.uniforms.cameraPos.value = this.camera.position;
-    this.scene.overrideMaterial = this.normalMaterial;
-
-    renderer.render(this.scene, this.camera);
-    this.scene.overrideMaterial = overrideMaterialBefore;
+    this.normalMaterial.uniforms.cameraPos.value.setFromMatrixPosition(
+      this.camera.matrixWorld
+    );
+    iasRenderOverride(
+      renderer,
+      this.scene,
+      this.camera,
+      this.normalMaterial,
+      this.normalBuffer
+    );
     this.material.uniforms.uNormals.value = this.normalBuffer.texture;
     this.material.uniforms.tDiffuse.value = readBuffer.texture;
 
@@ -2224,512 +2290,683 @@ class MoebiusMaterial extends THREE.ShaderMaterial {
   }
 }
 
-function getParams(str) {
-  const params = {};
-  const cleanedStr = str.replace(/\s/g, ""); // Remove all whitespace
-  const properties = cleanedStr.split(","); // Split by commas
 
-  for (let i = 0; i < properties.length; i++) {
-    const [key, value] = properties[i].split(":"); // Split each property into key and value
-    params[key] = eval(value); // Evaluate the value (e.g., convert "1" to 1, "Math.PI" to 3.14159, etc.)
+/* ============================================================
+   SAFE OVERRIDE RENDER
+   Renders the scene with one override material (normal buffers for the
+   outline / pencil / pixel passes). Objects that draw through their own
+   shaders (Gaussian splats, other ShaderMaterial / RawShaderMaterial
+   objects), points, lines, sprites and the a-sky dome are hidden for that
+   render: forcing a normal material on them draws garbage quads.
+   ============================================================ */
+function iasIsSky(o) {
+  for (let p = o; p; p = p.parent) if (p.el) return p.el.tagName === "A-SKY";
+  return false;
+}
+// True for the editor's transform gizmo (or anything inside it). Material
+// swaps used by depth/normal, glow and toon passes must leave it alone.
+function iasIsEditorHelper(o) {
+  for (let p = o; p; p = p.parent) {
+    if (p.isTransformControls || p.isTransformControlsGizmo || p.isTransformControlsPlane) return true;
   }
+  return false;
+}
+if (typeof window !== "undefined") window.iasIsEditorHelper = iasIsEditorHelper;
 
-  return params;
+// Swap a mesh's material for an extra pass (gbuffer / glow). A troika text mesh
+// derives a NEW material from whatever is assigned to it at its next draw and hangs
+// it on the assigned material's "dispose" listeners, so a per-frame swap leaked one
+// derived material (+ uniforms and program state) per text per frame (~1 MB/s).
+// Reuse the one derived material per (text, swap material): it is the same material
+// troika would derive, so the text draws exactly as before.
+function iasSwapMaterial(o, m) {
+  if (m && !Array.isArray(m) && !m.isTroikaTextMaterial && typeof o.createDerivedMaterial === "function" && typeof o.hasOutline === "function") {
+    const cache = o.__iasSwapDerived || (o.__iasSwapDerived = new WeakMap());
+    const d = cache.get(m);
+    if (d && d.baseMaterial === m) { o.material = d; return; }
+    o.material = m;
+    void o.material; // troika derives here (it would at the draw anyway)
+    if (o._derivedMaterial && o._derivedMaterial.baseMaterial === m) cache.set(m, o._derivedMaterial);
+    return;
+  }
+  o.material = m;
+}
+if (typeof window !== "undefined") window.iasSwapMaterial = iasSwapMaterial;
+
+function iasHasShaderMaterial(m) {
+  if (!m) return false;
+  if (Array.isArray(m)) return m.some((x) => x && x.isShaderMaterial);
+  return !!m.isShaderMaterial;
+}
+function iasRenderOverride(renderer, scene, camera, material, target) {
+  const hidden = [];
+  scene.traverse((o) => {
+    if (!o.visible || o === scene) return;
+    if (o.isPoints || o.isLine || o.isSprite || (o.isMesh && (iasHasShaderMaterial(o.material) || iasIsSky(o)))) {
+      hidden.push(o);
+      o.visible = false;
+    }
+  });
+  const bg = scene.background, om = scene.overrideMaterial;
+  const oc = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha();
+  scene.background = null;
+  scene.overrideMaterial = material;
+  try {
+    renderer.setRenderTarget(target);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    renderer.render(scene, camera);
+  } finally {
+    renderer.setClearColor(oc, oa);
+    scene.overrideMaterial = om;
+    scene.background = bg;
+    for (const o of hidden) o.visible = true;
+  }
 }
 
+/* ============================================================
+   EFFECT STACK RUNTIME (window.IAS_FX)
+   The stack is data: [{ type, on, params, mix?, solo? }]. It turns into one
+   EffectComposer: base render (RenderPass, or the first "render" stage
+   effect) -> "hdr" effects in list order -> OutputPass (tone mapping +
+   sRGB) -> "ldr" effects in list order. Params update in place; the
+   composer is rebuilt only when the set/order of enabled effects (or the
+   camera) changes. This file registers the "Classic" effects (the old
+   single-effect dropdown); postfx-kernel.js registers the rest.
+   ============================================================ */
+(function () {
+  const FX = (window.IAS_FX = window.IAS_FX || {});
+  FX.EFFECTS = FX.EFFECTS || {};
+  FX.CATS = ["Light and lens", "Color", "Stylize", "Distort", "Weather", "Retro", "Quality", "Classic"];
+  FX.MAX_EFFECTS = 16;
+  FX.isSky = iasIsSky;
+  FX.hasShaderMaterial = iasHasShaderMaterial;
+
+  const N = (id, label, min, max, def, step = 0.01) => ({ id, label, type: "number", min, max, default: def, step });
+  const C = (id, label, def) => ({ id, label, type: "color", default: def });
+  const S = (id, label, options, def) => ({ id, label, type: "select", options, default: def === undefined ? options[0] : def });
+  const B = (id, label, def = false) => ({ id, label, type: "bool", default: def });
+  FX.P = { N, C, S, B };
+
+  FX.register = function (def) {
+    FX.EFFECTS[def.id] = Object.assign({ params: [], cat: "", stage: "ldr", desc: "", cost: 1 }, def);
+    return FX.EFFECTS[def.id];
+  };
+
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  function toHex(v, fallback) {
+    if (typeof v === "number" && Number.isFinite(v)) return "#" + (Math.max(0, Math.floor(v)) & 0xffffff).toString(16).padStart(6, "0");
+    const s = String(v == null ? "" : v).trim().toLowerCase();
+    if (/^#[0-9a-f]{6}$/.test(s)) return s;
+    if (/^#[0-9a-f]{3}$/.test(s)) return "#" + s.slice(1).split("").map((c) => c + c).join("");
+    if (/^0x[0-9a-f]{1,6}$/.test(s)) return "#" + parseInt(s, 16).toString(16).padStart(6, "0");
+    return fallback;
+  }
+  FX.toHex = toHex;
+  FX.coerce = function (p, v) {
+    if (v === undefined || v === null) return p.default;
+    switch (p.type) {
+      case "color": return toHex(v, p.default);
+      case "bool": return v === true || v === "true" || v === 1;
+      case "select": {
+        if (p.options.includes(v)) return v;
+        if (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < p.options.length) return p.options[v];
+        const s = String(v).trim().toLowerCase().replace(/[\s-]+/g, "_");
+        return p.options.includes(s) ? s : p.default;
+      }
+      default: {
+        const n = typeof v === "boolean" ? Number(v) : Number(v);
+        return Number.isFinite(n) ? clamp(n, p.min, p.max) : p.default;
+      }
+    }
+  };
+  FX.readParams = function (def, raw) {
+    const out = {};
+    for (const p of def.params) out[p.id] = FX.coerce(p, raw && typeof raw === "object" ? raw[p.id] : undefined);
+    return out;
+  };
+
+  /* ---------- Serialization ---------- */
+  function normalizeEntry(e) {
+    if (!e || typeof e !== "object" || typeof e.type !== "string" || !/^[a-z0-9_]{1,40}$/.test(e.type)) return null;
+    const def = FX.EFFECTS[e.type];
+    const out = { type: e.type, on: e.on !== false };
+    // Unknown types (e.g. postfx-kernel.js not loaded) keep their params so nothing is lost on re-save.
+    if (def) out.params = FX.readParams(def, e.params);
+    else {
+      out.params = {};
+      if (e.params && typeof e.params === "object") for (const k of Object.keys(e.params).slice(0, 24)) {
+        const v = e.params[k];
+        if (/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(k) && (typeof v === "number" || typeof v === "boolean" || (typeof v === "string" && v.length < 40))) out.params[k] = v;
+      }
+    }
+    const mix = Number(e.mix);
+    if (Number.isFinite(mix) && mix < 1) out.mix = clamp(mix, 0, 1);
+    if (e.solo === true) out.solo = true;
+    return out;
+  }
+  FX.normalizeStack = function (list) {
+    return (Array.isArray(list) ? list : []).map(normalizeEntry).filter(Boolean).slice(0, FX.MAX_EFFECTS);
+  };
+  FX.parseStack = function (str) {
+    if (Array.isArray(str)) return FX.normalizeStack(str);
+    if (typeof str !== "string" || !str.trim()) return [];
+    try { return FX.normalizeStack(JSON.parse(str)); }
+    catch (err) { console.warn("[post-processing] could not parse effect stack", err); return []; }
+  };
+  // JSON without ';' so A-Frame's "key: value; key: value" attribute parser never splits it.
+  FX.stringifyStack = function (list) {
+    return JSON.stringify(FX.normalizeStack(list)).replace(/;/g, "\\u003b");
+  };
+  FX.escapeAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // The current stack of a scene (component data, or the raw attribute before the component exists).
+  FX.readStack = function (sceneEl) {
+    const comp = sceneEl && sceneEl.components && sceneEl.components["post-processing"];
+    if (comp && comp.getList) return comp.getList();
+    const raw = sceneEl && sceneEl.getAttribute && sceneEl.getAttribute("post-processing");
+    if (!raw) return [];
+    const data = typeof raw === "string" ? AFRAME.utils.styleParser.parse(raw) : raw;
+    return listFromData(data);
+  };
+  // Value for post-processing="..." in an exported page ("" when there are no effects). HTML-escaped.
+  FX.exportAttribute = function (sceneEl) {
+    const list = FX.readStack(sceneEl);
+    if (!list.length) return "";
+    return FX.escapeAttr("stack: " + FX.stringifyStack(list));
+  };
+
+  /* ---------- Legacy "effect: X" support ---------- */
+  FX.LEGACY = {
+    "sketchy-pencil": "classic_sketchy_pencil", halftone: "classic_halftone", "old-film": "classic_old_film",
+    pixel: "classic_pixel", glitch: "classic_glitch", sobel: "classic_sobel", bloom: "classic_bloom",
+    "dot-screen": "classic_dot_screen", "volumetric-light": "classic_volumetric_light", afterimage: "classic_afterimage",
+    "bad-tv": "classic_bad_tv", "custom-outline": "classic_custom_outline", moebius: "classic_moebius",
+  };
+  const LEGACY_PARAMS = {
+    "sketchy-pencil": "sketchyPencilParams", halftone: "halftoneParams", "old-film": "oldFilmParams", pixel: "pixelParams",
+    glitch: "glitchParams", sobel: "sobelParams", bloom: "bloomParams", "dot-screen": "dotScreenParams",
+    "volumetric-light": "volumetricLightParams", afterimage: "afterimageParams", "bad-tv": "badTVParams",
+    "custom-outline": "customOutlineParams", moebius: "moebiusParams",
+  };
+  // Tiny arithmetic evaluator for the old "key: expr" strings (numbers, Math.PI, + - * / and parentheses).
+  // Replaces the old eval().
+  function evalNumber(src) {
+    const s = String(src).replace(/Math\.PI/g, String(Math.PI)).replace(/\s+/g, "");
+    if (!/^[0-9.eE+\-*/()]+$/.test(s)) return NaN;
+    let i = 0;
+    const num = () => { const m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
+    const atom = () => {
+      if (s[i] === "(") { i++; const v = expr(); if (s[i] !== ")") throw 0; i++; return v; }
+      if (s[i] === "-") { i++; return -atom(); }
+      if (s[i] === "+") { i++; return atom(); }
+      return num();
+    };
+    const term = () => { let v = atom(); while (s[i] === "*" || s[i] === "/") { const op = s[i++]; const r = atom(); v = op === "*" ? v * r : v / r; } return v; };
+    const expr = () => { let v = term(); while (s[i] === "+" || s[i] === "-") { const op = s[i++]; const r = term(); v = op === "+" ? v + r : v - r; } return v; };
+    try { const v = expr(); return i === s.length ? v : NaN; } catch (e) { return NaN; }
+  }
+  FX.parseLegacyParams = function (str) {
+    const out = {};
+    if (typeof str !== "string" || str.trim() === "none") return out;
+    for (const part of str.split(",")) {
+      const k = part.indexOf(":");
+      if (k < 0) continue;
+      const key = part.slice(0, k).trim(), val = part.slice(k + 1).trim();
+      if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(key)) continue;
+      if (val === "true" || val === "false") out[key] = val === "true";
+      else if (/^0x[0-9a-f]+$/i.test(val)) out[key] = parseInt(val, 16);
+      else { const n = evalNumber(val); if (Number.isFinite(n)) out[key] = n; }
+    }
+    return out;
+  };
+  function legacyEntry(effect, data) {
+    const type = FX.LEGACY[effect];
+    if (!type) return null;
+    const raw = FX.parseLegacyParams(data && data[LEGACY_PARAMS[effect]]);
+    if (effect === "halftone" && typeof raw.shape === "number") raw.shape = ["dot", "ellipse", "line", "square"][Math.round(raw.shape) - 1] || "dot";
+    const on = !(raw.enabled === false || raw.show === false);
+    return { type, on, params: raw };
+  }
+  function listFromData(data) {
+    if (!data) return [];
+    if (typeof data.stack === "string" && data.stack.trim()) return FX.parseStack(data.stack);
+    if (data.effect && data.effect !== "none") {
+      const e = legacyEntry(data.effect, data);
+      return e ? FX.normalizeStack([e]) : [];
+    }
+    return [];
+  }
+  FX.listFromData = listFromData;
+
+  /* ---------- Mix wrapper passes (blend an effect's output with its input) ---------- */
+  const MIX_VS = "varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
+  class IASMixSavePass extends Pass {
+    constructor(stack) {
+      super();
+      this.stack = stack; this.needsSwap = false; this.enabled = false;
+      this.material = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: null } }, vertexShader: MIX_VS,
+        fragmentShader: "uniform sampler2D tDiffuse;\nvarying vec2 vUv;\nvoid main() { gl_FragColor = texture2D(tDiffuse, vUv); }", precision: "highp" });
+      this.fsQuad = new FullScreenQuad(this.material);
+    }
+    render(r, w, readBuffer) {
+      this.material.uniforms.tDiffuse.value = readBuffer.texture;
+      r.setRenderTarget(this.stack.mixTarget());
+      this.fsQuad.render(r);
+    }
+    dispose() { this.material.dispose(); }
+  }
+  class IASMixBlendPass extends Pass {
+    constructor(stack) {
+      super();
+      this.stack = stack; this.enabled = false;
+      this.uniforms = { tDiffuse: { value: null }, tOrig: { value: null }, mixAmount: { value: 1 } };
+      this.material = new THREE.ShaderMaterial({ uniforms: this.uniforms, vertexShader: MIX_VS,
+        fragmentShader: "uniform sampler2D tDiffuse, tOrig;\nuniform float mixAmount;\nvarying vec2 vUv;\nvoid main() { vec4 a = texture2D(tOrig, vUv), b = texture2D(tDiffuse, vUv); gl_FragColor = mix(a, b, mixAmount); }", precision: "highp" });
+      this.fsQuad = new FullScreenQuad(this.material);
+    }
+    render(r, writeBuffer, readBuffer) {
+      this.uniforms.tDiffuse.value = readBuffer.texture;
+      this.uniforms.tOrig.value = this.stack.mixTarget().texture;
+      r.setRenderTarget(this.renderToScreen ? null : writeBuffer);
+      this.fsQuad.render(r);
+    }
+    dispose() { this.material.dispose(); }
+  }
+
+  /* ---------- The stack ---------- */
+  const tmpV = new THREE.Vector2();
+  // gbuffer effects that never read the normal buffer (see postfx-kernel.js)
+  const DEPTH_ONLY_FX = new Set(["depth_fog", "height_fog", "bokeh_dof", "god_rays", "thermal", "scan_pulse"]);
+  const mixOf = (e) => (Number.isFinite(Number(e.mix)) ? clamp(Number(e.mix), 0, 1) : 1);
+  class Stack {
+    constructor(renderer, scene) {
+      this.renderer = renderer; this.scene = scene; this.camera = null;
+      this.composer = null; this.output = null; this.key = ""; this.slots = [];
+      this.gb = null; this.gbMats = null; this.mixRT = null;
+      this.size = new THREE.Vector2(); this.pr = 0; this.ctx = null; this.needGb = false;
+    }
+    // ias-perf: on "low" / "medium" computers, stacks whose gbuffer effects only
+    // read depth take the depth from the beauty pass (IASDepthRenderPass)
+    // instead of drawing the whole scene a second time. "high" keeps the
+    // separate normal/depth pass (output unchanged).
+    static depthOnly(used) {
+      const P = window.IAS_PERF;
+      if (!P || P.tier === "high" || window.__IAS_FULL_GBUFFER) return false;
+      const E = FX.EFFECTS;
+      if (used.some((e) => E[e.type].stage === "render")) return false;
+      let gb = false;
+      for (const e of used) {
+        if (!E[e.type].gbuffer) continue;
+        if (!DEPTH_ONLY_FX.has(e.type)) return false;
+        gb = true;
+      }
+      return gb;
+    }
+    // Enabled entries in order: solo wins, only the first "render" stage effect replaces the base render.
+    static used(list) {
+      const E = FX.EFFECTS;
+      let on = (list || []).filter((e) => e && e.on !== false && E[e.type]);
+      if (on.some((e) => e.solo)) on = on.filter((e) => e.solo);
+      const first = on.find((e) => E[e.type].stage === "render");
+      return on.filter((e) => E[e.type].stage !== "render" || e === first);
+    }
+    outputSettings(used) {
+      for (const e of used) {
+        const def = FX.EFFECTS[e.type];
+        if (def.output) return def.output(FX.readParams(def, e.params));
+      }
+      return { toneMapping: this.renderer.toneMapping, exposure: this.renderer.toneMappingExposure };
+    }
+    set(list, camera) {
+      this.camera = camera || this.camera;
+      const used = Stack.used(list);
+      if (!used.length || !this.camera) { this.disposeComposer(); this.key = ""; return; }
+      const out = this.outputSettings(used);
+      const key = used.map((e) => e.type).join(",") + "|" + this.camera.uuid + "|" + out.toneMapping + "|" + (Stack.depthOnly(used) ? "d" : "g");
+      if (key !== this.key || !this.composer) {
+        this.key = key;
+        try { this.rebuild(used, out); }
+        catch (err) { console.error("[post-processing] could not build the effect stack", err); this.disposeComposer(); return; }
+      }
+      used.forEach((e, i) => {
+        const s = this.slots[i];
+        if (!s) return;
+        s.params = FX.readParams(s.def, e.params);
+        if (s.def.set && s.passes.length) s.def.set(s.pass, s.params, this.ctx);
+        if (s.mixSave) {
+          const m = mixOf(e);
+          s.mixSave.enabled = s.mixBlend.enabled = m < 0.999;
+          s.mixBlend.uniforms.mixAmount.value = m;
+        }
+      });
+      if (this.output) this.output.toneMappingExposure = out.exposure;
+    }
+    rebuild(used, out) {
+      this.disposeComposer();
+      const r = this.renderer, scene = this.scene, camera = this.camera;
+      const c = (this.composer = new EffectComposer(r));
+      r.getSize(this.size); this.pr = r.getPixelRatio();
+      const db = r.getDrawingBufferSize(new THREE.Vector2());
+      const ctx = (this.ctx = { renderer: r, scene, camera, w: db.x, h: db.y, stack: this, time: 0, delta: 0, gb: null });
+      this.slots = used.map((e) => {
+        const def = FX.EFFECTS[e.type], params = FX.readParams(def, e.params);
+        let pass = null;
+        try { pass = def.create(ctx, params); }
+        catch (err) { console.warn("[post-processing] effect " + e.type + " failed to start", err); }
+        const passes = pass ? [].concat(pass) : [];
+        return { type: e.type, def, pass, passes, params, mixSave: null, mixBlend: null };
+      });
+      const base = this.slots.find((s) => s.def.stage === "render" && s.passes.length);
+      if (base) base.passes.forEach((p) => c.addPass(p));
+      else if (Stack.depthOnly(used)) c.addPass((this.depthPass = new IASDepthRenderPass(scene, camera)));
+      else c.addPass(new RenderPass(scene, camera));
+      const add = (s) => {
+        if (!s.passes.length) return;
+        s.mixSave = new IASMixSavePass(this); s.mixBlend = new IASMixBlendPass(this);
+        c.addPass(s.mixSave); s.passes.forEach((p) => c.addPass(p)); c.addPass(s.mixBlend);
+      };
+      this.slots.filter((s) => s.def.stage === "hdr").forEach(add);
+      this.output = new OutputPass(out.toneMapping, out.exposure);
+      // no effect sets its own output: tone map exactly like the renderer (toneMapping + live exposure)
+      this.output.followRenderer = !used.some((e) => FX.EFFECTS[e.type].output);
+      c.addPass(this.output);
+      this.slots.filter((s) => s.def.stage === "ldr").forEach(add);
+      this.needGb = this.slots.some((s) => s.def.gbuffer && s.passes.length);
+      this.resize();
+    }
+    mixTarget() {
+      if (!this.mixRT) {
+        const db = this.renderer.getDrawingBufferSize(tmpV);
+        this.mixRT = new THREE.WebGLRenderTarget(db.x, db.y, { type: THREE.HalfFloatType, depthBuffer: false });
+      }
+      return this.mixRT;
+    }
+    resize() {
+      const db = this.renderer.getDrawingBufferSize(new THREE.Vector2());
+      if (this.ctx) { this.ctx.w = db.x; this.ctx.h = db.y; }
+      for (const s of this.slots) if (s.def.resize && s.passes.length) s.def.resize(s.pass, db.x, db.y, this.ctx);
+      if (this.gb && (this.gb.width !== db.x || this.gb.height !== db.y)) this.gb.setSize(db.x, db.y);
+      if (this.mixRT) this.mixRT.setSize(db.x, db.y);
+    }
+    // Normals (view space, 0..1) and depth of the scene for the gbuffer effects.
+    renderGbuffer() {
+      const r = this.renderer, db = r.getDrawingBufferSize(tmpV);
+      if (!this.gb) {
+        this.gb = new THREE.WebGLRenderTarget(db.x, db.y, { type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(db.x, db.y) });
+        this.gbMats = [THREE.FrontSide, THREE.BackSide, THREE.DoubleSide].map((side) => new THREE.MeshNormalMaterial({ side }));
+      } else if (this.gb.width !== db.x || this.gb.height !== db.y) this.gb.setSize(db.x, db.y);
+      const scene = this.scene, hidden = [], swaps = [];
+      scene.traverse((o) => {
+        if (!o.visible || o === scene) return;
+        // Editor transform gizmo: hide it and never swap its materials. Its
+        // updateMatrixWorld() runs during render and reads material.color,
+        // which MeshNormalMaterial lacks -> TypeError and the whole effect
+        // stack fell back to "rendering without effects".
+        if (window.iasIsEditorHelper && window.iasIsEditorHelper(o)) { if (o.isMesh) { hidden.push(o); o.visible = false; } return; }
+        if (o.isPoints || o.isLine || o.isSprite) { hidden.push(o); o.visible = false; return; }
+        if (!o.isMesh) return;
+        const el = o.el || (o.parent && o.parent.el);
+        if (iasHasShaderMaterial(o.material) || iasIsSky(o) || (el && el.tagName === "A-GRID")) { hidden.push(o); o.visible = false; return; }
+        const m = Array.isArray(o.material) ? o.material[0] : o.material;
+        swaps.push([o, o.material]);
+        iasSwapMaterial(o, this.gbMats[(m && m.side) || 0] || this.gbMats[0]);
+      });
+      const bg = scene.background, om = scene.overrideMaterial;
+      const oc = r.getClearColor(new THREE.Color()), oa = r.getClearAlpha(), prev = r.getRenderTarget();
+      scene.background = null; scene.overrideMaterial = null;
+      try {
+        r.setRenderTarget(this.gb); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, this.camera);
+      } finally {
+        r.setRenderTarget(prev); r.setClearColor(oc, oa);
+        scene.background = bg; scene.overrideMaterial = om;
+        for (const [o, m] of swaps) o.material = m;
+        for (const o of hidden) o.visible = true;
+      }
+    }
+    render(time, delta) {
+      if (!this.composer) return false;
+      const r = this.renderer, s = r.getSize(tmpV), pr = r.getPixelRatio();
+      if (s.x !== this.size.x || s.y !== this.size.y || pr !== this.pr) {
+        this.size.copy(s); this.pr = pr;
+        this.composer.setPixelRatio(pr); this.composer.setSize(s.x, s.y);
+        this.resize();
+      }
+      const ctx = this.ctx;
+      ctx.time = time; ctx.delta = delta;
+      this.camera.updateMatrixWorld();
+      if (this.needGb && this.depthPass) ctx.gb = this.depthPass.gb; // depth from the beauty pass (Stack.depthOnly)
+      else if (this.needGb) { this.renderGbuffer(); ctx.gb = this.gb; }
+      for (const sl of this.slots) if (sl.def.frame && sl.passes.length) sl.def.frame(sl.pass, ctx, sl.params);
+      const restores = [];
+      try {
+        for (const sl of this.slots) if (sl.def.materialSwap && sl.passes.length) restores.push(sl.def.materialSwap(ctx, sl.params));
+        this.composer.render(delta);
+      } finally {
+        for (let i = restores.length - 1; i >= 0; i--) if (typeof restores[i] === "function") restores[i]();
+      }
+      return true;
+    }
+    disposeComposer() {
+      if (!this.composer) return;
+      for (const p of this.composer.passes) { try { if (p.dispose) p.dispose(); } catch (e) { /* ignore */ } }
+      for (const s of this.slots) if (s.def.disposeExtra) { try { s.def.disposeExtra(s.pass); } catch (e) { /* ignore */ } }
+      this.composer.dispose();
+      this.composer = null; this.output = null; this.slots = []; this.needGb = false; this.depthPass = null;
+    }
+    dispose() {
+      this.disposeComposer(); this.key = "";
+      if (this.gb) { this.gb.depthTexture.dispose(); this.gb.dispose(); this.gbMats.forEach((m) => m.dispose()); this.gb = null; }
+      if (this.mixRT) { this.mixRT.dispose(); this.mixRT = null; }
+    }
+  }
+  FX.Stack = Stack;
+
+  // Rough GPU cost of a stack: low / medium / high.
+  FX.estimateCost = function (list) {
+    const used = Stack.used(list);
+    let score = 0, gb = false;
+    for (const e of used) {
+      const def = FX.EFFECTS[e.type];
+      score += def.cost || 1;
+      if (def.gbuffer) gb = true;
+      if (Number.isFinite(Number(e.mix)) && Number(e.mix) < 1) score += 0.5;
+    }
+    if (gb) score += 3;
+    return { score, level: !used.length ? "none" : score <= 4 ? "low" : score <= 10 ? "medium" : "high" };
+  };
+
+  /* ---------- Classic effects (the old dropdown), stack-compatible ---------- */
+  const setRes = (pass, w, h) => { if (pass.uniforms && pass.uniforms.resolution) pass.uniforms.resolution.value.set(w, h); };
+  const shaderPass = (shader) => { const p = new ShaderPass(shader); p.material.precision = "highp"; return p; };
+  const reg = (def) => FX.register(Object.assign({ cat: "Classic", legacy: true }, def));
+  reg({ id: "classic_sketchy_pencil", label: "Sketchy pencil", stage: "ldr", cost: 3, desc: "Hand-drawn pencil lines on white paper (classic).",
+    create: (c) => new PencilLinesPass({ width: c.w, height: c.h, scene: c.scene, camera: c.camera }) });
+  reg({ id: "classic_halftone", label: "Halftone (classic)", stage: "ldr", desc: "Printed CMY halftone dots (classic).",
+    params: [S("shape", "Shape", ["dot", "ellipse", "line", "square"], "dot"), N("radius", "Dot size", 1, 25, 6, 0.5), N("scatter", "Scatter", 0, 1, 1), N("blending", "Mix with image", 0, 1, 1), B("greyscale", "Black and white", false)],
+    create: (c) => new HalftonePass(c.w, c.h, { rotateR: Math.PI / 12, rotateB: (Math.PI / 12) * 2, rotateG: (Math.PI / 12) * 3, blendingMode: 1 }),
+    set: (x, p) => { const u = x.uniforms; u.shape.value = ["dot", "ellipse", "line", "square"].indexOf(p.shape) + 1; u.radius.value = p.radius; u.scatter.value = p.scatter; u.blending.value = p.blending; u.greyscale.value = p.greyscale; } });
+  reg({ id: "classic_old_film", label: "Old film", stage: "ldr", desc: "Film noise, scanlines and a dark vignette (classic).",
+    params: [B("grayscale", "Black and white", true), N("nIntensity", "Noise", 0, 1, 0.3), N("sIntensity", "Scanlines", 0, 1, 0.3), N("sCount", "Scanline count", 0, 4096, 256, 1)],
+    create: () => { const v = shaderPass(VignetteShader); v.uniforms.offset.value = 1.5; v.uniforms.darkness.value = 0.9; return [new FilmPass(), v]; },
+    set: (x, p) => { const u = x[0].uniforms; u.grayscale.value = p.grayscale; u.nIntensity.value = p.nIntensity; u.sIntensity.value = p.sIntensity; u.sCount.value = p.sCount; } });
+  reg({ id: "classic_pixel", label: "Pixel (classic)", stage: "render", cost: 3, desc: "Renders the scene in big pixels with edge highlights (classic).",
+    params: [N("pixelSize", "Pixel size", 1, 32, 12, 1), N("normalEdgeStrength", "Normal edges", 0, 2, 0.35), N("depthEdgeStrength", "Depth edges", 0, 2, 0.4)],
+    create: (c, p) => new RenderPixelatedPass(Math.round(p.pixelSize), c.scene, c.camera, p),
+    set: (x, p) => { if (x.pixelSize !== Math.round(p.pixelSize)) x.setPixelSize(Math.round(p.pixelSize)); x.normalEdgeStrength = p.normalEdgeStrength; x.depthEdgeStrength = p.depthEdgeStrength; } });
+  reg({ id: "classic_glitch", label: "Glitch (classic)", stage: "hdr", desc: "Random digital glitch bursts (classic).",
+    params: [B("goWild", "Go wild", false)], create: () => new GlitchPass(), set: (x, p) => { x.goWild = p.goWild; } });
+  reg({ id: "classic_sobel", label: "Sobel", stage: "ldr", desc: "Sobel edge image (classic).",
+    create: () => shaderPass(SobelOperatorShader), resize: setRes });
+  reg({ id: "classic_bloom", label: "Bloom (classic)", stage: "hdr", cost: 2, desc: "Unreal bloom with Reinhard tone mapping and exposure (classic).",
+    params: [N("threshold", "Threshold", 0, 1, 0.1), N("strength", "Strength", 0, 3, 0.4), N("radius", "Radius", 0, 1, 0.1), N("exposure", "Exposure", 0, 3, 1)],
+    create: (c, p) => new UnrealBloomPass(new THREE.Vector2(c.w, c.h), p.strength, p.radius, p.threshold),
+    set: (x, p) => { x.threshold = p.threshold; x.strength = p.strength; x.radius = p.radius; },
+    output: (p) => ({ toneMapping: THREE.ReinhardToneMapping, exposure: p.exposure }) });
+  reg({ id: "classic_dot_screen", label: "Dot screen (classic)", stage: "hdr", desc: "Black-and-white dot screen with a slight RGB shift (classic).",
+    params: [N("scale", "Scale", 0.1, 10, 4, 0.1), N("angle", "Angle", 0, 180, 90, 0.1)],
+    create: () => { const rgb = shaderPass(RGBShiftShader); rgb.uniforms.amount.value = 0.0015; return [shaderPass(DotScreenShader), rgb]; },
+    set: (x, p) => { x[0].uniforms.scale.value = p.scale; x[0].uniforms.angle.value = p.angle; } });
+  reg({ id: "classic_volumetric_light", label: "Volumetric light", stage: "ldr", cost: 2, desc: "Radial light-shaft blur from the screen center (classic).",
+    params: [N("decay", "Decay", 0.8, 1, 0.95, 0.005), N("density", "Density", 0, 1, 0.5), N("exposure", "Exposure", 0, 1, 0.2), N("samples", "Samples", 1, 100, 50, 1)],
+    create: () => shaderPass(VolumetericLightShader),
+    set: (x, p) => { const u = x.uniforms; u.decay.value = p.decay; u.density.value = p.density; u.exposure.value = p.exposure; u.samples.value = Math.round(p.samples); } });
+  reg({ id: "classic_afterimage", label: "Afterimage (classic)", stage: "hdr", desc: "Fading motion trails (classic).",
+    params: [N("damp", "Trail length", 0, 0.99, 0.8)], create: (c, p) => new AfterimagePass(p.damp), set: (x, p) => { x.uniforms.damp.value = p.damp; } });
+  reg({ id: "classic_bad_tv", label: "Bad TV", stage: "ldr", cost: 2, desc: "Rolling, warping analog TV with static (classic).",
+    params: [N("distortion", "Distortion", 0, 10, 1, 0.1), N("distortion2", "Fine distortion", 0, 10, 1, 0.1), N("speed", "Speed", 0, 1, 0.2), N("rollSpeed", "Roll speed", 0, 1, 0)],
+    create: () => {
+      const tv = shaderPass(BadTVShader), rgb = shaderPass(RGBShiftShader), film = shaderPass(FilmShader), st = shaderPass(StaticShader);
+      rgb.uniforms.amount.value = 0.005; rgb.uniforms.angle.value = 0;
+      film.uniforms.grayscale.value = 0; film.uniforms.sCount.value = 800; film.uniforms.sIntensity.value = 0.9; film.uniforms.nIntensity.value = 0.4;
+      st.uniforms.amount.value = 0.5; st.uniforms.size.value = 4;
+      return [tv, rgb, film, st];
+    },
+    set: (x, p) => { const u = x[0].uniforms; u.distortion.value = p.distortion; u.distortion2.value = p.distortion2; u.speed.value = p.speed; u.rollSpeed.value = p.rollSpeed; },
+    // Driven by the frame clock (the old version started a new requestAnimationFrame loop per setup).
+    frame: (x, c) => { const t = c.time * 6; x[0].uniforms.time.value = t; x[2].uniforms.time.value = t; x[3].uniforms.time.value = t; } });
+  reg({ id: "classic_custom_outline", label: "Custom outline", stage: "ldr", cost: 3, desc: "Outlines from normal and depth edges, with FXAA (classic).",
+    params: [C("outlineColor", "Outline color", "#ffffff"), N("depthBias", "Depth bias", 0, 50, 16, 0.5), N("depthMult", "Depth multiplier", 0, 200, 83, 1), N("normalBias", "Normal bias", 0, 20, 5, 0.1), N("normalMult", "Normal multiplier", 0, 5, 1)],
+    create: (c) => [new CustomOutlinePass(new THREE.Vector2(c.w, c.h), c.scene, c.camera), shaderPass(FXAAShader)],
+    set: (x, p) => { const u = x[0].fsQuad.material.uniforms; u.multiplierParameters.value.set(p.depthBias, p.depthMult, p.normalBias, p.normalMult); u.outlineColor.value.set(p.outlineColor); },
+    resize: (x, w, h) => { x[1].uniforms.resolution.value.set(1 / w, 1 / h); },
+    frame: (x, c) => { const u = x[0].fsQuad.material.uniforms; u.cameraNear.value = c.camera.near; u.cameraFar.value = c.camera.far; } });
+  reg({ id: "classic_moebius", label: "Moebius", stage: "ldr", cost: 3, desc: "Moebius-style comic lines and shading (classic).",
+    create: (c) => new PencilLinesPass2(c.w, c.h, c.scene, c.camera) });
+})();
+
+/* ============================================================
+   A-FRAME COMPONENT: post-processing
+   post-processing="stack: [JSON]"   the effect stack (see IAS_FX above)
+   post-processing="effect: bloom"   legacy single effect, still supported
+   This component is the only owner of renderer.render.
+   ============================================================ */
 AFRAME.registerComponent("post-processing", {
   schema: {
     effect: { type: "string", default: "none" },
+    stack: { type: "string", default: "" },
+    // Legacy per-effect parameter strings (read once when an old "effect: X" is converted).
     sketchyPencilParams: { type: "string", default: "none" },
-    halftoneParams: {
-      type: "string",
-      default:
-        "shape: 1, radius: 6, rotateR: Math.PI / 12, rotateB: (Math.PI / 12) * 2, rotateG: (Math.PI / 12) * 3, scatter: 1, blending: 1, blendingMode: 1, greyscale: false, disable: false",
-    },
-    oldFilmParams: {
-      type: "string",
-      default: "grayscale: true, nIntensity: 0.3, sIntensity: 0.3, sCount: 256",
-    },
-    pixelParams: {
-      type: "string",
-      default:
-        "pixelSize: 12, normalEdgeStrength: 0.35, depthEdgeStrength: 0.4",
-    },
+    halftoneParams: { type: "string", default: "shape: 1, radius: 6, scatter: 1, blending: 1, greyscale: false" },
+    oldFilmParams: { type: "string", default: "grayscale: true, nIntensity: 0.3, sIntensity: 0.3, sCount: 256" },
+    pixelParams: { type: "string", default: "pixelSize: 12, normalEdgeStrength: 0.35, depthEdgeStrength: 0.4" },
     glitchParams: { type: "string", default: "goWild: false, enabled: true" },
     sobelParams: { type: "string", default: "enabled: true" },
-    bloomParams: {
-      type: "string",
-      default: "threshold: 0.1, strength: 0.4, radius: 0.1, exposure: 1",
-    },
+    bloomParams: { type: "string", default: "threshold: 0.1, strength: 0.4, radius: 0.1, exposure: 1" },
     dotScreenParams: { type: "string", default: "scale: 4, angle: 90" },
-    volumetricLightParams: {
-      type: "string",
-      default: "decay: 0.95, density: 0.5, exposure: 0.2, samples: 50",
-    },
+    volumetricLightParams: { type: "string", default: "decay: 0.95, density: 0.5, exposure: 0.2, samples: 50" },
     afterimageParams: { type: "string", default: "damp: 0.8" },
-    badTVParams: {
-      type: "string",
-      default:
-        "mute: true, show: true, distortion: 1.0, distortion2: 1.0, speed: 0.2, rollSpeed: 0",
-    },
-    customOutlineParams: {
-      type: "string",
-      default:
-        "outlineColor: 0xffffff, depthBias: 16, depthMult: 83, normalBias: 5, normalMult: 1.0",
-    },
-    moebiusParams: {
-      type: "string",
-      default: "none",
-    },
+    badTVParams: { type: "string", default: "distortion: 1.0, distortion2: 1.0, speed: 0.2, rollSpeed: 0" },
+    customOutlineParams: { type: "string", default: "outlineColor: 0xffffff, depthBias: 16, depthMult: 83, normalBias: 5, normalMult: 1.0" },
+    moebiusParams: { type: "string", default: "none" },
   },
 
   init: function () {
-    this.renderer = this.el.sceneEl.renderer;
-    this.camera = this.el.camera;
-    this.scene = this.el.object3D;
-
-    if (!this.renderer) {
-      console.error(
-        "Renderer is not available. Ensure the scene is properly initialized."
-      );
-      return;
-    }
-
-    this.originalRender = this.renderer.render;
-    this.setupEffect();
-
-    // Listen for changes in the effect select dropdown
-    const effectSelect = document.getElementById("effect-select");
-    effectSelect.addEventListener("change", (event) => {
-      this.el.setAttribute("post-processing", "effect", event.target.value);
-      this.updateEffectParamsUI(event.target.value);
-    });
+    this.time = 0;
+    this.delta = 1 / 60;
+    this.rendering = false;
+    this.list = [];
+    this.pathFocus = null;
+    this.fx = null;
+    this.renderer = null;
+    const sceneEl = this.el.sceneEl || this.el;
+    const setup = () => {
+      if (this.renderer) return;
+      this.renderer = sceneEl.renderer;
+      if (!this.renderer) { console.error("post-processing: renderer is not available."); return; }
+      this.fx = new IAS_FX.Stack(this.renderer, this.el.object3D);
+      this.install();
+      this.apply();
+    };
+    if (sceneEl.renderer) setup();
+    else sceneEl.addEventListener("renderstart", setup, { once: true });
+    this.onCamera = () => this.apply();
+    sceneEl.addEventListener("camera-set-active", this.onCamera);
   },
 
   update: function () {
-    this.setupEffect();
+    this.list = IAS_FX.listFromData(this.data);
+    // ias-perf.js: exported pages on a low-tier computer skip the heaviest
+    // effects. Returns the list unchanged in the editor and on other tiers.
+    if (window.IAS_PERF && IAS_PERF.filterStack) this.list = IAS_PERF.filterStack(this.list);
+    this.apply();
+    this.el.emit("postfx-stack-changed", { list: this.getList() }, false);
   },
 
-  updateEffectParamsUI: function (effect) {
-    const paramsContainer = document.getElementById("effect-params");
-    paramsContainer.innerHTML = ""; // Clear previous parameters
-
-    if (effect === "none") return;
-
-    const params = this.getEffectParams(effect);
-    if (Object.keys(params).length === 0) {
-      paramsContainer.innerHTML =
-        "<p>No parameters available for this effect.</p>";
-      return;
-    }
-
-    for (const [key, value] of Object.entries(params)) {
-      // Create a container for each parameter
-      const paramContainer = document.createElement("div");
-      paramContainer.style.marginBottom = "10px";
-
-      // Create a label for the parameter
-      const label = document.createElement("label");
-      label.htmlFor = `param-${key}`;
-      label.textContent = key;
-      paramContainer.appendChild(label);
-
-      // Handle color picker for outlineColor
-      if (key === "outlineColor" && effect === "custom-outline") {
-        const colorInput = document.createElement("input");
-        colorInput.type = "color";
-        colorInput.id = `param-${key}`;
-        colorInput.value = `#${value.toString(16).padStart(6, "0")}`; // Convert color to hex format
-        paramContainer.appendChild(colorInput);
-
-        // Update the value display and effect parameter when the color changes
-        colorInput.addEventListener("input", (event) => {
-          const newValue = parseInt(event.target.value.replace("#", ""), 16); // Convert hex to number
-          this.updateEffectParam(effect, key, newValue);
-        });
-      } else {
-        // Create a range input for other parameters
-        const input = document.createElement("input");
-        input.type = "range";
-        input.id = `param-${key}`;
-
-        // Determine if the parameter is a whole number or a float
-        const isWholeNumber = Number.isInteger(value);
-
-        // Set min, max, and step based on the parameter type
-        if (isWholeNumber) {
-          input.min = 0; // Minimum value for whole numbers
-          input.max = value * 5; // Set max to double the default value (or any other reasonable limit)
-          input.step = 1; // Step size for whole numbers
-        } else {
-          input.min = 0; // Minimum value for floats
-          input.max = 1; // Maximum value for floats (adjust as needed)
-          input.step = 0.01; // Step size for fine-tuning floats
-        }
-
-        input.value = value;
-
-        // Create a span to display the current value
-        const valueDisplay = document.createElement("span");
-        valueDisplay.textContent = `: ${value}`;
-        paramContainer.appendChild(valueDisplay);
-
-        // Update the value display and effect parameter when the slider changes
-        input.addEventListener("input", (event) => {
-          const newValue = parseFloat(event.target.value);
-          valueDisplay.textContent = `: ${
-            isWholeNumber ? newValue : newValue.toFixed(2)
-          }`; // Display value with 2 decimal places for floats
-          this.updateEffectParam(effect, key, newValue);
-        });
-
-        paramContainer.appendChild(input);
-      }
-
-      paramsContainer.appendChild(paramContainer);
-    }
+  apply: function () {
+    if (!this.fx) return;
+    const cam = (this.el.sceneEl || this.el).camera || this.fx.camera;
+    this.fx.set(this.effectiveList(), cam);
   },
 
-  getEffectParams: function (effect) {
-    const effectToSchemaMap = {
-      "sketchy-pencil": "sketchyPencilParams", // Ensure this mapping is correct
-      halftone: "halftoneParams",
-      "old-film": "oldFilmParams",
-      pixel: "pixelParams",
-      glitch: "glitchParams",
-      sobel: "sobelParams",
-      bloom: "bloomParams",
-      "dot-screen": "dotScreenParams",
-      "volumetric-light": "volumetricLightParams",
-      afterimage: "afterimageParams",
-      "bad-tv": "badTVParams",
-      "custom-outline": "customOutlineParams",
-      moebius: "moebiusParams",
-    };
-
-    const schemaProperty = effectToSchemaMap[effect];
-    if (!schemaProperty) {
-      console.error(`No parameters found for effect: ${effect}`);
-      return {};
-    }
-
-    const paramsString = this.data[schemaProperty];
-    if (!paramsString) {
-      console.error(`Parameters string is undefined for effect: ${effect}`);
-      return {};
-    }
-
-    return this.parseParams(paramsString);
+  // Path-driven depth of field (rack-focus shots, ias-cinema.js). The editor and
+  // the exported reader call this for every camera frame they place:
+  //   number -> bokeh_dof focus distance (metres) of this frame
+  //   false  -> this path has no focus track: bokeh_dof is off
+  //   null   -> no override, the stack as authored
+  // getList()/saving always return the authored stack.
+  setPathFocus: function (v) {
+    const cur = this.pathFocus == null ? null : this.pathFocus;
+    v = typeof v === "number" ? (Number.isFinite(v) ? v : null) : v === false ? false : null;
+    if (v === cur || (typeof v === "number" && typeof cur === "number" && Math.abs(v - cur) < 1e-4)) return;
+    this.pathFocus = v;
+    this.apply();
   },
 
-  parseParams: function (paramsString) {
-    const params = {};
-    if (!paramsString || typeof paramsString !== "string") {
-      return params;
-    }
-
-    // Split the string by commas and trim whitespace
-    paramsString.split(",").forEach((param) => {
-      const [key, value] = param.split(":").map((s) => s.trim());
-      if (key && value && !isNaN(value)) {
-        params[key] = parseFloat(value);
-      }
+  effectiveList: function () {
+    const v = this.pathFocus;
+    if (v == null || !this.list.some((e) => e && e.type === "bokeh_dof")) return this.list;
+    return this.list.map((e) => {
+      if (!e || e.type !== "bokeh_dof") return e;
+      if (v === false) return Object.assign({}, e, { on: false });
+      return Object.assign({}, e, { params: Object.assign({}, e.params || {}, { focus: v }) });
     });
-
-    return params;
   },
 
-  updateEffectParam: function (effect, param, value) {
-    const effectToSchemaMap = {
-      "sketchy-pencil": "sketchyPencilParams",
-      halftone: "halftoneParams",
-      "old-film": "oldFilmParams",
-      pixel: "pixelParams",
-      glitch: "glitchParams",
-      sobel: "sobelParams",
-      bloom: "bloomParams",
-      "dot-screen": "dotScreenParams",
-      "volumetric-light": "volumetricLightParams",
-      afterimage: "afterimageParams",
-      "bad-tv": "badTVParams",
-      "custom-outline": "customOutlineParams",
-      moebius: "moebiusParams",
-    };
-
-    const schemaProperty = effectToSchemaMap[effect];
-    if (!schemaProperty) {
-      console.error(`No schema property found for effect: ${effect}`);
-      return;
-    }
-
-    // Get the current parameters for the effect
-    const params = this.getEffectParams(effect);
-    params[param] = value;
-
-    // Update the schema property with the new parameters
-    this.data[schemaProperty] = Object.entries(params)
-      .map(([key, val]) => `${key}: ${val}`)
-      .join(", ");
-
-    // Re-apply the effect with the updated parameters
-    this.setupEffect();
+  tick: function (time, delta) {
+    this.time = time / 1000;
+    this.delta = Math.min(Math.max((delta || 16) / 1000, 0), 0.1);
   },
 
-  setupEffect: function () {
-    // Clear existing composer if it exists
-    if (this.composer) {
-      this.composer.passes = [];
-      this.composer = null;
-    }
-
-    if (this.occlusionComposer) {
-      this.occlusionComposer.passes = [];
-      this.occlusionComposer = null;
-    }
-
-    // Restore the original render function if the effect is "none"
-    if (this.data.effect === "none") {
-      this.renderer.render = this.originalRender;
-      return;
-    }
-
-    // Initialize EffectComposer with the renderer
-    this.composer = new EffectComposer(this.renderer);
-
-    // Add a render pass for the scene and camera
-    const renderPass = new RenderPass(this.scene, this.camera);
-    this.composer.addPass(renderPass);
-
-    // Add the selected effect pass
-    if (this.data.effect === "sketchy-pencil") {
-      const pencilLinesPass = new PencilLinesPass({
-        width: this.renderer.domElement.clientWidth,
-        height: this.renderer.domElement.clientHeight,
-        scene: this.scene,
-        camera: this.camera,
-      });
-      pencilLinesPass.renderToScreen = false;
-      this.composer.addPass(pencilLinesPass);
-    } else if (this.data.effect === "halftone") {
-      const halftoneParams = getParams(this.data.halftoneParams);
-      const halftonePass = new HalftonePass(
-        window.innerWidth,
-        window.innerHeight,
-        halftoneParams
-      );
-      this.composer.addPass(halftonePass);
-    } else if (this.data.effect === "old-film") {
-      const oldFilmParams = getParams(this.data.oldFilmParams);
-      const filmPass = new FilmPass();
-      filmPass.material.uniforms.grayscale.value = oldFilmParams.grayscale;
-      filmPass.material.uniforms.nIntensity.value = oldFilmParams.nIntensity;
-      filmPass.material.uniforms.sIntensity.value = oldFilmParams.sIntensity;
-      filmPass.material.uniforms.sCount.value = oldFilmParams.sCount;
-      this.composer.addPass(filmPass);
-      const vignettePass = new ShaderPass(VignetteShader);
-      vignettePass.uniforms.offset.value = 1.5;
-      vignettePass.uniforms.darkness.value = 0.9;
-      vignettePass.renderToScreen = true;
-      this.composer.addPass(vignettePass);
-    } else if (this.data.effect === "pixel") {
-      const pixelParams = getParams(this.data.pixelParams);
-      const pixelPass = new RenderPixelatedPass(
-        pixelParams.pixelSize,
-        this.scene,
-        this.camera,
-        pixelParams
-      );
-      this.composer.addPass(pixelPass);
-      const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
-      this.composer.addPass(gammaCorrectionPass);
-    } else if (this.data.effect === "glitch") {
-      const glitchParams = getParams(this.data.glitchParams);
-      const glitchPass = new GlitchPass();
-      glitchPass.goWild = glitchParams.goWild;
-      glitchPass.enabled = glitchParams.enabled;
-      this.composer.addPass(glitchPass);
-      const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
-      this.composer.addPass(gammaCorrectionPass);
-    } else if (this.data.effect === "sobel") {
-      const sobelParams = getParams(this.data.sobelParams);
-      const sobelPass = new ShaderPass(SobelOperatorShader);
-      sobelPass.enabled = sobelParams.enabled;
-      sobelPass.uniforms.resolution.value.x =
-        window.innerWidth * window.devicePixelRatio;
-      sobelPass.uniforms.resolution.value.y =
-        window.innerHeight * window.devicePixelRatio;
-      this.composer.addPass(sobelPass);
-    } else if (this.data.effect === "bloom") {
-      const bloomParams = getParams(this.data.bloomParams);
-      const bloomPass = new UnrealBloomPass(
-        new THREE.Vector2(
-          this.renderer.domElement.clientWidth,
-          this.renderer.domElement.clientHeight
-        ),
-        1.5,
-        0.4,
-        0.85
-      );
-      bloomPass.threshold = bloomParams.threshold;
-      bloomPass.strength = bloomParams.strength;
-      bloomPass.radius = bloomParams.radius;
-      this.composer.addPass(bloomPass);
-      const outputPass = new OutputPass(THREE.ReinhardToneMapping);
-      outputPass.toneMappingExposure = bloomParams.exposure;
-      this.composer.addPass(outputPass);
-    } else if (this.data.effect === "dot-screen") {
-      const dotScreenParams = getParams(this.data.dotScreenParams);
-      const dotScreenPass = new ShaderPass(DotScreenShader);
-      dotScreenPass.uniforms.scale.value = dotScreenParams.scale;
-      dotScreenPass.uniforms.angle.value = dotScreenParams.angle;
-      this.composer.addPass(dotScreenPass);
-      const rgbShiftPass = new ShaderPass(RGBShiftShader);
-      rgbShiftPass.uniforms.amount.value = 0.0015;
-      this.composer.addPass(rgbShiftPass);
-      const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
-      this.composer.addPass(gammaCorrectionPass);
-    } else if (this.data.effect === "volumetric-light") {
-      this.DEFAULT_LAYER = 0;
-      this.OCCLUSION_LAYER = 1;
-      const renderTarget = new THREE.WebGLRenderTarget(
-        0.5 * this.renderer.domElement.clientWidth,
-        0.5 * this.renderer.domElement.clientHeight
-      );
-      this.occlusionComposer = new EffectComposer(this.renderer, renderTarget);
-      this.occlusionComposer.addPass(new RenderPass(this.scene, this.camera));
-      const volumetricLightParams = getParams(this.data.volumetricLightParams);
-      const volumetricLightPass = new ShaderPass(VolumetericLightShader);
-      volumetricLightPass.uniforms.decay.value = volumetricLightParams.decay;
-      volumetricLightPass.uniforms.density.value =
-        volumetricLightParams.density;
-      volumetricLightPass.uniforms.exposure.value =
-        volumetricLightParams.exposure;
-      volumetricLightPass.uniforms.samples.value =
-        volumetricLightParams.samples;
-      this.occlusionComposer.addPass(volumetricLightPass);
-      this.composer = new EffectComposer(this.renderer);
-      this.composer.addPass(new RenderPass(this.scene, this.camera));
-      const additiveBlendingPass = new ShaderPass(AdditiveBlendingShader);
-      additiveBlendingPass.uniforms.tAdd.value = renderTarget.texture;
-      this.composer.addPass(additiveBlendingPass);
-      additiveBlendingPass.renderToScreen = true;
-      this.camera.layers.set(this.OCCLUSION_LAYER);
-      this.renderer.setClearColor(0);
-      this.occlusionComposer.render();
-      this.camera.layers.set(this.DEFAULT_LAYER);
-      this.renderer.setClearColor(591377);
-    } else if (this.data.effect === "afterimage") {
-      const afterimageParams = getParams(this.data.afterimageParams);
-      const afterimagePass = new AfterimagePass();
-      afterimagePass.uniforms.damp.value = afterimageParams.damp;
-      this.composer.addPass(afterimagePass);
-      const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
-      this.composer.addPass(gammaCorrectionPass);
-    } else if (this.data.effect === "bad-tv") {
-      const badTVParams = getParams(this.data.badTVParams);
-      const badTVPass = new ShaderPass(BadTVShader);
-      const rgbShiftPass = new ShaderPass(RGBShiftShader);
-      const filmPass = new ShaderPass(FilmShader);
-      const staticPass = new ShaderPass(StaticShader);
-      const copyPass = new ShaderPass(CopyShader);
-      filmPass.uniforms.grayscale.value = 0;
-      const staticParams = { show: true, amount: 0.5, size: 4 };
-      const rgbShiftParams = { show: true, amount: 0.005, angle: 0 };
-      const filmParams = {
-        show: true,
-        count: 800,
-        sIntensity: 0.9,
-        nIntensity: 0.4,
-      };
-      let time = 0;
-      const animate = () => {
-        time += 0.1;
-        badTVPass.uniforms.time.value = time;
-        filmPass.uniforms.time.value = time;
-        staticPass.uniforms.time.value = time;
-        requestAnimationFrame(animate);
-      };
-      badTVPass.uniforms.distortion.value = badTVParams.distortion;
-      badTVPass.uniforms.distortion2.value = badTVParams.distortion2;
-      badTVPass.uniforms.speed.value = badTVParams.speed;
-      badTVPass.uniforms.rollSpeed.value = badTVParams.rollSpeed;
-      staticPass.uniforms.amount.value = staticParams.amount;
-      staticPass.uniforms.size.value = staticParams.size;
-      rgbShiftPass.uniforms.angle.value = rgbShiftParams.angle * Math.PI;
-      rgbShiftPass.uniforms.amount.value = rgbShiftParams.amount;
-      filmPass.uniforms.sCount.value = filmParams.count;
-      filmPass.uniforms.sIntensity.value = filmParams.sIntensity;
-      filmPass.uniforms.nIntensity.value = filmParams.nIntensity;
-      this.composer.addPass(badTVPass);
-      this.composer.addPass(rgbShiftPass);
-      this.composer.addPass(filmPass);
-      this.composer.addPass(staticPass);
-      this.composer.addPass(copyPass);
-      animate();
-    } else if (this.data.effect === "custom-outline") {
-      const customOutline = new CustomOutlinePass(
-        new THREE.Vector2(
-          this.renderer.domElement.clientWidth,
-          this.renderer.domElement.clientHeight
-        ),
-        this.scene,
-        this.camera
-      );
-      this.composer.addPass(customOutline);
-      const effectFXAA = new ShaderPass(FXAAShader);
-      effectFXAA.uniforms["resolution"].value.set(
-        1 / this.renderer.domElement.clientWidth,
-        1 / this.renderer.domElement.clientHeight
-      );
-      this.composer.addPass(effectFXAA);
-
-      const outlinePassParams = getParams(this.data.customOutlineParams);
-      const uniforms = customOutline.fsQuad.material.uniforms;
-      uniforms.multiplierParameters.value.x = outlinePassParams.depthBias;
-      uniforms.multiplierParameters.value.y = outlinePassParams.depthMult;
-      uniforms.multiplierParameters.value.z = outlinePassParams.normalBias;
-      uniforms.multiplierParameters.value.w = outlinePassParams.normalMult;
-      uniforms.outlineColor.value.set(outlinePassParams.outlineColor);
-    } else if (this.data.effect === "moebius") {
-      if (
-        document.querySelectorAll("a-entity[gaussian-splatting]").length > 0
-      ) {
-        return;
-      } else if (document.querySelectorAll("[gltf-model]").length > 0) {
-        const pencilLinePass2 = new PencilLinesPass2(
-          this.renderer.domElement.clientWidth,
-          this.renderer.domElement.clientHeight,
-          this.scene,
-          this.camera
-        );
-
-        const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
-
-        this.composer.addPass(renderPass);
-        this.composer.addPass(gammaCorrectionPass);
-        this.composer.addPass(pencilLinePass2);
+  // Wraps renderer.render once. Only the main scene render to the screen goes
+  // through the composer; nested renders (the passes themselves), render-target
+  // renders by other components and XR sessions use the original function.
+  install: function () {
+    const self = this, r = this.renderer, orig = r.render;
+    this.originalRender = orig;
+    this.hook = function (scene, camera) {
+      if (self.rendering || scene !== self.el.object3D || r.getRenderTarget() !== null || (r.xr && r.xr.isPresenting) || !self.list.length) {
+        return orig.apply(this, arguments);
       }
-    }
-
-    this.bind();
-  },
-
-  bind: function () {
-    const self = this;
-    let isRendering = false;
-
-    this.renderer.render = function () {
-      if (isRendering) {
-        self.originalRender.apply(this, arguments);
-      } else {
-        isRendering = true;
-        if (self.occlusionComposer) {
-          self.occlusionComposer.render(self.delta);
-        } else if (self.composer) {
-          self.composer.render(self.delta);
-        }
-        isRendering = false;
+      if (camera && camera !== self.fx.camera) self.fx.set(self.effectiveList(), camera);
+      if (!self.fx.composer) return orig.apply(this, arguments);
+      self.rendering = true;
+      try {
+        self.fx.render(self.time, self.delta);
+      } catch (err) {
+        console.error("[post-processing] effect stack failed, rendering without effects", err);
+        self.fx.disposeComposer();
+        self.fx.key = "failed";
+        orig.apply(this, arguments);
+      } finally {
+        self.rendering = false;
       }
     };
+    r.render = this.hook;
+  },
+
+  getList: function () {
+    return JSON.parse(JSON.stringify(this.list));
+  },
+
+  setList: function (list) {
+    this.el.setAttribute("post-processing", { effect: "none", stack: IAS_FX.stringifyStack(list) });
+  },
+
+  remove: function () {
+    const sceneEl = this.el.sceneEl || this.el;
+    sceneEl.removeEventListener("camera-set-active", this.onCamera);
+    if (this.renderer && this.renderer.render === this.hook) this.renderer.render = this.originalRender;
+    if (this.fx) this.fx.dispose();
+    this.fx = null;
   },
 });

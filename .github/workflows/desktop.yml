@@ -1,0 +1,126 @@
+# Builds the Interactive Article Studio desktop app for macOS (Apple Silicon +
+# Intel) and Windows (x64) on every version tag (v*), or by hand from the
+# Actions tab. Each target is built on its own OS/CPU so the native
+# prebuilt addons (onnxruntime-node, sharp) match what ships.
+#
+# Optional repository secrets (builds are unsigned when they are missing):
+#   macOS signing:      MAC_CSC_LINK (base64 .p12 "Developer ID Application"), MAC_CSC_KEY_PASSWORD
+#   macOS notarization: APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+#   Windows signing:    WIN_CSC_LINK (base64 .pfx), WIN_CSC_KEY_PASSWORD
+#
+# Prerequisite: package-lock.json must already contain electron and
+# electron-builder (run `npm install` once locally and commit the lock file),
+# otherwise `npm ci` stops with "lock file out of sync".
+name: Desktop build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: interactive_article_studio
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS arm64
+            os: macos-14            # Apple Silicon runner
+            script: dist:mac:arm64
+            app: dist/mac-arm64/Interactive Article Studio.app/Contents/MacOS/Interactive Article Studio
+          - name: macOS x64
+            os: macos-15-intel      # Intel runner (macos-13 was retired)
+            script: dist:mac:x64
+            app: dist/mac/Interactive Article Studio.app/Contents/MacOS/Interactive Article Studio
+          - name: Windows x64
+            os: windows-latest
+            script: dist:win
+            app: dist/win-unpacked/Interactive Article Studio.exe
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: interactive_article_studio/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Voice model cache
+        uses: actions/cache@v4
+        with:
+          path: interactive_article_studio/models/kokoro
+          key: kokoro-${{ hashFiles('interactive_article_studio/scripts/get-voice-model.mjs') }}
+          enableCrossOsArchive: true
+
+      - name: Get the voice model (not in git)
+        run: npm run get-voice
+
+      - name: Check sources
+        shell: bash
+        run: |
+          node --check server.js
+          node --check main.js
+          npm test
+          node scripts/get-ai-runtime.mjs
+          test -f models/kokoro/onnx/model_quantized.onnx
+
+      - name: Configure signing
+        shell: bash
+        env:
+          MAC_CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          MAC_CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ] && [ -n "$MAC_CSC_LINK" ]; then
+            echo "CSC_LINK=$MAC_CSC_LINK" >> "$GITHUB_ENV"
+            echo "CSC_KEY_PASSWORD=$MAC_CSC_KEY_PASSWORD" >> "$GITHUB_ENV"
+          elif [ "$RUNNER_OS" = "Windows" ] && [ -n "$WIN_CSC_LINK" ]; then
+            echo "CSC_LINK=$WIN_CSC_LINK" >> "$GITHUB_ENV"
+            echo "CSC_KEY_PASSWORD=$WIN_CSC_KEY_PASSWORD" >> "$GITHUB_ENV"
+          else
+            # No certificate: electron-builder finds no identity and leaves the
+            # app unsigned (macOS: ad-hoc signed on Apple Silicon). Users then
+            # see the Gatekeeper / SmartScreen prompts described in docs/DESKTOP.md.
+            echo "No signing certificate for $RUNNER_OS: building unsigned."
+          fi
+
+      - name: Build
+        run: npm run ${{ matrix.script }}
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          GH_TOKEN: ""   # never publish from here; artifacts are uploaded below
+
+      - name: Smoke test packaged app
+        shell: bash
+        env:
+          IAS_SMOKE_OUT: ${{ runner.temp }}/smoke.json
+        run: |
+          "${{ matrix.app }}" --smoke-test || true
+          cat "$IAS_SMOKE_OUT"
+          grep -q '"ok": true' "$IAS_SMOKE_OUT"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Interactive-Article-Studio-${{ runner.os }}-${{ runner.arch }}
+          if-no-files-found: error
+          path: |
+            interactive_article_studio/dist/*.dmg
+            interactive_article_studio/dist/*.zip
+            interactive_article_studio/dist/*.exe

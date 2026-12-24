@@ -2,18 +2,185 @@
   "name": "interactive_article_studio",
   "productName": "Interactive Article Studio",
   "description": "Create immersive scroll-driven stories combining 3D scenes, camera animations, interactive hotspots, and multimedia content.",
-  "author": "...",
-  "version": "0.0.1",
+  "author": "Akbar S.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akbartus/Interactive-Article-Studio.git"
+  },
+  "version": "0.0.3",
   "type": "module",
   "main": "main.js",
   "scripts": {
-    "start": "node main.js"
+    "start": "node server.js",
+    "test": "node tools/assistant-intent-tests.js && node tools/sanitize-tests.js && node tools/splat-editor-tests.js && node tools/storysheet-tests.js && node tools/style-tests.js",
+    "postinstall": "node scripts/get-ai-runtime.mjs",
+    "get-ai-runtime": "node scripts/get-ai-runtime.mjs",
+    "get-voice": "node scripts/get-voice-model.mjs",
+    "dev:electron": "electron .",
+    "smoke:electron": "electron . --smoke-test",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:mac:arm64": "electron-builder --mac dmg zip --arm64 --publish never",
+    "dist:mac:x64": "electron-builder --mac dmg zip --x64 --publish never",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:win:arm64": "electron-builder --win --arm64 --publish never",
+    "dist:all": "electron-builder --mac --win --publish never",
+    "icons": "sh scripts/make-icons.sh"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.19.2",
     "kokoro-js": "^1.2.1",
-    "multer": "^2.0.2",
-    "sqlite3": "^5.1.7"
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "build": {
+    "appId": "io.github.akbartus.interactivearticlestudio",
+    "productName": "Interactive Article Studio",
+    "copyright": "Copyright \u00a9 2026 Interactive Article Studio contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/onnxruntime-node/bin/**",
+      "**/node_modules/sharp/**",
+      "**/node_modules/@img/**"
+    ],
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "beforePack": "scripts/before-pack.cjs",
+    "afterSign": "scripts/notarize.cjs",
+    "publish": null,
+    "files": [
+      "main.js",
+      "server*.js",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/onnxruntime-web/**",
+      "!node_modules/@huggingface/transformers/dist/ort-wasm*",
+      "!node_modules/onnxruntime-node/bin/napi-v3/linux/**",
+      "!node_modules/@types/**",
+      "!node_modules/**/*.map",
+      "!node_modules/**/*.{ts,mts,cts}",
+      "!node_modules/**/{test,tests,__tests__,docs,example,examples}/**"
+    ],
+    "extraResources": [
+      {
+        "from": "public",
+        "to": "public",
+        "filter": [
+          "**/*",
+          "!uploads/**",
+          "!audio/**",
+          "!websplat/tests/**",
+          "!ai/models",
+          "!ai/models/**",
+          "!websplat/bump-version.sh",
+          "!**/.DS_Store"
+        ]
+      },
+      {
+        "from": "models/kokoro",
+        "to": "models/kokoro",
+        "filter": [
+          "**/*",
+          "!**/.DS_Store"
+        ]
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.graphics-design",
+      "artifactName": "Interactive-Article-Studio-${version}-mac-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": false,
+      "extendInfo": {
+        "NSCameraUsageDescription": "Interactive Article Studio uses the camera only when you capture photos for a 3D Gaussian splat in WebSplat."
+      },
+      "files": [
+        "main.js",
+        "server*.js",
+        "package.json",
+        "node_modules/**/*",
+        "!node_modules/onnxruntime-node/bin/napi-v3/win32/**",
+        "!node_modules/@img/*-win32-*/**"
+      ]
+    },
+    "dmg": {
+      "title": "Interactive Article Studio ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Interactive-Article-Studio-${version}-win-${arch}.${ext}",
+      "files": [
+        "main.js",
+        "server*.js",
+        "package.json",
+        "node_modules/**/*",
+        "!node_modules/onnxruntime-node/bin/napi-v3/darwin/**",
+        "!node_modules/@img/*-darwin-*/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Interactive Article Studio",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Interactive-Article-Studio-${version}-win-${arch}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Interactive-Article-Studio-${version}-win-${arch}-portable.${ext}"
+    }
   }
 }

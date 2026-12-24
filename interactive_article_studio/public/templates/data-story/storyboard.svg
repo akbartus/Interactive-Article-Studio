@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter Tight, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D6452F"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#F4EFE6"/>
+
+  <!-- Panel 1: overview of the chart -->
+  <g transform="translate(20,20)">
+    <rect width="290" height="220" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <g stroke="#1B1A17" stroke-opacity="0.12"><line x1="30" y1="60" x2="265" y2="60"/><line x1="30" y1="100" x2="265" y2="100"/><line x1="30" y1="140" x2="265" y2="140"/></g>
+    <line x1="25" y1="180" x2="270" y2="180" stroke="#1B1A17" stroke-width="3"/>
+    <rect x="38" y="64" width="18" height="116" fill="#ECB3A8"/><rect x="58" y="98" width="18" height="82" fill="#D6452F"/>
+    <rect x="88" y="136" width="18" height="44" fill="#E8D5A6"/><rect x="108" y="144" width="18" height="36" fill="#C99A2E"/>
+    <rect x="138" y="168" width="18" height="12" fill="#A9D3D9"/><rect x="158" y="152" width="18" height="28" fill="#2E8C99"/>
+    <rect x="188" y="162" width="18" height="18" fill="#B8CBB4"/><rect x="208" y="160" width="18" height="20" fill="#4F7A4A"/>
+    <rect x="238" y="170" width="18" height="10" fill="#C6C8D6"/><rect x="258" y="146" width="10" height="34" fill="#6B6F8A"/>
+    <circle cx="36" cy="30" r="13" fill="#1B1A17"/><text x="36" y="35" font-size="15" font-weight="700" fill="#F4EFE6" text-anchor="middle">1</text>
+  </g>
+  <text x="165" y="272" font-size="18" font-weight="700" fill="#1B1A17" text-anchor="middle">The whole decade</text>
+
+  <!-- Panel 2: camera walks to single columns -->
+  <g transform="translate(335,20)">
+    <rect width="290" height="220" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <line x1="25" y1="180" x2="270" y2="180" stroke="#1B1A17" stroke-width="3"/>
+    <rect x="45" y="64" width="26" height="116" fill="#ECB3A8"/><rect x="75" y="98" width="26" height="82" fill="#D6452F"/>
+    <rect x="190" y="150" width="26" height="30" fill="#A9D3D9"/><rect x="220" y="110" width="26" height="70" fill="#2E8C99"/>
+    <path d="M70 205 C 110 150, 170 150, 225 92" fill="none" stroke="#D6452F" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+    <g transform="translate(58,196)"><rect x="-14" y="-9" width="28" height="18" rx="3" fill="#1B1A17"/><circle cx="0" cy="0" r="5" fill="#F4EFE6"/></g>
+    <text x="233" y="102" font-size="14" font-weight="700" fill="#1B1A17" text-anchor="middle">14%</text>
+    <text x="88" y="90" font-size="14" font-weight="700" fill="#1B1A17" text-anchor="middle">41%</text>
+    <circle cx="36" cy="30" r="13" fill="#1B1A17"/><text x="36" y="35" font-size="15" font-weight="700" fill="#F4EFE6" text-anchor="middle">2</text>
+  </g>
+  <text x="480" y="272" font-size="18" font-weight="700" fill="#1B1A17" text-anchor="middle">Camera visits each column</text>
+
+  <!-- Panel 3: surprise + methodology -->
+  <g transform="translate(650,20)">
+    <rect width="290" height="220" rx="10" fill="#FBF8F2" stroke="#1B1A17" stroke-opacity="0.15"/>
+    <line x1="25" y1="180" x2="150" y2="180" stroke="#1B1A17" stroke-width="3"/>
+    <rect x="45" y="92" width="32" height="88" fill="#E8D5A6"/><rect x="83" y="108" width="32" height="72" fill="#C99A2E"/>
+    <path d="M99 62 L111 80 L87 80 z" fill="#D6452F" transform="rotate(180 99 71)"/>
+    <rect x="58" y="34" width="84" height="20" rx="4" fill="#D6452F"/>
+    <rect x="166" y="60" width="104" height="120" rx="6" fill="#FFFFFF" stroke="#1B1A17" stroke-opacity="0.2"/>
+    <rect x="178" y="74" width="70" height="9" rx="2" fill="#1B1A17"/>
+    <g fill="#1B1A17" fill-opacity="0.25"><rect x="178" y="94" width="80" height="6" rx="2"/><rect x="178" y="108" width="74" height="6" rx="2"/><rect x="178" y="122" width="80" height="6" rx="2"/><rect x="178" y="136" width="60" height="6" rx="2"/></g>
+    <rect x="178" y="156" width="56" height="10" rx="2" fill="#2E8C99"/>
+    <circle cx="36" cy="30" r="13" fill="#1B1A17"/><text x="36" y="35" font-size="15" font-weight="700" fill="#F4EFE6" text-anchor="middle">3</text>
+  </g>
+  <text x="795" y="272" font-size="18" font-weight="700" fill="#1B1A17" text-anchor="middle">Surprise, then sources</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter Tight, Helvetica, Arial, sans-serif">
+  <rect width="960" height="300" fill="#F4EFE6"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D6452F"/>
+    </marker>
+  </defs>
+
+  <!-- Panel 1: the valley from downstream -->
+  <g transform="translate(20,20)">
+    <rect width="290" height="220" rx="10" fill="#FFFFFF" stroke="#1B1A17" stroke-width="2"/>
+    <polygon points="0,170 60,60 120,170" fill="#7A858E"/>
+    <polygon points="170,170 235,50 290,170" fill="#7A858E"/>
+    <polygon points="45,88 60,60 75,88" fill="#FFFFFF"/>
+    <polygon points="219,80 235,50 251,80" fill="#FFFFFF"/>
+    <polygon points="110,110 180,110 168,96 122,96" fill="#E4F1F5" stroke="#2E8C99" stroke-width="1.5"/>
+    <ellipse cx="145" cy="122" rx="26" ry="7" fill="#2E8C99"/>
+    <path d="M90,148 Q145,136 200,148" stroke="#C99A2E" stroke-width="5" fill="none"/>
+    <path d="M70,170 Q145,154 220,170" stroke="#C99A2E" stroke-width="5" fill="none"/>
+    <path d="M145,129 Q130,170 150,219" stroke="#2E8C99" stroke-width="4" fill="none"/>
+    <rect x="200" y="185" width="16" height="12" fill="#E9E2D3" stroke="#1B1A17"/>
+    <polygon points="198,185 208,176 218,185" fill="#D6452F"/>
+    <circle cx="26" cy="26" r="16" fill="#D6452F"/>
+    <text x="26" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="145" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="#1B1A17">Valley from downstream</text>
+  </g>
+
+  <!-- Panel 2: flyover over the moraine lines -->
+  <g transform="translate(335,20)">
+    <rect width="290" height="220" rx="10" fill="#FFFFFF" stroke="#1B1A17" stroke-width="2"/>
+    <rect x="95" y="16" width="100" height="190" fill="#E9E4D8"/>
+    <rect x="105" y="16" width="80" height="58" fill="#E4F1F5" stroke="#2E8C99" stroke-width="1.5"/>
+    <rect x="110" y="74" width="70" height="30" fill="#2E8C99"/>
+    <path d="M97,80 Q145,92 193,80" stroke="#C99A2E" stroke-width="5" fill="none"/>
+    <path d="M97,122 Q145,134 193,122" stroke="#C99A2E" stroke-width="5" fill="none"/>
+    <path d="M97,164 Q145,176 193,164" stroke="#C99A2E" stroke-width="5" fill="none"/>
+    <text x="232" y="86" font-size="13" font-weight="700" fill="#1B1A17">2025</text>
+    <text x="232" y="128" font-size="13" font-weight="700" fill="#1B1A17">2010</text>
+    <text x="232" y="170" font-size="13" font-weight="700" fill="#1B1A17">1990</text>
+    <line x1="199" y1="82" x2="228" y2="82" stroke="#1B1A17" stroke-width="1"/>
+    <line x1="199" y1="124" x2="228" y2="124" stroke="#1B1A17" stroke-width="1"/>
+    <line x1="199" y1="166" x2="228" y2="166" stroke="#1B1A17" stroke-width="1"/>
+    <rect x="70" y="16" width="25" height="190" fill="#7A858E"/>
+    <rect x="195" y="16" width="25" height="190" fill="#7A858E"/>
+    <path d="M150,204 C120,170 175,130 140,95 C120,70 150,50 148,30" stroke="#D6452F" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#arr)"/>
+    <circle cx="26" cy="26" r="16" fill="#D6452F"/>
+    <text x="26" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="145" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="#1B1A17">Fly over the ice lines</text>
+  </g>
+
+  <!-- Panel 3: before / after map with hotspots -->
+  <g transform="translate(650,20)">
+    <rect width="290" height="220" rx="10" fill="#FFFFFF" stroke="#1B1A17" stroke-width="2"/>
+    <rect x="20" y="30" width="115" height="150" fill="#E4F1F5" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="155" y="30" width="115" height="150" fill="#E9E4D8" stroke="#1B1A17" stroke-width="1.5"/>
+    <rect x="160" y="30" width="105" height="62" fill="#E4F1F5"/>
+    <rect x="175" y="92" width="75" height="28" fill="#2E8C99"/>
+    <text x="77" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1A17">1990</text>
+    <text x="212" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1A17">2025</text>
+    <circle cx="212" cy="106" r="11" fill="#D6452F" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="212" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">i</text>
+    <rect x="150" y="128" width="122" height="38" rx="5" fill="#1B1A17"/>
+    <text x="211" y="145" text-anchor="middle" font-size="11" fill="#F4EFE6">−50% ice area</text>
+    <text x="211" y="159" text-anchor="middle" font-size="11" fill="#F4EFE6">new lake, 38 m deep</text>
+    <circle cx="26" cy="26" r="16" fill="#D6452F"/>
+    <text x="26" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="145" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="#1B1A17">Before and after</text>
+  </g>
+  <text x="480" y="290" text-anchor="middle" font-size="12" fill="#2E8C99">Scroll drives the camera up the valley; slides appear at each year’s ice edge.</text>
+</svg>

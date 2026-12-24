@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WebSplat — Simple GS · 2 train</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="brand/websplat-favicon.svg?v=2.6.0">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="ias-theme.css">
+<script src="ias-embed.js"></script>
+<script src="js/version.js?v=2.6.0"></script>
+<script src="js/icons.js?v=2.6.0"></script>
+<script src="js/device.js?v=2.6.0"></script>
+<script src="js/columns.js?v=2.6.0"></script>
+</head>
+<body>
+<header id="topbar">
+  <a class="backlink" href="index.html" title="Back to WebSplat" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  </a>
+  <a class="wordmark" href="index.html"><img class="mark" src="brand/websplat-mark.svg?v=2.6.0" alt="" width="40" height="22"><span class="wm"><b>Web</b>Splat</span></a>
+  <span class="verbadge" data-version>v—</span>
+  <div class="pagehead">
+    <span class="ico" data-icon="simple" data-icon-size="22"></span>
+    <span class="pagename">Simple GS · Train</span>
+  </div>
+  <span class="topspacer"></span>
+  <div class="backend-badge" id="backendBadge">Backend: <b id="backendName">—</b></div>
+</header>
+<div class="stepband">
+  <span class="steplabel">Simple GS</span>
+  <nav class="stepnav" aria-label="Simple GS steps">
+    <a href="camera-poses.html" class="step"><b>1</b> Camera poses</a>
+    <span class="arrow">→</span>
+    <a href="train.html" class="step on"><b>2</b> Train</a>
+  </nav>
+</div>
+
+<main id="app" class="stage-layout-classic">
+  <!-- ── control rail ─────────────────────────────────────── -->
+  <aside id="rail">
+    <section class="card">
+      <h2><span class="step">1</span>Scene</h2>
+      <p class="hint" id="sceneHint">Try the built-in synthetic scene, or load an SfM bundle and its photos from step 1 (camera poses).</p>
+      <button class="btn primary" id="genBtn">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5 10.1 10.9 5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
+        Generate synthetic scene
+      </button>
+      <div class="filerow">
+        <label class="btn ghost small">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+          Bundle<input type="file" id="bundleInput" accept=".json" hidden>
+        </label>
+        <label class="btn ghost small">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>
+          Photos<input type="file" id="imagesInput" accept="image/*" multiple hidden>
+        </label>
+      </div>
+      <div class="stat-grid" id="sceneStats" hidden>
+        <div><span class="k">views</span><span class="v" id="stViews">0</span></div>
+        <div><span class="k">points</span><span class="v" id="stPoints">0</span></div>
+        <div><span class="k">res</span><span class="v" id="stRes">—</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span>Optimization</h2>
+      <div class="param"><label>Iterations<b id="vIters">30,000</b></label>
+        <input type="number" id="pIters" min="100" max="200000" step="100" value="30000" class="numfield">
+        <div class="iterrow">
+          <button type="button" class="iterset" data-iters="2000">2k</button>
+          <button type="button" class="iterset" data-iters="5000">5k</button>
+          <button type="button" class="iterset" data-iters="10000">10k</button>
+          <button type="button" class="iterset" data-iters="15000">15k</button>
+          <button type="button" class="iterset" data-iters="30000">30k</button>
+          <button type="button" class="iterset" data-iters="60000">60k</button>
+        </div>
+        <p class="hint">The reference recipe is <b>30,000</b>, with densification over the first half. Below that the model
+        stops growing before it has finished.</p></div>
+
+      <div class="param"><label>Quality preset</label>
+        <div class="presets">
+          <button type="button" class="preset" data-sh="0" data-budget="30000">Draft · RGB</button>
+          <button type="button" class="preset preset-on" data-sh="2" data-budget="100000">Balanced</button>
+          <button type="button" class="preset" data-sh="3" data-budget="300000">Showcase</button>
+        </div>
+        <p class="hint" id="presetHint">Balanced — SH 2 · 100k splats. View-dependent colour, good detail.</p></div>
+
+      <div class="param"><label>Gaussian budget<b id="vBudget">100k</b></label>
+        <input type="range" id="pBudget" min="0" max="1000" step="1" value="500"></div>
+
+      <div class="param"><label>Ceiling<b id="vCeil">4× budget</b></label>
+        <input type="range" id="pCeil" min="2" max="16" step="1" value="4">
+        <p class="hint" style="margin:2px 0 0">Growth stops here. Shown against what this GPU can hold.</p></div>
+
+      <div class="param"><label>SH degree (view-dependent colour)<b id="vSh">2</b></label>
+        <input type="range" id="pSh" min="0" max="3" step="1" value="2"></div>
+
+      <div class="param"><label>SSIM weight λ<b id="vLambda">0.20</b></label>
+        <input type="range" id="pLambda" min="0" max="0.5" step="0.01" value="0.2"></div>
+
+      <div class="param"><label>Training recipe</label>
+        <select id="pRecipe">
+          <option value="original" selected>WebSplat original — the trainer as it was before 1.1</option>
+          <option value="reference">Reference 3DGS — the paper's densification and thresholds</option>
+          <option value="mcmc">MCMC — Splat.js / 3DGS-MCMC growth and regulariser</option>
+          <option value="custom">Custom — set each control below</option>
+        </select>
+        <p class="hint" style="margin:2px 0 0">Every method added since 1.1 sits behind this one switch. The original is the default.</p></div>
+
+      <details class="adv">
+        <summary>Advanced <span class="advnote">defaults follow the 3DGS paper</span></summary>
+
+        <div class="param"><label>Density control</label>
+          <select id="pDensity">
+            <option value="classic" selected>Classic — reference 3DGS</option>
+            <option value="bounded">Bounded — never delete for size, split the worst 15% per pass</option>
+            <option value="mcmc">MCMC — grow from donors, no gradient or size rules</option>
+          </select></div>
+
+        <div class="param"><label>Opacity control</label>
+          <select id="pOpacity">
+            <option value="reset" selected>Reset every 3000 iterations — reference</option>
+            <option value="regulariser">L1 regulariser, no reset — 3DGS-MCMC</option>
+          </select>
+          <p class="hint" style="margin:2px 0 0">The reset dips quality for a few hundred iterations each time; the regulariser does
+          the same job continuously without the dip.</p></div>
+
+        <div class="param"><label>Densify signal</label>
+          <select id="pSignal">
+            <option value="reference" selected>Reference — norm of the net screen gradient</option>
+            <option value="legacy">Legacy — per-pixel gradient sum</option>
+          </select></div>
+
+        <div class="param"><label><span id="lGrad">Densify gradient ×10⁻⁴</span><b id="vGrad">2.0</b></label>
+          <input type="range" id="pGrad" min="0.5" max="10" step="0.1" value="2"></div>
+
+        <div class="param"><label>Position learning rate ×10⁻⁴<b id="vPosLr">1.6</b></label>
+          <input type="range" id="pPosLr" min="0.2" max="6" step="0.1" value="1.6"></div>
+
+        <div class="param"><label>Views per step (batch)<b id="vViews">1×</b></label>
+          <input type="range" id="pViews" min="1" max="8" step="1" value="1"></div>
+
+        <label class="chk"><input type="checkbox" id="pDensify" checked> Adaptive densification</label>
+        <label class="chk"><input type="checkbox" id="pCoarse"> Coarse-to-fine resolution <span class="sub">helps only on large images and long runs</span></label>
+        <label class="chk"><input type="checkbox" id="pSparseAdam" checked> Sparse optimizer steps <span class="sub">skip Gaussians with zero gradient</span></label>
+        <label class="chk"><input type="checkbox" id="pResident" checked> GPU-resident training <span class="sub">no readback per step; faster</span></label>
+
+        <div class="param"><label>Compute backend</label>
+          <select id="pBackend">
+            <option value="auto" selected>Auto — WebGPU, falling back to CPU</option>
+            <option value="cpu">CPU only — slower, for comparison or when WebGPU misbehaves</option>
+          </select>
+          <p class="hint" style="margin:2px 0 0">The two backends implement the same maths and are checked against each other by
+          <a href="gpu_parity.html">Verify GPU vs CPU</a>.</p></div>
+      </details>
+    </section>
+
+    <section class="card actions">
+      <h2><span class="step">3</span>Run</h2>
+      <div class="runrow">
+        <button class="btn primary" id="startBtn" disabled>
+          <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 5v14l12-7z"/></svg>Start
+        </button>
+        <button class="btn ghost" id="pauseBtn" disabled>
+          <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause
+        </button>
+        <button class="btn ghost" id="resetBtn" disabled>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset
+        </button>
+      </div>
+      <div class="runrow">
+        <button class="btn tonal small" id="plyBtn" disabled>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>Export .ply
+        </button>
+        <button class="btn tonal small" id="splatBtn" disabled>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>Export .splat
+        </button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ── viewport ─────────────────────────────────────────── -->
+  <section id="stage">
+    <div class="empty" id="stageEmpty">
+      <div class="empty-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5 10.1 10.9 5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
+      </div>
+      <h3>No scene loaded yet</h3>
+      <p>Generate a synthetic scene to start immediately, or load a bundle and its photos from step 1 (camera poses).</p>
+      <p class="empty-hint">Reference, live render, and a free-orbit preview will appear here.</p>
+    </div>
+    <div class="viewgrid">
+      <figure class="viewcell">
+        <figcaption>Reference<span id="capName"></span></figcaption>
+        <canvas id="gtCanvas" width="256" height="256"></canvas>
+      </figure>
+      <figure class="viewcell">
+        <figcaption>Live render<span class="tag" id="rendTag">iter 0</span></figcaption>
+        <canvas id="renderCanvas" width="256" height="256"></canvas>
+      </figure>
+      <figure class="viewcell wide">
+        <figcaption>Free orbit<span class="tag" id="orbitTag">drag · scroll</span></figcaption>
+        <canvas id="orbitCanvas" width="512" height="360"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── telemetry ────────────────────────────────────────── -->
+  <aside id="telemetry">
+    <div class="readout">
+      <div class="metric big"><span class="label">loss</span><span class="value" id="mLoss">—</span></div>
+      <div class="metric"><span class="label">psnr</span><span class="value" id="mPsnr">—</span><span class="unit">dB</span></div>
+      <div class="metric"><span class="label">iteration</span><span class="value" id="mIter">0</span></div>
+      <div class="metric"><span class="label">gaussians</span><span class="value" id="mCount">0</span></div>
+      <div class="metric"><span class="label">speed</span><span class="value" id="mSpeed">0</span><span class="unit">it/s</span></div>
+    </div>
+    <figure class="scope">
+      <figcaption>Loss trace<span id="scopeScale"></span></figcaption>
+      <canvas id="scopeCanvas" width="360" height="150"></canvas>
+    </figure>
+    <div class="logwrap"><pre id="log"></pre></div>
+  </aside>
+</main>
+
+<!-- ── export settings dialog ─────────────────────────────────── -->
+<div id="exportModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+    <header class="modal-head">
+      <h3 id="exTitle">Export</h3>
+      <button class="modal-x" id="exCancel" aria-label="Close">×</button>
+    </header>
+
+    <div class="modal-body">
+      <div class="ex-summary">
+        <div class="ex-counts"><b id="exKept">0</b> of <span id="exTotal">0</span> gaussians <span class="ex-reduce" id="exReduce"></span></div>
+        <div class="ex-bar"><span id="exKeptBar"></span></div>
+      </div>
+
+      <div class="param">
+        <label>Maximum gaussians<b id="exCountVal">all</b></label>
+        <input type="range" id="exCount" min="1" max="100000" step="1" value="100000">
+        <p class="hint">Cap how many to keep. The method below decides which ones.</p>
+      </div>
+
+      <div class="param">
+        <label>How to choose which to keep</label>
+        <select id="exMethod">
+          <option value="importance">Keep the most visible (opacity × size)</option>
+          <option value="random">Even spatial subsample</option>
+        </select>
+      </div>
+
+      <div class="param">
+        <label>Minimum opacity<b id="exOpacityVal">0.02</b></label>
+        <input type="range" id="exOpacity" min="0" max="0.9" step="0.01" value="0.02">
+        <p class="hint">Drop near-transparent gaussians to clean up floaters.</p>
+      </div>
+
+      <div class="param-row">
+        <div class="param">
+          <label>Min size ×10⁻³<b id="exMinScaleVal">0</b></label>
+          <input type="range" id="exMinScale" min="0" max="50" step="0.5" value="0">
+        </div>
+        <div class="param">
+          <label>Max size ×10⁻³<b id="exMaxScaleVal">off</b></label>
+          <input type="range" id="exMaxScale" min="0" max="500" step="5" value="0">
+        </div>
+      </div>
+      <p class="hint">Min size removes speckle; max size removes bloated blobs. Sizes are world-space.</p>
+    </div>
+
+    <footer class="modal-foot">
+      <button class="btn ghost" id="exCancelBtn" onclick="document.getElementById('exportModal').hidden=true">Cancel</button>
+      <button class="btn primary" id="exConfirm">Export</button>
+    </footer>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<script type="module" src="js/main.js?v=2.6.0"></script>
+</body>
+</html>

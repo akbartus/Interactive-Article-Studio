@@ -1,0 +1,54 @@
+/* Simplify pass 2026-12: area 5. Loaded after ias-studio.css. */
+
+/* ── "⋯" row menus (index.html iasRowMenu): same look as the timeline menu ── */
+.panel .ias-row-act.ias-row-more,
+.ias-row-act.ias-row-more { font: 700 16px/1 var(--font-ui, system-ui); letter-spacing: 1px; }
+.ias-row-more[aria-expanded="true"] { background: var(--paper-2); color: var(--ink); }
+.ias-rowmenu {
+  position: fixed; z-index: 100050; min-width: 180px; padding: 4px;
+  background: var(--surface, #fbf8f2); color: var(--ink, #1b1a17);
+  border: 1px solid var(--rule, #d9d1c3); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+  font: 13px var(--font-ui, "Inter Tight", system-ui, sans-serif);
+}
+.ias-rowmenu button {
+  display: flex; justify-content: space-between; gap: 16px; width: 100%; margin: 0; padding: 7px 10px;
+  text-align: left; background: none; border: 0; border-radius: 5px; font: inherit; color: inherit; cursor: pointer;
+  box-shadow: none; transform: none; min-height: 0;
+}
+.ias-rowmenu button:hover:not(:disabled),
+.ias-rowmenu button:focus-visible { background: var(--paper-2, #eae3d6); outline: none; }
+.ias-rowmenu button:disabled { opacity: .4; cursor: default; }
+.ias-rowmenu button.is-danger { color: var(--accent, #d6452f); }
+.ias-rowmenu kbd { font: 11px var(--font-mono, ui-monospace, monospace); color: var(--text-muted, #6b6358); }
+@media (max-width: 600px) {
+  .ias-rowmenu { left: 8px !important; right: 8px !important; top: auto !important; bottom: max(8px, env(safe-area-inset-bottom)) !important; }
+}
+
+/* ── Camera › point rows: one "Update to this view" on the picked row, the rest in "⋯" ── */
+.iascp-pt { position: relative; padding-right: 36px !important; }
+.panel .iascp-ptacts { align-items: center; gap: 6px; margin-left: 0; min-width: 0; }
+.panel .iascp-ptacts .iascp-upd { min-height: 26px; max-width: 100%; padding: 3px 8px; font-size: 12px; line-height: 1.15; white-space: normal; text-align: left; }
+.panel .iascp-ptacts .ias-row-more { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 28px; height: 26px; min-width: 28px; }
+.iascp-pt:not(.is-sel):not(:hover):not(:focus-within) .iascp-ptacts .ias-row-more { opacity: .55; }
+
+/* ── Camera › 3-step recipe headings ── */
+.iascp-stepq { display: flex; align-items: center; gap: 8px; margin: 14px 0 4px; font: 600 13px/1.3 var(--font-ui, system-ui); color: var(--ink, #1b1a17); text-transform: none; letter-spacing: 0; }
+.iascp-stepn { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-2, #2e8c99); color: #fff; font: 700 11px/1 var(--font-ui, system-ui); flex: none; }
+.iascp-stepnote { margin: 0 0 4px 28px; }
+#iascp-moretools { border-top: 1px solid var(--rule, #d9d1c3); padding-top: 8px; margin-top: 12px; }
+#iascp-moretools > summary { min-height: 32px; display: list-item; }
+#iascp-moretools[open] > .iascp-tools { margin-top: 8px; }
+
+/* ── Timeline › "View" toggle for zoom and Line up ── */
+.ias-tl-viewgrp { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ── Scene › "Add to the scene" row ── */
+.panel .ias-addrow-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.panel .ias-addrow-scale[aria-expanded="true"] { background: var(--paper-2); border-color: var(--ink); }
+.ias-addrow-input { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; border: 0 !important; opacity: 0; }
+.panel .ias-addrow-hint { margin: 2px 0 0; font-size: 12px; line-height: 1.4; color: var(--text-muted, #6b6358); }
+.ias-scale-slot { margin-top: 8px; }
+.ias-scale-slot #ias-scale-block { margin: 0; padding: 10px 12px; }
+.ias-scale-slot #ias-scale-block > label:first-child { display: none; } /* the toggle already says it */
+
+/* ── Scene › viewport tools: visible label on hover and keyboard focus ── */

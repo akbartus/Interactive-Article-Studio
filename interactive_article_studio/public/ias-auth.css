@@ -1,0 +1,184 @@
+/* ias-auth.css — login, account menu, role hints and the Admin page.
+   "Editorial Darkroom": paper #F4EFE6, ink #1B1A17, red #D6452F, teal #2E8C99. */
+.iau-ui, .iau-ui * { box-sizing: border-box; }
+.iau-ui {
+  --iau-paper: var(--paper, #f4efe6); --iau-paper-2: var(--paper-2, #eae3d6); --iau-surface: var(--surface, #fbf8f2);
+  --iau-ink: var(--ink, #1b1a17); --iau-muted: var(--text-muted, #6b6358); --iau-rule: var(--rule, #d9d1c3);
+  --iau-red: var(--accent, #d6452f); --iau-red-ink: var(--accent-hover, #b8371f); --iau-teal: var(--accent-2, #2e8c99); --iau-teal-ink: var(--accent-2-ink, #1f6e79);
+  font-family: var(--font-ui, "Inter Tight", system-ui, sans-serif); color: var(--iau-ink);
+}
+
+/* ── full-screen login / setup ── */
+.iau-gate { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 24px; overflow: auto;
+  background-color: var(--iau-paper);
+  background-image: radial-gradient(circle at 20% 10%, rgba(214,69,47,.07), transparent 45%), radial-gradient(circle at 85% 90%, rgba(46,140,153,.08), transparent 45%); }
+.iau-card { width: 100%; max-width: 420px; background: var(--iau-surface); border: 1px solid var(--iau-rule); border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(27,26,23,.12); padding: 30px 30px 24px; }
+.iau-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.iau-brand b { font-family: var(--font-serif, Fraunces, Georgia, serif); font-size: 22px; font-weight: 600; }
+.iau-brand em { color: var(--iau-red); font-style: italic; }
+.iau-card h1 { font-family: var(--font-serif, Fraunces, Georgia, serif); font-weight: 600; font-size: 24px; margin: 0 0 6px; line-height: 1.2; }
+.iau-lead { margin: 0 0 18px; color: var(--iau-muted); font-size: 15px; line-height: 1.45; }
+.iau-field { display: block; margin: 0 0 14px; }
+.iau-field > span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+.iau-field input, .iau-field select { width: 100%; height: 42px; padding: 0 12px; font: inherit; font-size: 15px; color: var(--iau-ink);
+  background: #fff; border: 1px solid var(--iau-rule); border-radius: 8px; }
+.iau-field input:focus, .iau-field select:focus { outline: 2px solid var(--iau-teal); outline-offset: 1px; border-color: var(--iau-teal); }
+.iau-field small { display: block; color: var(--iau-muted); font-size: 12.5px; margin-top: 4px; }
+.iau-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; font: inherit; font-size: 14.5px; font-weight: 600;
+  border-radius: 8px; border: 1px solid var(--iau-rule); background: var(--iau-surface); color: var(--iau-ink); cursor: pointer; }
+.iau-btn:hover { background: var(--iau-paper-2); }
+.iau-btn:focus-visible { outline: 2px solid var(--iau-teal); outline-offset: 2px; }
+.iau-btn--primary { background: var(--iau-ink); color: #fff; border-color: var(--iau-ink); }
+.iau-btn--primary:hover { background: #000; }
+.iau-btn--red { background: var(--iau-red); border-color: var(--iau-red); color: #fff; }
+.iau-btn--red:hover { background: var(--iau-red-ink); }
+.iau-btn--wide { width: 100%; height: 44px; font-size: 15.5px; }
+.iau-btn--sm { height: 32px; padding: 0 10px; font-size: 13px; }
+.iau-btn[disabled] { opacity: .55; cursor: not-allowed; }
+.iau-error { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: #f6dad6; color: #7a1a14; font-size: 14px; line-height: 1.4; }
+.iau-error.is-on { display: block; }
+.iau-ok { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: #dcebdd; color: #23472d; font-size: 14px; line-height: 1.4; }
+.iau-foot { margin: 16px 0 0; color: var(--iau-muted); font-size: 13px; line-height: 1.45; }
+.iau-foot a, .iau-link { color: var(--iau-teal-ink); text-decoration: underline; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; }
+
+/* ── role badge ── */
+.iau-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  letter-spacing: .02em; white-space: nowrap; background: var(--iau-paper-2, #eae3d6); color: var(--iau-ink, #1b1a17); }
+.iau-badge[data-role="admin"] { background: #1b1a17; color: #fff; }
+.iau-badge[data-role="editor"] { background: #f7ddd5; color: #8c2a1a; }
+.iau-badge[data-role="3d-editor"] { background: #d5ecef; color: #1f6e79; }
+.iau-badge[data-role="reviewer"] { background: #efe3c4; color: #6b4d0f; }
+
+/* ── account button + menu (top bar) ── */
+#ias-account { position: relative; display: inline-flex; }
+#ias-account-btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 4px; border: 1px solid var(--rule, #d9d1c3);
+  border-radius: 999px; background: var(--surface, #fbf8f2); color: var(--ink, #1b1a17); font: inherit; font-size: 13px; cursor: pointer; }
+#ias-account-btn:hover { background: var(--paper-2, #eae3d6); }
+#ias-account-btn:focus-visible { outline: 2px solid var(--focus, #2e8c99); outline-offset: 2px; }
+.iau-avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #1b1a17; color: #fff; font-weight: 700; font-size: 11.5px; flex-shrink: 0; }
+.iau-avatar[data-role="editor"] { background: #d6452f; }
+.iau-avatar[data-role="3d-editor"] { background: #2e8c99; }
+.iau-avatar[data-role="reviewer"] { background: #c99a2e; }
+.iau-acc-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+@media (max-width: 1280px) { .iau-acc-name { display: none; } }
+#ias-account-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10050; width: 290px; padding: 6px; background: var(--surface, #fbf8f2);
+  border: 1px solid var(--rule, #d9d1c3); border-radius: 10px; box-shadow: 0 12px 34px rgba(27,26,23,.18); }
+#ias-account-menu[hidden] { display: none; }
+.iau-menu-head { padding: 10px 10px 12px; border-bottom: 1px solid var(--rule, #d9d1c3); margin-bottom: 4px; }
+.iau-menu-head b { display: block; font-size: 15px; }
+.iau-menu-head span.iau-mail { display: block; color: var(--text-muted, #6b6358); font-size: 12.5px; margin: 1px 0 7px; overflow: hidden; text-overflow: ellipsis; }
+.iau-menu-head p { margin: 7px 0 0; font-size: 12.5px; color: var(--text-2, #3d3830); line-height: 1.4; }
+.iau-mi { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 6px; background: none;
+  font: inherit; font-size: 14px; color: var(--ink, #1b1a17); text-align: left; cursor: pointer; text-decoration: none; }
+.iau-mi:hover, .iau-mi:focus-visible { background: var(--paper-2, #eae3d6); outline: none; }
+.iau-mi svg { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.iau-mi-sep { height: 1px; background: var(--rule, #d9d1c3); margin: 4px 0; }
+
+/* ── small modal (What can I do? / change password) ── */
+.iau-modal-wrap { position: fixed; inset: 0; z-index: 2147482000; display: grid; place-items: center; padding: 20px; background: rgba(27,26,23,.45); }
+.iau-modal { width: 100%; max-width: 560px; max-height: calc(100vh - 40px); overflow: auto; background: var(--iau-surface); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+.iau-modal--wide { max-width: 760px; }
+.iau-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 22px 0; }
+.iau-modal-head h2 { margin: 0; font-family: var(--font-serif, Fraunces, Georgia, serif); font-weight: 600; font-size: 21px; }
+.iau-x { width: 34px; height: 34px; border: 0; border-radius: 6px; background: none; font-size: 22px; cursor: pointer; color: var(--iau-ink); }
+.iau-x:hover { background: var(--iau-paper-2); }
+.iau-modal-body { padding: 12px 22px 22px; font-size: 14.5px; line-height: 1.5; }
+.iau-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 14px; }
+@media (max-width: 560px) { .iau-cols { grid-template-columns: 1fr; } }
+.iau-cols h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.iau-cols ul { margin: 0; padding: 0; list-style: none; }
+.iau-cols li { position: relative; padding: 3px 0 3px 22px; }
+.iau-cols li::before { position: absolute; left: 0; top: 3px; font-weight: 700; }
+.iau-can li::before { content: "✓"; color: #3e7d4f; }
+.iau-cannot li::before { content: "✕"; color: #b3261e; }
+
+/* ── role matrix ── */
+.iau-matrix { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 4px; }
+.iau-matrix th, .iau-matrix td { padding: 7px 8px; border-bottom: 1px solid var(--iau-rule); text-align: center; vertical-align: middle; }
+.iau-matrix th:first-child, .iau-matrix td:first-child { text-align: left; }
+.iau-matrix thead th { font-size: 12px; font-weight: 700; background: var(--iau-paper-2); }
+.iau-matrix td.y { color: #3e7d4f; font-weight: 700; }
+.iau-matrix td.n { color: #a39c90; }
+.iau-matrix td.p { color: var(--iau-ink); font-size: 12.5px; }
+.iau-matrix .is-you { background: rgba(46,140,153,.10); }
+.iau-matrix td small, .iau-matrix th small { display: block; color: var(--iau-muted); font-size: 11.5px; }
+.iau-rule-note { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--iau-teal); background: var(--iau-paper); font-size: 13.5px; }
+
+/* ── role hints in the editor ── */
+.ias-auth-locked { opacity: .5 !important; cursor: not-allowed !important; }
+#ias-stage-nav button[data-iau-view]::after { content: "view"; margin-left: 6px; padding: 1px 5px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; background: var(--paper-2, #eae3d6); color: var(--text-muted, #6b6358); }
+
+/* ── Admin page ── */
+body.iau-admin-page { margin: 0; background: var(--paper, #f4efe6); color: var(--ink, #1b1a17); font-family: var(--font-ui, "Inter Tight", system-ui, sans-serif); }
+.iau-admin-top { display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 20px; border-bottom: 1px solid var(--rule, #d9d1c3); background: var(--paper, #f4efe6); position: sticky; top: 0; z-index: 10; }
+.iau-admin-top a.iau-home { display: flex; align-items: center; gap: 9px; color: inherit; text-decoration: none; font-family: var(--font-serif, Fraunces, Georgia, serif); font-size: 19px; font-weight: 600; }
+.iau-admin-top a.iau-home em { color: #d6452f; }
+.iau-admin-top .iau-spacer { flex: 1; }
+#ias-topbar-actions { display: flex; align-items: center; gap: 8px; }
+.iau-admin-main { max-width: 1040px; margin: 0 auto; padding: 26px 20px 60px; }
+.iau-admin-main h1 { font-family: var(--font-serif, Fraunces, Georgia, serif); font-weight: 600; font-size: 30px; margin: 0 0 4px; }
+.iau-admin-main > p.iau-lead { margin-bottom: 22px; }
+.iau-panel { background: var(--surface, #fbf8f2); border: 1px solid var(--rule, #d9d1c3); border-radius: 12px; padding: 20px 22px; margin: 0 0 20px; }
+.iau-panel h2 { margin: 0 0 4px; font-family: var(--font-serif, Fraunces, Georgia, serif); font-weight: 600; font-size: 20px; }
+.iau-panel > p { margin: 0 0 14px; color: var(--text-muted, #6b6358); font-size: 14px; }
+.iau-add { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr auto; gap: 10px; align-items: end; }
+.iau-add .iau-field { margin: 0; }
+@media (max-width: 820px) { .iau-add { grid-template-columns: 1fr; } }
+.iau-users { width: 100%; border-collapse: collapse; font-size: 14px; }
+.iau-users th { text-align: left; font-size: 12px; color: var(--text-muted, #6b6358); font-weight: 700; padding: 6px 8px; border-bottom: 1px solid var(--rule, #d9d1c3); }
+.iau-users td { padding: 10px 8px; border-bottom: 1px solid var(--rule, #d9d1c3); vertical-align: middle; }
+.iau-users tr.is-off td { color: #8a8172; }
+.iau-users td .iau-who { display: flex; align-items: center; gap: 10px; }
+.iau-users td .iau-who small { display: block; color: var(--text-muted, #6b6358); font-size: 12.5px; }
+.iau-users select { height: 34px; padding: 0 8px; font: inherit; font-size: 13.5px; border: 1px solid var(--rule, #d9d1c3); border-radius: 6px; background: #fff; }
+.iau-users .iau-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 760px) {
+  .iau-users thead { display: none; }
+  .iau-users tr { display: block; border-bottom: 1px solid var(--rule, #d9d1c3); padding: 8px 0; }
+  .iau-users td { display: block; border: 0; padding: 4px 0; }
+  .iau-users .iau-actions { justify-content: flex-start; }
+}
+.iau-temp { margin: 14px 0 0; padding: 14px 16px; border-radius: 10px; background: #fff7e6; border: 1px solid #e6cf95; font-size: 14px; line-height: 1.5; }
+.iau-temp code { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace); font-size: 17px; font-weight: 600; background: #fff; padding: 3px 8px; border-radius: 6px; border: 1px solid #e6cf95; user-select: all; }
+.iau-status { font-size: 12.5px; font-weight: 600; }
+.iau-status.on { color: #3e7d4f; }
+.iau-status.off { color: #b3261e; }
+/* the studio styles every <button>: reset inside the account menu */
+#ias-account-menu button.iau-mi { border: 0; background: none; box-shadow: none; height: auto; min-height: 36px; margin: 0; font-weight: 400; color: var(--ink, #1b1a17); }
+#ias-account-menu button.iau-mi:hover, #ias-account-menu button.iau-mi:focus-visible { background: var(--paper-2, #eae3d6); }
+
+/* New design (B): dark theme. Own values, so the Admin page (no ias-studio.css) follows the computer too. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .iau-ui { --iau-paper: #17161a; --iau-paper-2: #222126; --iau-surface: #1e1d22; --iau-ink: #ece6da; --iau-muted: #aaa295; --iau-rule: #37353c; --iau-teal-ink: #79c9d3; --iau-red-ink: #e45f46; color-scheme: dark }
+  :root:not([data-theme="light"]) .iau-field input, :root:not([data-theme="light"]) .iau-field select, :root:not([data-theme="light"]) .iau-temp code { background: #2c2a30; color: #ece6da }
+  :root:not([data-theme="light"]) .iau-btn--primary { color: #17161a }
+  :root:not([data-theme="light"]) .iau-btn--primary:hover { background: #fff }
+  :root:not([data-theme="light"]) .iau-error { background: #45201c; color: #f5bcb4 }
+  :root:not([data-theme="light"]) .iau-ok { background: #1f3326; color: #a9d8b5 }
+  :root:not([data-theme="light"]) .iau-badge[data-role="admin"], :root:not([data-theme="light"]) .iau-avatar { background: #ece6da; color: #17161a }
+  :root:not([data-theme="light"]) .iau-badge[data-role="editor"] { background: #46231d; color: #f5bcb4 }
+  :root:not([data-theme="light"]) .iau-badge[data-role="3d-editor"] { background: #173a3f; color: #79c9d3 }
+  :root:not([data-theme="light"]) .iau-badge[data-role="reviewer"] { background: #3a2f14; color: #e8cf8a }
+  :root:not([data-theme="light"]) .iau-can li::before, :root:not([data-theme="light"]) .iau-matrix td.y, :root:not([data-theme="light"]) .iau-status.on { color: #7fc08f }
+  :root:not([data-theme="light"]) .iau-cannot li::before, :root:not([data-theme="light"]) .iau-status.off { color: #ef6b5e }
+  :root:not([data-theme="light"]) .iau-matrix td.n, :root:not([data-theme="light"]) .iau-users tr.is-off td { color: #8f887c }
+  :root:not([data-theme="light"]) .iau-temp { background: #2e2614; border-color: #6b5520 }
+  :root:not([data-theme="light"]) .iau-temp code { border-color: #6b5520 }
+}
+:root[data-theme="dark"] .iau-ui { --iau-paper: #17161a; --iau-paper-2: #222126; --iau-surface: #1e1d22; --iau-ink: #ece6da; --iau-muted: #aaa295; --iau-rule: #37353c; --iau-teal-ink: #79c9d3; --iau-red-ink: #e45f46; color-scheme: dark }
+:root[data-theme="dark"] .iau-field input, :root[data-theme="dark"] .iau-field select, :root[data-theme="dark"] .iau-temp code { background: #2c2a30; color: #ece6da }
+:root[data-theme="dark"] .iau-btn--primary { color: #17161a }
+:root[data-theme="dark"] .iau-btn--primary:hover { background: #fff }
+:root[data-theme="dark"] .iau-error { background: #45201c; color: #f5bcb4 }
+:root[data-theme="dark"] .iau-ok { background: #1f3326; color: #a9d8b5 }
+:root[data-theme="dark"] .iau-badge[data-role="admin"], :root[data-theme="dark"] .iau-avatar { background: #ece6da; color: #17161a }
+:root[data-theme="dark"] .iau-badge[data-role="editor"] { background: #46231d; color: #f5bcb4 }
+:root[data-theme="dark"] .iau-badge[data-role="3d-editor"] { background: #173a3f; color: #79c9d3 }
+:root[data-theme="dark"] .iau-badge[data-role="reviewer"] { background: #3a2f14; color: #e8cf8a }
+:root[data-theme="dark"] .iau-can li::before, :root[data-theme="dark"] .iau-matrix td.y, :root[data-theme="dark"] .iau-status.on { color: #7fc08f }
+:root[data-theme="dark"] .iau-cannot li::before, :root[data-theme="dark"] .iau-status.off { color: #ef6b5e }
+:root[data-theme="dark"] .iau-matrix td.n, :root[data-theme="dark"] .iau-users tr.is-off td { color: #8f887c }
+:root[data-theme="dark"] .iau-temp { background: #2e2614; border-color: #6b5520 }
+:root[data-theme="dark"] .iau-temp code { border-color: #6b5520 }

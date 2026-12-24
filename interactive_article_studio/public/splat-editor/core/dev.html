@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splat core dev harness</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1a17; color: #ddd; font: 12px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #bar { position: absolute; left: 8px; top: 8px; display: flex; flex-wrap: wrap; gap: 4px; max-width: 70%; }
+  #bar button, #bar select { background: #2c2a26; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 3px 7px; font: inherit; cursor: pointer; }
+  #log { position: absolute; right: 8px; top: 8px; width: 380px; max-height: 90%; overflow: auto; background: rgba(0,0,0,.6); padding: 6px 8px; white-space: pre-wrap; margin: 0; }
+  #hint { position: absolute; left: 8px; bottom: 8px; opacity: .7; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="bar">
+  <button data-a="truck">Load truck</button>
+  <button data-a="synth">Load synthetic 3M</button>
+  <button data-a="tests">Run tests</button>
+  <button data-a="bench">Benchmark</button>
+  <button data-a="undo">Undo</button>
+  <button data-a="redo">Redo</button>
+  <button data-a="del">Delete sel</button>
+  <button data-a="hide">Hide sel</button>
+  <button data-a="unhide">Unhide</button>
+  <button data-a="invert">Invert</button>
+  <button data-a="none">Select none</button>
+  <button data-a="floaters">Floaters</button>
+  <button data-a="frame">Frame</button>
+  <select id="mode"><option>splats</option><option>points</option><option>rings</option></select>
+  <select id="tool"><option value="orbit">drag: orbit</option><option value="rect">drag: rect</option><option value="brush">drag: brush</option><option value="lasso">drag: lasso</option><option value="color">click: colour</option></select>
+</div>
+<pre id="log"></pre>
+<div id="hint">left drag = tool / orbit · right drag = pan · wheel = dolly · shift = add · ctrl = subtract</div>
+<script src="splat-core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var canvas = document.getElementById("c"), logEl = document.getElementById("log");
+  function log() { var s = Array.prototype.join.call(arguments, " "); logEl.textContent += s + "\n"; logEl.scrollTop = 1e9; console.log("[dev]", s); }
+  var params = new URLSearchParams(location.search);
+  var ed;
+  window.__log = log;
+
+  SplatCore.create(canvas, { background: "#1b1a17" }).then(function (e) {
+    ed = window.ed = e;
+    ed.on("progress", function (p) { if (p.frac === 0 || p.frac === 1) log("progress", p.label, Math.round(p.frac * 100) + "%"); });
+    ed.on("loaded", function (p) { log("loaded", p.count, "splats in", Math.round(p.ms), "ms"); });
+    ed.on("error", function (p) { log("ERROR", p.message); });
+    ed.on("history", function (p) { document.title = "core dev " + (p.canUndo ? "U" : "-") + (p.canRedo ? "R" : "-"); });
+    log("SplatCore ready");
+    if (params.get("src")) ed.load(params.get("src"));
+    if (params.get("auto") === "tests") runTests();
+  });
+
+  var actions = {
+    truck: function () { return ed.load("../test/truck.splat"); },
+    synth: function () { var t0 = performance.now(); var b = SplatData.synthetic(3000000, 1); log("synth gen", Math.round(performance.now() - t0), "ms"); return ed.load(b, { name: "synthetic-3M.splat" }); },
+    tests: function () { return runTests(); },
+    bench: function () { return ed.benchmark({ frames: 120 }).then(function (r) { log("bench", JSON.stringify(r)); }); },
+    undo: function () { return ed.history.undo(); }, redo: function () { return ed.history.redo(); },
+    del: function () { return ed.edit.deleteSelected(); }, hide: function () { return ed.edit.hideSelected(); }, unhide: function () { return ed.edit.unhideAll(); },
+    invert: function () { return ed.select.invert(); }, none: function () { return ed.select.none(); },
+    floaters: function () { return ed.edit.removeFloaters({}).then(function (r) { log("floaters", JSON.stringify(r), "in", Math.round(ed.stats().selectMs), "ms"); }); },
+    frame: function () { ed.camera.frame(ed.info().selected ? "selection" : "all"); }
+  };
+  document.getElementById("bar").addEventListener("click", function (e) {
+    var a = e.target.getAttribute && e.target.getAttribute("data-a");
+    if (a && actions[a]) Promise.resolve(actions[a]()).catch(function (err) { log("ERR", err.message); });
+  });
+  document.getElementById("mode").onchange = function (e) { ed.display.set({ mode: e.target.value }); };
+
+  // pointer input
+  var drag = null;
+  canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  canvas.addEventListener("pointerdown", function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    var tool = document.getElementById("tool").value, mode = e.shiftKey ? "add" : e.ctrlKey ? "subtract" : "set";
+    drag = { x: e.offsetX, y: e.offsetY, b: e.button, tool: e.button === 0 ? tool : "pan", mode: mode, pts: [[e.offsetX, e.offsetY]] };
+    if (drag.tool === "brush") { ed.history.begin("Brush"); ed.select.brush(e.offsetX, e.offsetY, 25, mode === "set" ? "add" : mode); }
+    if (drag.tool === "color") ed.select.byColor(e.offsetX, e.offsetY, 0.1, mode).then(function (r) { log("colour", JSON.stringify(r)); });
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.movementX, dy = e.movementY;
+    if (drag.tool === "orbit") ed.camera.orbit(dx, dy);
+    else if (drag.tool === "pan") ed.camera.pan(dx, dy);
+    else if (drag.tool === "brush") ed.select.brush(e.offsetX, e.offsetY, 25, drag.mode === "set" ? "add" : drag.mode);
+    else if (drag.tool === "lasso") drag.pts.push([e.offsetX, e.offsetY]);
+    drag.ex = e.offsetX; drag.ey = e.offsetY;
+  });
+  canvas.addEventListener("pointerup", function (e) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.tool === "rect" && d.ex != null) ed.select.rect(d.x, d.y, d.ex, d.ey, d.mode).then(function (r) { log("rect", JSON.stringify(r), Math.round(ed.stats().selectMs) + " ms"); });
+    if (d.tool === "lasso") ed.select.lasso(d.pts, d.mode).then(function (r) { log("lasso", JSON.stringify(r)); });
+    if (d.tool === "brush") ed.history.end();
+  });
+  canvas.addEventListener("wheel", function (e) { e.preventDefault(); ed.camera.dolly(e.deltaY); }, { passive: false });
+
+  /* ───────── automated checks (results in window.__results) ───────── */
+  async function runTests() {
+    var R = window.__results = { pass: 0, fail: 0, failures: [], metrics: {} }, M = R.metrics;
+    function ok(c, m) { if (c) R.pass++; else { R.fail++; R.failures.push(m); log("FAIL", m); } }
+    function now() { return performance.now(); }
+    var t0, r, info;
+    log("— tests: truck —");
+    t0 = now(); info = await ed.load("../test/truck.splat"); M.truckLoadMs = Math.round(now() - t0);
+    ok(info.count === 561174, "truck count " + info.count);
+    ok(ed.stats().drawn > 500000, "sorted & drawn " + ed.stats().drawn);
+    r = await ed.benchmark({ frames: 90 }); M.truckBench = r;
+    log("truck bench fps", r.fps.toFixed(1), "work ms", r.avgFrameWorkMs.toFixed(1), "sort ms", Math.round(r.lastSortMs), r.width + "x" + r.height);
+    ed.camera.view("front"); ed.camera.frame("all");
+    var W = ed.cssW, H = ed.cssH;
+    t0 = now(); r = await ed.select.rect(W * 0.4, H * 0.4, W * 0.6, H * 0.6, "set"); M.truckRectMs = Math.round(now() - t0);
+    ok(r.selected > 0, "rect selected " + r.selected);
+    var sel1 = r.selected;
+    t0 = now(); r = await ed.select.rect(W * 0.1, H * 0.1, W * 0.3, H * 0.3, "set"); M.truckRect2Ms = Math.round(now() - t0); // cached projection
+    await ed.history.undo();
+    ok(ed.info().selected === sel1, "undo selection restores " + ed.info().selected + " vs " + sel1);
+    await ed.history.redo(); await ed.history.undo();
+    // brush stroke = one history step
+    var before = ed.history.size().undo;
+    ed.history.begin("Brush");
+    var tb = now();
+    for (var i = 0; i < 30; i++) ed.select.brush(W * 0.3 + i * 8, H * 0.5, 20, "add");
+    await ed.history.end(); M.truckBrush30Ms = Math.round(now() - tb);
+    ok(ed.history.size().undo === before + 1, "brush stroke is one history step");
+    ok(ed.info().selected > sel1, "brush added");
+    await ed.history.undo();
+    ok(ed.info().selected === sel1, "brush undo");
+    // pick
+    var hit = null;
+    for (var k = 0; k < 20 && !hit; k++) hit = ed.pick(W * (0.3 + 0.02 * k), H * 0.5);
+    ok(hit && hit.index >= 0 && hit.position.length === 3, "pick " + JSON.stringify(hit));
+    t0 = now(); for (var p = 0; p < 10; p++) ed.pick(W / 2, H / 2); M.truckPickMs = +((now() - t0) / 10).toFixed(2);
+    // delete + export
+    await ed.edit.deleteSelected();
+    info = ed.info();
+    ok(info.deleted === sel1 && info.selected === 0 && info.visible === info.count - sel1, "delete counts");
+    t0 = now(); var blob = await ed.export("splat"); M.truckExportSplatMs = Math.round(now() - t0);
+    ok(blob.size === (info.count - info.deleted) * 32, "export splat size");
+    var back = SplatData.parseSplat(await blob.arrayBuffer());
+    var imp = function (d, i) { return d.scl[3 * i] * d.scl[3 * i + 1] * d.scl[3 * i + 2] * d.col[4 * i + 3]; };
+    var sortedOk = true; for (var q = 1; q < back.n; q += 97) if (imp(back, q) > imp(back, q - 1) * 1.0001 + 1e-30) { sortedOk = false; break; }
+    ok(sortedOk, "export importance-sorted");
+    await ed.history.undo();
+    ok(ed.info().deleted === 0 && ed.info().selected === sel1, "undo delete");
+    // hide / unhide / invert / all / none
+    await ed.edit.hideSelected();
+    ok(ed.info().hidden === sel1 && ed.info().selected === 0, "hide");
+    await ed.select.all();
+    ok(ed.info().selected === ed.info().count - sel1, "select all skips hidden");
+    await ed.edit.unhideAll(); await ed.select.none();
+    ok(ed.info().hidden === 0 && ed.info().selected === 0, "unhide + none");
+    await ed.select.rect(W * 0.4, H * 0.4, W * 0.6, H * 0.6, "set"); await ed.select.invert();
+    ok(ed.info().selected === ed.info().count - sel1, "invert");
+    await ed.select.none();
+    // sphere / box around the scene anchor
+    var a = ed.gizmoAnchor(), b = ed.info().bounds;
+    r = await ed.select.sphere(a, 1.0, "set"); ok(r.selected > 0, "sphere " + r.selected);
+    var rb = SplatData.robustBounds(ed.d, null, null, 0.1, 0.9);
+    r = await ed.select.box(rb.min, rb.max, "set"); ok(r.selected > 0 && r.selected < info.count, "box " + r.selected);
+    var inBox = r.selected;
+    await ed.edit.cropToBox(rb.min, rb.max);
+    ok(ed.info().deleted === info.count - inBox, "crop to box deletes outside (" + ed.info().deleted + ")");
+    await ed.history.undo(); await ed.select.none();
+    // floaters
+    t0 = now(); r = await ed.edit.removeFloaters({}); M.truckFloatersMs = Math.round(now() - t0); M.truckFloaters = r.found;
+    ok(r.found > 0 && r.found < info.count * 0.1, "floaters found " + r.found);
+    await ed.select.none();
+    // by opacity / colour / lasso
+    r = await ed.select.byOpacity(0.05, "set"); ok(r.selected > 0, "byOpacity " + r.selected);
+    t0 = now(); r = await ed.select.byColor(hit ? W * 0.5 : W / 2, H / 2, 0.15, "set"); M.truckByColorMs = Math.round(now() - t0);
+    ok(r.selected >= 0, "byColor " + r.selected);
+    r = await ed.select.lasso([[W * 0.4, H * 0.4], [W * 0.6, H * 0.4], [W * 0.5, H * 0.6]], "set"); ok(r.selected > 0, "lasso " + r.selected);
+    // selection transform + undo restores positions
+    var idx0 = ed._selectedIdx()[0], p0 = Array.from(ed.d.pos.subarray(idx0 * 3, idx0 * 3 + 3)), s0 = Array.from(ed.d.scl.subarray(idx0 * 3, idx0 * 3 + 3));
+    var m = SplatData.mat4FromTRS([0.5, 0, 0], [0, 30, 0], 1.5, a);
+    t0 = now(); await ed.edit.transformSelected(m); M.truckXformSelMs = Math.round(now() - t0);
+    var p1 = Array.from(ed.d.pos.subarray(idx0 * 3, idx0 * 3 + 3)), exp = SplatData.transformPoint(m, p0);
+    ok(Math.abs(p1[0] - exp[0]) + Math.abs(p1[1] - exp[1]) + Math.abs(p1[2] - exp[2]) < 1e-4, "transformSelected moves splat");
+    await ed.history.undo();
+    var p2 = Array.from(ed.d.pos.subarray(idx0 * 3, idx0 * 3 + 3)), s2 = Array.from(ed.d.scl.subarray(idx0 * 3, idx0 * 3 + 3));
+    ok(Math.abs(p2[0] - p0[0]) + Math.abs(p2[1] - p0[1]) + Math.abs(p2[2] - p0[2]) < 1e-4 && Math.abs(s2[0] / s0[0] - 1) < 1e-4, "undo transform restores");
+    // colour adjust + undo exact
+    var c0 = Array.from(ed.d.col.subarray(idx0 * 4, idx0 * 4 + 4));
+    await ed.edit.adjustColor({ brightness: 0.2, saturation: -0.5, hue: 40 }, { selectedOnly: true });
+    var c1 = Array.from(ed.d.col.subarray(idx0 * 4, idx0 * 4 + 4));
+    ok(c1.join() !== c0.join(), "adjustColor changes colour");
+    await ed.history.undo();
+    ok(Array.from(ed.d.col.subarray(idx0 * 4, idx0 * 4 + 4)).join() === c0.join(), "undo colour exact");
+    await ed.select.none();
+    // scene transform → export ply bakes it
+    await ed.edit.setSceneTransform({ position: [1, 2, 3], rotation: [0, 90, 0], scale: 2 });
+    var st = ed.edit.getSceneTransform();
+    ok(Math.abs(st.rotation[1] - 90) < 1e-3 && Math.abs(st.scale[0] - 2) < 1e-4 && Math.abs(st.position[2] - 3) < 1e-4, "getSceneTransform " + JSON.stringify(st.rotation));
+    t0 = now(); var ply = await ed.export("ply"); M.truckExportPlyMs = Math.round(now() - t0);
+    var dp = SplatData.parsePly(await ply.arrayBuffer());
+    var e0 = SplatData.transformPoint(SplatData.mat4FromTRS([1, 2, 3], [0, 90, 0], 2), [ed.d.pos[0], ed.d.pos[1], ed.d.pos[2]]);
+    ok(dp.n === info.count && Math.abs(dp.pos[0] - e0[0]) < 1e-3 && Math.abs(dp.pos[2] - e0[2]) < 1e-3, "ply export bakes scene transform");
+    ok(Math.abs(dp.scl[0] / ed.d.scl[0] - 2) < 1e-3, "ply scale baked");
+    await ed.history.undo();
+    ok(SplatData.mat4IsIdentity(ed.sceneM), "undo scene transform");
+    ed.camera.frame("all");
+    // display modes
+    ["points", "rings", "splats"].forEach(function (md) { ed.display.set({ mode: md, showGrid: true, showBounds: true }); });
+    ed.display.set({ showGrid: false, showBounds: false });
+    ok(ed.history.canUndo() === true, "history canUndo");
+    log("truck done", R.pass, "pass", R.fail, "fail");
+
+    if (params.get("big") !== "0") {
+      log("— tests: synthetic 3M —");
+      var tg = now(), sb = SplatData.synthetic(3000000, 1); M.synthGenMs = Math.round(now() - tg);
+      t0 = now(); info = await ed.load(sb, { name: "synthetic-3M.splat" }); M.bigLoadMs = Math.round(now() - t0);
+      ok(info.count === 3000000, "3M count");
+      M.bigBenchFull = await ed.benchmark({ frames: 60, motion: false });
+      log("3M full-quality fps", M.bigBenchFull.fps.toFixed(1));
+      r = await ed.benchmark({ frames: 90 }); M.bigBench = r;
+      log("3M moving (decimated) fps", r.fps.toFixed(1), "work ms", r.avgFrameWorkMs.toFixed(1), "sort ms", Math.round(r.lastSortMs));
+      W = ed.cssW; H = ed.cssH;
+      t0 = now(); r = await ed.select.rect(W * 0.3, H * 0.3, W * 0.7, H * 0.7, "set"); M.bigRectMs = Math.round(now() - t0); M.bigRectSel = r.selected;
+      t0 = now(); r = await ed.select.rect(W * 0.3, H * 0.3, W * 0.5, H * 0.5, "add"); M.bigRect2Ms = Math.round(now() - t0);
+      ed.history.begin("Brush"); tb = now();
+      for (var j = 0; j < 30; j++) ed.select.brush(W * 0.2 + j * 10, H * 0.5, 25, "add");
+      await ed.history.end(); M.bigBrushPerDabMs = +((now() - tb) / 30).toFixed(1);
+      t0 = now(); await ed.select.all(); M.bigSelectAllMs = Math.round(now() - t0);
+      t0 = now(); await ed.select.invert(); M.bigInvertMs = Math.round(now() - t0);
+      t0 = now(); r = await ed.edit.removeFloaters({}); M.bigFloatersMs = Math.round(now() - t0); M.bigFloaters = r.found;
+      t0 = now(); await ed.edit.deleteSelected(); M.bigDeleteMs = Math.round(now() - t0);
+      t0 = now(); await ed.history.undo(); M.bigUndoMs = Math.round(now() - t0);
+      t0 = now(); ed.pick(W / 2, H / 2); M.bigPickMs = +(now() - t0).toFixed(1);
+      t0 = now(); blob = await ed.export("splat"); M.bigExportSplatMs = Math.round(now() - t0);
+      ok(blob.size === 3000000 * 32, "3M export size");
+      M.historyBytes = ed.stats().historyBytes;
+      log("3M done");
+    }
+    log("RESULTS", JSON.stringify(R, null, 1));
+    return R;
+  }
+  window.runTests = runTests;
+})();
+</script>
+</body>
+</html>
